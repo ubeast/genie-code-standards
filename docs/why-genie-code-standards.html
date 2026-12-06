@@ -140,6 +140,34 @@ td:first-child{font-weight:600}
 #eprev{left:max(1vw,6px)}#enext{right:max(1vw,6px)}
 @media(max-width:640px){.edge{width:40px;height:40px;font-size:22px}}
 .ask{margin:12px 0 0 auto;width:fit-content;max-width:90%;background:var(--bg);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:8px 14px;font-size:14.5px}
+.x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(230,245,200,.4);background:transparent;color:#fff;font:600 16px/1 Inter,sans-serif;cursor:pointer}
+.x:hover{background:rgba(255,255,255,.12)}
+.x:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.detail{position:relative}
+.pane.empty{align-content:center}
+.pane.empty p{color:var(--lime);margin:0}
+.peek{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.peek span{font-size:14px;font-weight:600}
+.peek button{font:600 14px ui-monospace,Menlo,Consolas,monospace;min-height:40px;padding:0 12px;border-radius:8px;border:1.5px solid var(--green);background:var(--bg);color:var(--ink);cursor:pointer}
+.peek button:hover{background:var(--green);color:#fff}
+.peek button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+dialog#viewer{width:min(880px,94vw);height:min(86vh,900px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#viewer[open]{display:flex;flex-direction:column}
+dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
+.vh{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.vh .tab{font:600 14px ui-monospace,Menlo,Consolas,monospace;min-height:40px;padding:0 12px;border-radius:7px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.vh .tab[aria-selected=true]{background:var(--green);color:#fff}
+.vh .close{margin-left:auto;font:600 15px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.vh button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.vnote{font-size:13px;color:var(--soft);padding:6px 20px 0}
+.vb{overflow:auto;padding:8px 28px 28px;flex:1}
+.md h1{font-size:30px;margin:14px 0 10px}
+.md h2{font-size:21px;margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.md p,.md li{font-size:15px;max-width:none}
+.md ul,.md ol{padding-left:22px;margin:4px 0 10px}
+.md table{font-size:14.5px;margin:6px 0}
+.md em{color:var(--soft)}
+.md .meta{font-size:14.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -203,18 +231,17 @@ td:first-child{font-weight:600}
 </div>
 </section>
 
-<section class="slide alt" id="phrases" data-t="Six phrases">
+<section class="slide alt" id="phrases" data-t="Five phrases">
 <div class="in">
-<h2>Six phrases. That's the whole process.</h2>
+<h2>Five phrases. That's the whole process.</h2>
 <p>Setup loads the playbook automatically, so nobody has to ask Genie Code to read it.</p>
 <table class="phr stack">
 <thead><tr><th>You say</th><th>Genie Code does</th></tr></thead>
 <tbody>
 <tr><td><code>new project &lt;name&gt;</code></td><td>Creates the project with every standard file: README with Credits, handoff, changelog, tests and Git settings.</td></tr>
 <tr><td><code>continue &lt;project&gt;</code></td><td>Reads where the last person stopped: what was done, which decisions are waiting on you, and the next step.</td></tr>
-<tr><td><code>wrap up</code></td><td>Writes missing tests and runs them, records the session, adds you to Credits, saves to Git, then <b>asks</b> before merging.</td></tr>
+<tr><td><code>wrap up</code></td><td>Writes missing tests and runs them, records the session, adds you to Credits, saves to Git, then <b>asks</b> before merging. Afterwards, <code>clear</code> and <code>exit</code> start you fresh.</td></tr>
 <tr><td><code>brief:</code> or <code>interview me</code></td><td>Turns your idea into a clear plan before any code is written.</td></tr>
-<tr><td><code>clear</code></td><td>Offers to wrap up anything not yet recorded, then tells you to start a new chat. The new chat remembers nothing; the handoff carries everything over.</td></tr>
 <tr><td><code>rules version</code></td><td>Tells you whether your playbook is up to date.</td></tr>
 </tbody>
 </table>
@@ -259,6 +286,7 @@ td:first-child{font-weight:600}
 <div class="ask">Sam, in the Genie Code chat panel: <code>continue churn-report</code></div>
 <div class="reply"><b>Genie Code replies:</b> Hi Sam. Dana last worked on this on 3 Dec. One decision needs you first: keep 2 or 5 years of history? Then the next step is scheduling the Monday job.</div>
 <p class="note">Sam's Genie Code read Dana's handoff to write this reply. Example with made-up names and project.</p>
+<div class="peek"><span>See complete example files:</span><button data-f="readme">README.md</button><button data-f="handoff">HANDOFF.md</button><button data-f="changelog">CHANGELOG.md</button></div>
 </div>
 </div>
 </section>
@@ -354,6 +382,45 @@ td:first-child{font-weight:600}
 
 </main>
 
+<dialog id="viewer" aria-label="Example project files">
+<div class="vh" role="tablist"><button class="tab" role="tab" data-f="readme">README.md</button><button class="tab" role="tab" data-f="handoff">HANDOFF.md</button><button class="tab" role="tab" data-f="changelog">CHANGELOG.md</button><button class="close" id="vclose">✕ Close</button></div>
+<p class="vnote">Example project <code>customer-churn-report</code>, made-up names and data, laid out exactly as the templates and the wrap-up skill produce it.</p>
+<div class="vb md" id="vbody"></div>
+</dialog>
+<template id="f-readme"><h1>Customer Churn Report</h1>
+<p>Weekly churn figures by customer segment for the retention team, written to a Unity Catalog table every Monday.</p>
+<h2>Credits</h2>
+<p><em>Questions about this project? Contact the people below.</em></p>
+<ul><li><b>Created by:</b> Dana Reyes (2026-11-18)</li><li><b>Contributors:</b><ul><li>Lee Chen (first contributed 2026-11-27)</li></ul></li></ul>
+<h2>Where to look</h2>
+<table><thead><tr><th>To find…</th><th>Look in</th></tr></thead><tbody>
+<tr><td>What was done last session, what's next, and decisions waiting to be made</td><td><code>HANDOFF.md</code></td></tr>
+<tr><td>The full history of changes and decisions, newest first</td><td><code>CHANGELOG.md</code> (older entries in <code>changelog-archive/</code>)</td></tr>
+<tr><td>Rules and settings for Genie Code in this project</td><td><code>AGENTS.md</code></td></tr></tbody></table>
+<h2>How to run</h2>
+<p>Run the <code>weekly_churn</code> notebook with <code>catalog</code> and <code>run_date</code> set (defaults: <code>analytics</code>, last Monday). Tests: run <code>tests/run_tests</code>.</p>
+<h2>Inputs and outputs</h2>
+<ul><li><b>Reads:</b> <code>analytics.sales.customers</code>, <code>analytics.sales.subscriptions</code></li><li><b>Writes:</b> <code>analytics.retention.weekly_churn</code></li></ul></template>
+<template id="f-handoff"><h1>Handoff: Customer Churn Report</h1>
+<p class="meta"><b>Last updated:</b> 2026-12-03 by Dana Reyes · <b>Branch:</b> feature/weekly-churn-table · <b>Merge:</b> requested, tests passed (6)</p>
+<h2>Done this session</h2>
+<ul><li>Added the weekly churn table and its data checks (columns, no null customer IDs, rows above zero)</li><li>Tests for <code>score_customers</code>: 6 passed</li></ul>
+<h2>Decisions made this session</h2>
+<ul><li>Count trial accounts as customers: matches the finance report</li></ul>
+<h2>Still to do (in order)</h2>
+<ol><li>Schedule the job for Mondays 06:00</li><li>Add the region breakdown</li></ol>
+<h2>Decisions needed</h2>
+<ul><li>How much history to keep: 2 years or 5. Recommend 2 (enough for year-on-year, cheaper). Retention team lead decides.</li></ul>
+<h2>How to run and test</h2>
+<p>Run <code>weekly_churn</code> with <code>run_date</code> set to a Monday; check the row count printed at the end. Run <code>tests/run_tests</code> for the unit tests.</p></template>
+<template id="f-changelog"><h1>Changelog</h1>
+<p>Newest entry at the top, oldest at the bottom. Older entries: <code>changelog-archive/</code>.</p>
+<h2>2026-12-03 · Dana Reyes</h2>
+<ul><li><b>Branches:</b> feature/weekly-churn-table</li><li><b>Done:</b> Added the weekly churn table with data checks; tests for <code>score_customers</code> (6 passed).</li><li><b>Why:</b> The retention team needs churn by week, not by month.</li><li><b>Decisions:</b> Count trial accounts as customers, to match the finance report.</li><li><b>Files:</b> <code>weekly_churn</code>, <code>churn/scoring.py</code>, <code>tests/test_scoring.py</code>, table <code>analytics.retention.weekly_churn</code>.</li></ul>
+<h2>2026-11-27 · Lee Chen</h2>
+<ul><li><b>Branches:</b> feature/customer-scoring, fix/null-segments</li><li><b>Done:</b> Moved the scoring logic into <code>churn/scoring.py</code> with tests; fixed customers with no segment being dropped.</li><li><b>Why:</b> Scoring was copied between two notebooks; about 3% of customers were missing.</li><li><b>Decisions:</b> Customers with no segment go into "Unassigned" rather than being dropped.</li><li><b>Files:</b> <code>churn/scoring.py</code>, <code>tests/test_scoring.py</code>, <code>explore_churn</code>.</li></ul>
+<h2>2026-11-18 · Dana Reyes</h2>
+<ul><li><b>Branches:</b> main (first commit)</li><li><b>Done:</b> Project created with the standard files.</li><li><b>Why:</b> New weekly churn report for the retention team.</li><li><b>Decisions:</b> None.</li><li><b>Files:</b> <code>README.md</code>, <code>AGENTS.md</code>, <code>HANDOFF.md</code>, <code>CHANGELOG.md</code>, <code>.gitignore</code>, <code>.gitlab-ci.yml</code>, <code>tests/</code>.</li></ul></template>
 <button class="edge" id="eprev" aria-label="Previous slide">‹</button>
 <button class="edge" id="enext" aria-label="Next slide">›</button>
 <nav class="bar" aria-label="Slides">
@@ -383,8 +450,9 @@ td:first-child{font-weight:600}
   const panel = document.getElementById("detail");
   const stops = [...document.querySelectorAll(".stop")];
   panel.innerHTML = Object.entries(steps).map(([k, [title, items, why]]) =>
-    `<div class="pane" data-k="${k}"><h3>${esc(title)}</h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><p class="why">${esc(why)}</p></div>`).join("");
+    `<div class="pane" data-k="${k}"><button class="x" aria-label="Close details">✕</button><h3>${esc(title)}</h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><p class="why">${esc(why)}</p></div>`).join("") + `<div class="pane empty" data-k=""><p>Click a station above to see what happens there.</p></div>`;
   const panes = [...panel.children];
+  panel.addEventListener("click", e => { if (e.target.closest(".x")) show(""); });
   const show = k => {
     stops.forEach(b => b.setAttribute("aria-expanded", String(b.dataset.k === k)));
     panes.forEach(d => d.setAttribute("aria-hidden", String(d.dataset.k !== k)));
@@ -398,6 +466,21 @@ td:first-child{font-weight:600}
     cmp.className = "stack " + views[id];
     Object.keys(views).forEach(o => document.getElementById(o).setAttribute("aria-pressed", String(o === id)));
   }));
+
+  // Example-file viewer: a modal with tabs; closes with its button, Esc, or a click on the backdrop.
+  const viewer = document.getElementById("viewer"), vbody = document.getElementById("vbody");
+  const tabs = [...viewer.querySelectorAll(".tab")];
+  const openFile = f => {
+    vbody.replaceChildren(document.getElementById("f-" + f).content.cloneNode(true));
+    vbody.scrollTop = 0;
+    tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.f === f)));
+    if (!viewer.open) { viewer.showModal ? viewer.showModal() : viewer.setAttribute("open", ""); }
+  };
+  const closeViewer = () => { viewer.close ? viewer.close() : viewer.removeAttribute("open"); };
+  document.querySelectorAll(".peek button").forEach(b => b.addEventListener("click", () => openFile(b.dataset.f)));
+  tabs.forEach(b => b.addEventListener("click", () => openFile(b.dataset.f)));
+  document.getElementById("vclose").addEventListener("click", closeViewer);
+  viewer.addEventListener("click", e => { if (e.target === viewer) closeViewer(); });
 
   // Slide navigation: Back/Next, dots, arrow keys, and #slide-name in the address so a slide can be linked to.
   const deck = document.getElementById("deck");
@@ -430,6 +513,7 @@ td:first-child{font-weight:600}
   next.addEventListener("click", () => go(cur === slides.length - 1 ? 0 : cur + 1));
   dotBtns.forEach((d, i) => d.addEventListener("click", () => go(i)));
   document.addEventListener("keydown", e => {
+    if (viewer.open) return;
     if (["ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(cur + 1); }
     if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
     if (e.key === "Home") { e.preventDefault(); go(0); }

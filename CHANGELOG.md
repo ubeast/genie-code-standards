@@ -2,18 +2,19 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-05 · Michael Schertz · 1.0.0–1.5.0
+## 2026-12-05 · Michael Schertz · 1.0.0–1.5.1
 
 - **Branches:** main
 - **Done:** Built the Genie Code standards from scratch:
-  - **Instructions:** 13 hard rules that override everything else; coding rules for Databricks (type hints, no hardcoded values, secret scopes, Unity Catalog names, notebook layout); testing; Git; project folder; credits; phrases (`brief:`, `interview me`, `go`, `plan first`, `fixes:`, `new project`, `continue`, `wrap up`, `clear`, `short answer`, `rules version`). `clear` is the Genie Code version of Claude Code's `/clear`: Genie Code can't wipe its own memory, so it offers to wrap up unrecorded work, then tells the developer to start a new chat.
+  - **Instructions:** 13 hard rules that override everything else; coding rules for Databricks (type hints, no hardcoded values, secret scopes, Unity Catalog names, notebook layout); testing; Git; project folder; credits; phrases (`brief:`, `interview me`, `go`, `plan first`, `fixes:`, `new project`, `continue`, `wrap up`, `short answer`, `rules version`). To start fresh, developers use Genie Code's own `clear` then `exit`, always after `wrap up`; Genie Code reminds them if work isn't recorded yet.
   - **Skills:** `wrap-up` (handoff, changelog, credits, tests, commit, merge, branch cleanup), `continue`, `new-project`, `create-package`.
   - **Project standard:** every project keeps `README.md` (Credits at the top, title matching the folder name), `AGENTS.md`, `HANDOFF.md` (latest session plus open items), `CHANGELOG.md` (one entry per date and developer, newest first, archived to `changelog-archive/` past a limit), `.gitignore` and `tests/`.
   - **Git (Git folders only):** work on `<type>/<short-description>` branches; commit and push everything at wrap up; merge only after asking and only when checks pass, otherwise open a merge request and tell the developer to merge it in GitLab; delete merged branches; never commit notebook outputs.
   - **Testing:** logic in module functions, tests for every shared-module function, made-up test data only, data checks before writing tables; `templates/tests/` (a `spark` fixture and the `run_tests` notebook); a GitLab pipeline that also runs tests, secret detection, type-hint checks, a notebook-output check and a changelog check.
   - **Setup:** `setup/install_standards` installs the instructions and skills for each developer, records their name (from their email) and the installed version, and has a check mode that compares versions without pulling. Its logic lives in `setup/standards_setup.py`, with 29 passing tests in `tests/test_standards_setup.py`.
   - **Docs:** `docs/gitlab-setup.md` (protect `main`, merge commits, approvals, pipeline, protecting this repo, Databricks Git CLI, linking GitLab).
-  - **Pitch:** `docs/why-genie-code-standards.html`, a self-contained interactive slide deck (Back/Next, dots, arrow keys, one slide per screen) for convincing the team, opening with what it is (a playbook, not an agent): a clickable route map of the process, the six phrases, the benefits, an example handoff, the hard rules, a before-and-after switch, cost, rollout plan, how to back out, and common questions.
+  - **Pitch:** `docs/why-genie-code-standards.html`, a self-contained interactive slide deck (Back/Next, dots, arrow keys, one slide per screen) for convincing the team, opening with what it is (a playbook, not an agent): a clickable route map of the process, the five phrases, the benefits, an example handoff, the hard rules, a before-and-after switch, cost, rollout plan, how to back out, and common questions.
+  - **Example files:** the pitch deck opens complete example `README.md`, `HANDOFF.md` and `CHANGELOG.md` files in a viewer, so people see exactly what they get.
   - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab.
 - **Why:** Every developer's Genie Code should follow the same strict, documented process, with known places to look for what changed, what's next and what's been decided.
 - **Decisions:**

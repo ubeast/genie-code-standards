@@ -32,8 +32,7 @@ You don't need to tell Genie Code to read the standards. Setup put them in your 
 | Start a new project | `new project <name>` |
 | Work on an existing project | `continue <project>` |
 | Build something | `brief:` + the template, or `interview me` |
-| Finish for now | `wrap up`, then start a new chat in the Genie Code panel |
-| Start fresh (like `/clear` in Claude Code) | `clear`: Genie Code offers to wrap up anything unrecorded, then tells you to start a new chat. Genie Code can't wipe its own memory; a new chat is the clean start. |
+| Finish for now, or start fresh | `wrap up`, then Genie Code's own `clear`, then `exit`. Always wrap up first: `clear` erases the conversation, and only what's in the project's files carries over. |
 | Check your rules version | `rules version` |
 
 ## Versions and staying up to date
@@ -113,7 +112,7 @@ Every project keeps the same files in its top folder, so you always know where t
 
 ## How we work (short version)
 
-- Start a project with `new project <name>`. Start a session with `continue <project>`. End it with `wrap up`, then start a new chat (or say `clear` to be walked through it).
+- Start a project with `new project <name>`. Start a session with `continue <project>`. End it with `wrap up`, then `clear` and `exit`.
 - One project per conversation.
 - Start new work with `brief:` (Build / For / Input / Output / Must / Not / Done when) or `interview me`.
 - `plan first` for anything big; `go` to proceed; `fixes:` plus a list to apply several fixes at once.

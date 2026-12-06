@@ -190,7 +190,7 @@ Never force-push.
 - Git: the commit and branch pushed; the check result; merged, waiting in a merge request (with link), or left on the branch (and why); branches cleaned up. Or "not a Git folder".
 - Decisions needed, if any.
 - The single next step.
-- "Safe to start fresh: start a new chat in the Genie Code panel, then say *continue <project>*."
+- "Safe to start fresh: type `clear`, then `exit`. Next time, say *continue <project>*."
 
 ## Rules
 
