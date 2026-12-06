@@ -1,6 +1,6 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-06 by Michael Schertz · **Branch:** feat/social-preview · **Merge:** waiting for the maintainer's approval (not pushed yet)
+**Last updated:** 2026-12-06 by Michael Schertz · **Branch:** `main` (everything merged; no open branches or pull requests)
 
 ## Done this session
 
@@ -14,6 +14,8 @@
 - Version check runs every session from the standards Git folder, whatever folder the developer works in, and says so if it can't run. Every pull request must raise `VERSION`. A test fails if this handoff falls behind the changelog. README "Changing the rules" now points to `AGENTS.md`. README "Best results": short sessions, then a fresh conversation reviews the work (2.0.3).
 - Social preview: an animated 1280×640 GIF whose first frame is the complete design. Uploaded in GitHub Settings → Social preview (checked: GitHub serves the exact file); in the repo as `docs/social-preview.gif`, shown at the top of the README and named in link-preview tags in `docs/index.html` (2.0.4).
 - New rule "Images in a README": Genie Code adds an image only when asked, never removes or changes one, and reports broken links; wrap up checks them; a test guards this repo's README image (2.1.0).
+- Merged `tests/test_single_source.py` into `tests/test_rules_consistency.py` (32 files → 31); no more tags.
+- This handoff now describes the state after its pull request is merged, so `main` never says "waiting" (2.1.1).
 - Checks: `pytest tests` passes locally and on GitHub.
 
 ## Decisions made this session
@@ -24,23 +26,23 @@
 - Hard rules are copied into each developer's pointer block (generated from the one file), so they apply even if Genie Code skips reading the rules file.
 - The deck shows how the process works, not the files' current contents, so its copies are never refreshed.
 - Name stays `genie-code-standards`.
-- Social preview: the light-through-the-cards design, rebuilt at full size; the GIF is used everywhere, since sites that can't animate show its first frame. `flow.png` (the same image, still) is the fallback if a site rejects GIFs.
+- GitHub is the master, always. A GitLab copy is a visitor's own choice and has no bearing on this project.
+- No tags: `VERSION` and `CHANGELOG.md` are the record; the old tags were deleted.
+- No rules version in project changelog entries: this repo's `CHANGELOG.md` is the rules log, and an entry's date maps to a version.
+- Social preview: the light-through-the-cards design, rebuilt at full size; the GIF is used everywhere, since sites that can't animate show its first frame. If a site ever rejects GIFs, upload a PNG of the GIF's first frame instead.
 
 ## Still to do (in order)
 
 1. In Databricks, clone the repo as a Git folder, run `setup/install_standards`, and save the start command it prints.
 2. Run `tests/genie-behaviour-checks.md` in Agent mode. Most important: check 2 (rules load even on a one-line question), checks 3–7 (start command and version messages) and check 15 (README images left alone).
 3. Demo on a throwaway project: `new project test`, add one shared function with a test, `wrap up`, then `clear`, `exit`, `continue test`.
-4. Set up your work GitLab copy with `docs/gitlab-setup.md`, and add the pipeline to the test project to confirm every job runs (the `tests` job needs Java and PySpark in the runner).
+4. Check the pipeline template in a GitLab project: follow `docs/gitlab-setup.md`, add the pipeline to the test project, and confirm every job runs (the `tests` job needs Java and PySpark in the runner).
 5. Open the deck in Databricks with `displayHTML` and check it displays and navigates.
 6. Fix anything that didn't work, raise `VERSION`, and merge through a pull request.
 
 ## Decisions needed
 
-- **Remaining file cut:** merge `tests/test_single_source.py` into `tests/test_rules_consistency.py` (same tests, one file fewer)? Recommend yes. Maintainer decides.
-- **Rules version in each project changelog entry** (so you can tell which rules a session followed)? Optional. Maintainer decides.
-- **Master copy:** keep GitHub as the master and copy to your work GitLab, or the reverse? Recommend GitHub, since it's the public project. Maintainer decides.
-- **Tags v1.4.4 and v1.5.0** point at commits whose `VERSION` was one step behind. Leave them, or move them (rewrites tags people may already have)? Recommend leave. Maintainer decides.
+- None.
 
 ## How to run and test
 
