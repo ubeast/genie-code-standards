@@ -147,9 +147,9 @@ td:first-child{font-weight:600}
 .pane.empty{align-content:center}
 .pane.empty p{color:var(--lime);margin:0}
 .peek{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
-.peek span{font-size:14px;font-weight:600}
-.peek button{font:600 14px ui-monospace,Menlo,Consolas,monospace;min-height:40px;padding:0 12px;border-radius:8px;border:1.5px solid var(--green);background:var(--bg);color:var(--ink);cursor:pointer}
-.peek button:hover{background:var(--green);color:#fff}
+.peek span{flex-basis:100%;font-size:15px;font-weight:700}
+.peek button{font:700 15px ui-monospace,Menlo,Consolas,monospace;min-height:48px;padding:0 16px;border-radius:9px;border:2px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+.peek button:hover{filter:brightness(1.25)}
 .peek button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 dialog#viewer{width:min(880px,94vw);height:min(86vh,900px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog#viewer[open]{display:flex;flex-direction:column}
@@ -168,6 +168,10 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
 .md table{font-size:14.5px;margin:6px 0}
 .md em{color:var(--soft)}
 .md .meta{font-size:14.5px}
+.fl{font:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
+.fl::after{content:" ↗";font-size:.85em;color:var(--lime)}
+.fl:hover{color:var(--lime)}
+.fl:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -268,6 +272,7 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
 <h2>What the next developer actually gets</h2>
 <p>At every <code>wrap up</code>, Genie Code leaves a note with the same five parts: the latest session plus everything still open. The full history goes in <code>CHANGELOG.md</code>, one entry per developer per day, newest at the top.</p>
 <p>When the next person says <code>continue</code>, Genie Code reads it and briefs them, decisions first. Old changelog entries are archived automatically, so it stays fast.</p>
+<div class="peek"><span>Open a complete example file to see what it looks like:</span><button data-f="readme">README.md</button><button data-f="handoff">HANDOFF.md</button><button data-f="changelog">CHANGELOG.md</button></div>
 </div>
 <div>
 <div class="file">
@@ -286,7 +291,6 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
 <div class="ask">Sam, in the Genie Code chat panel: <code>continue churn-report</code></div>
 <div class="reply"><b>Genie Code replies:</b> Hi Sam. Dana last worked on this on 3 Dec. One decision needs you first: keep 2 or 5 years of history? Then the next step is scheduling the Monday job.</div>
 <p class="note">Sam's Genie Code read Dana's handoff to write this reply. Example with made-up names and project.</p>
-<div class="peek"><span>See complete example files:</span><button data-f="readme">README.md</button><button data-f="handoff">HANDOFF.md</button><button data-f="changelog">CHANGELOG.md</button></div>
 </div>
 </div>
 </section>
@@ -447,10 +451,13 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
       "A handover takes minutes, not a meeting."]
   };
   const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  // Turn file names into buttons that open the example file in the viewer.
+  const fileLinks = s => s.replace(/\b(README|HANDOFF\.md|CHANGELOG\.md)\b/g, (m, f) =>
+    `<button class="fl" data-f="${f.startsWith("README") ? "readme" : f.startsWith("HANDOFF") ? "handoff" : "changelog"}" title="Open an example ${f}">${f}</button>`);
   const panel = document.getElementById("detail");
   const stops = [...document.querySelectorAll(".stop")];
   panel.innerHTML = Object.entries(steps).map(([k, [title, items, why]]) =>
-    `<div class="pane" data-k="${k}"><button class="x" aria-label="Close details">✕</button><h3>${esc(title)}</h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><p class="why">${esc(why)}</p></div>`).join("") + `<div class="pane empty" data-k=""><p>Click a station above to see what happens there.</p></div>`;
+    `<div class="pane" data-k="${k}"><button class="x" aria-label="Close details">✕</button><h3>${esc(title)}</h3><ul>${items.map(i => `<li>${fileLinks(esc(i))}</li>`).join("")}</ul><p class="why">${esc(why)}</p></div>`).join("") + `<div class="pane empty" data-k=""><p>Click a station above to see what happens there.</p></div>`;
   const panes = [...panel.children];
   panel.addEventListener("click", e => { if (e.target.closest(".x")) show(""); });
   const show = k => {
@@ -458,7 +465,7 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
     panes.forEach(d => d.setAttribute("aria-hidden", String(d.dataset.k !== k)));
   };
   stops.forEach(b => b.addEventListener("click", () => { b.classList.add("seen"); show(b.dataset.k); }));
-  show("new");
+  show("");
 
   const cmp = document.getElementById("cmp");
   const views = {"v-today": "only-today", "v-after": "only-after", "v-both": ""};
@@ -477,7 +484,7 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
     if (!viewer.open) { viewer.showModal ? viewer.showModal() : viewer.setAttribute("open", ""); }
   };
   const closeViewer = () => { viewer.close ? viewer.close() : viewer.removeAttribute("open"); };
-  document.querySelectorAll(".peek button").forEach(b => b.addEventListener("click", () => openFile(b.dataset.f)));
+  document.addEventListener("click", e => { const b = e.target.closest(".peek button, .fl"); if (b) openFile(b.dataset.f); });
   tabs.forEach(b => b.addEventListener("click", () => openFile(b.dataset.f)));
   document.getElementById("vclose").addEventListener("click", closeViewer);
   viewer.addEventListener("click", e => { if (e.target === viewer) closeViewer(); });
