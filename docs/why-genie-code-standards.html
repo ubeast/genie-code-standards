@@ -19,6 +19,8 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
+/* Databricks displayHTML can give the page no fixed height; this keeps the deck visible there. */
+body{min-height:584px}
 body{background:var(--bg);color:var(--ink);font:clamp(15px,2.1vh,17px)/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,7vh,60px);font-weight:800}
@@ -27,7 +29,7 @@ h3{font-size:clamp(16px,2.4vh,19px);font-weight:700;margin-bottom:4px}
 p{margin:0 0 10px;max-width:68ch}
 code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
 /* Deck: a native sideways scroller, one slide per screen */
-.deck{height:calc(100% - var(--bar));display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck{height:calc(100% - var(--bar));min-height:520px;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
 @media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
 .slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,4vh,48px) max(5vw,16px)}
@@ -658,39 +660,44 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 </template>
 <template data-file="HANDOFF.md"># Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-05 by Michael Schertz · **Branch:** main · **Merge:** not applicable (published directly to GitHub as the first version)
+**Last updated:** 2026-12-05 by Michael Schertz · **Branch:** main · **Merge:** not applicable (published directly to GitHub; there is no review process on the GitHub copy)
 
 ## Done this session
 
-- Built the full standards (version 1.6.4): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
-- All 35 tests pass (setup logic and the deck's copied files), and its code passes the pipeline's lint rules (checked on a Mac with Python 3.12).
-- Added `docs/why-genie-code-standards.html`, the interactive slide deck that pitches it to the team (version 1.6.4).
+- Built the full standards (version 1.6.5): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
+- Built the slide deck `docs/why-genie-code-standards.html` that pitches it to the team. It's live on GitHub Pages: https://ubeast.github.io/genie-code-standards/why-genie-code-standards.html
+- Final review: no secrets, emails or credentials in the repo; all 35 tests pass; lint (pipeline rules) and pipeline YAML pass. Fixed two things that would have broken at work: the setup notebook now reloads its module on re-run, and the deck keeps a minimum height inside Databricks `displayHTML`.
 - Published to GitHub: https://github.com/ubeast/genie-code-standards (public), for transfer to the work GitLab.
 
 ## Decisions made this session
 
-- The pitch deck shows this repo's real README, HANDOFF and CHANGELOG, copied in by `docs/embed_files.py`; run it after changing them.
-- Changelog: one entry per date and developer; a later session the same day extends that entry.
-- This repo follows its own standards: it has a handoff, a changelog, and tests for its code.
+- The deck shows this repo's real README, HANDOFF and CHANGELOG, copied in by `docs/embed_files.py`; run it after changing them (the tests fail until you do).
+- The deck stays in `docs/`, served by GitHub Pages; the README links to it at the top.
+- Describe it as "our team playbook for Genie Code"; labels say "written by AI" until Genie Code itself has produced real files.
 - The full list of the day's decisions is in the `CHANGELOG.md` entry for 2026-12-05.
 
 ## Still to do (in order)
 
-1. Transfer the repo to the work GitLab as a project named `genie-code-standards` (keep the folder structure and the hidden `.gitignore`).
+1. Transfer the repo to the work GitLab as a project named `genie-code-standards`. Keep the folder structure and the hidden files (`.gitignore`, `docs/.nojekyll`).
 2. Work through `docs/gitlab-setup.md`: protect `main`, merge settings, approvals, and ask the workspace admin to enable the Git CLI for Git folders.
 3. In Databricks, clone it as a Git folder, run `setup/install_standards` in **check** mode, then **install** mode.
-4. Test on a throwaway project: `new project test`, add one small shared function with a test, run `tests/run_tests`, then `wrap up` (check the branch, commit, merge request, handoff, changelog, credits and branch cleanup).
+4. Demo on a throwaway project: `new project test`, add one small shared function with a test, run `tests/run_tests`, `wrap up`, then `clear` and `exit`, then `continue test`. Check the branch, commit, merge request, handoff, changelog, credits and branch cleanup.
 5. Add the pipeline to the test project and confirm every job runs (the `tests` job needs Java and PySpark in the runner).
-6. Fix anything that didn't work here, raise `VERSION`, and transfer the update.
+6. Open the deck in Databricks with `displayHTML` and check it displays and navigates properly.
+7. Fix anything that didn't work, raise `VERSION`, run `docs/embed_files.py`, and transfer the update.
+8. Optional: replace the deck's copied files with real ones Genie Code produced in the pilot, then change the labels from "written by AI" to "written by Genie Code".
 
 ## Decisions needed
 
 - **Pipeline for this repo itself:** add `.gitlab-ci.yml` here so `pytest tests` runs on every merge request to the standards? Recommended once the work GitLab has a runner. Maintainer decides.
 - **Master copy:** keep editing on GitHub and transfer to GitLab, or make GitLab the master once the team adopts it? Maintainer decides.
+- **Ownership and licence:** the repo has no licence file. Before it becomes a team tool, check with your manager whether bringing a personally built tool into work needs anything (licence, ownership). Maintainer decides.
+- **Tags v1.4.4 and v1.5.0** point at commits whose `VERSION` file was one step behind (fixed in the next commit). Leave them, or move them (needs a force-push)? Recommend leave. Maintainer decides.
 
 ## How to run and test
 
 - **Tests (no Spark needed):** from this folder, `pytest tests`.
+- **Refresh the deck's copied files:** `python docs/embed_files.py`.
 - **Install for yourself (Databricks):** open `setup/install_standards`, set `mode`, and click Run all.
 - **Check the version:** `setup/install_standards` in check mode, or say `rules version` to Genie Code.
 </template>
@@ -698,7 +705,7 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-05 · Michael Schertz · 1.0.0–1.6.4
+## 2026-12-05 · Michael Schertz · 1.0.0–1.6.5
 
 - **Branches:** main
 - **Done:** Built the Genie Code standards from scratch:
@@ -713,6 +720,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - **"The AI writes the documentation" as the deck's core message:** a new slide 2 where `wrap up` is typed and the real files write themselves, with a live tally (2 words typed by you, every line written by AI); "Written by AI" stamps on the file buttons; a new first before/after row and FAQ on who writes the docs.
   - **"How it came about" slide:** why the process exists (manual entries forgotten or wrong), its daily benefits, and that it's being brought to Databricks as a pilot.
   - **Real files in the deck:** the pitch deck opens this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` (formatted or raw), copied in by `docs/embed_files.py`; `tests/test_embed_files.py` fails if the copies fall behind.
+  - **Final review:** no secrets or personal data; tests, lint and pipeline YAML pass. Fixed: the setup notebook reloads its module on re-run (otherwise an update could run old logic), and the deck keeps a minimum height inside Databricks `displayHTML`.
   - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab. The slides are served with GitHub Pages from `docs/` and linked at the top of the README.
 - **Why:** Every developer's Genie Code should follow the same strict, documented process, with known places to look for what changed, what's next and what's been decided.
 - **Decisions:**

@@ -56,7 +56,13 @@ from pathlib import Path
 if str(Path.cwd()) not in sys.path:
     sys.path.insert(0, str(Path.cwd()))
 
+import importlib
+
 import standards_setup as setup
+
+# Python keeps an imported module in memory for the life of the notebook session. Reload it so that after pulling a
+# new version, re-running this notebook uses the new logic rather than the copy loaded last time.
+setup = importlib.reload(setup)
 
 # COMMAND ----------
 
