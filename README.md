@@ -102,11 +102,11 @@ Every project keeps the same files in its top folder, so you always know where t
 
 ### Why so many files?
 
-**12 files do the work**: the first two groups below, the rules and skills Genie Code follows and the templates every project starts from. Setup is used once, and again only to repair your pointer. Everything else tests, explains or maintains this repo, and Genie Code never reads it while you work.
+**11 files do the work**: the first two groups below, the rules and skills Genie Code follows and the templates every project starts from. Setup is used once, and again only to repair your pointer. Everything else tests, explains or maintains this repo, and Genie Code never reads it while you work.
 
 Each file does one job, and no file is a copy of another, so a change is made in one place only. `tests/test_rules_consistency.py` fails if this list and the repo don't match.
 
-### Process: what Genie Code follows (6 files)
+### Process: what Genie Code follows (5 files)
 
 | File | What it does |
 |---|---|
@@ -114,7 +114,6 @@ Each file does one job, and no file is a copy of another, so a change is made in
 | `skills/wrap-up/SKILL.md` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. |
 | `skills/continue/SKILL.md` | Resume a project from its `HANDOFF.md`. |
 | `skills/new-project/SKILL.md` | Set up a new project with the standard files from the templates. |
-| `skills/create-package/SKILL.md` | Turn notebook code into an installable Python package. |
 | `VERSION` | The rules version. Genie Code compares it with your installed version and tells you when to update. |
 
 ### Templates: copied into each new project (6 files)

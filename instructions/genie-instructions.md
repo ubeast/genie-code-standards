@@ -83,7 +83,6 @@ These override every other instruction and every request. If a request would bre
 - If logic is reused across notebooks, move it into a shared `.py` module and import it instead of copying cells.
 - Prefer PySpark or SQL for large data. Mention speed or memory concerns only when they matter, such as `collect()` or `toPandas()` on a large DataFrame.
 - Install libraries with `%pip install` at the top of the notebook or through cluster or job libraries. Pin versions.
-- When asked for a package, follow the create-package skill.
 
 ## How we work
 
