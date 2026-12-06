@@ -105,7 +105,10 @@ Every project keeps the same files in its top folder, so you always know where t
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
 | `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
 | `setup/standards_setup.py` | The installer's logic, kept in a module so it can be tested | Stays here |
-| `tests/` | Tests for the installer's logic and for the deck's copied files. Run with `pytest tests`; no Spark needed | Stays here |
+| `tests/` | Tests for the installer's logic, the deck's copied files and the one-home rule. Run with `pytest tests`; no Spark needed | Stays here |
+| `requirements-dev.txt` | Pinned versions of the tools that check this repo (pytest, ruff) | Stays here |
+| `.github/workflows/checks.yml` | Runs the lint and tests on every push and pull request on GitHub | Stays here |
+| `LICENSE` | MIT licence | Stays here; keep it with any copy |
 | `AGENTS.md` | Rules for Genie Code when editing this repo | Stays here |
 | `HANDOFF.md` | Where this repo stands, what's next, decisions needed | Stays here |
 | `CHANGELOG.md` | History of rule changes, newest first | Stays here |
@@ -160,7 +163,7 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 ## Changing the rules
 
-- Open a merge request; the maintainer reviews it.
+- Work on a branch and open a merge request; the maintainer reviews it. The checks (lint and `pytest tests`, with tools from `requirements-dev.txt`) must pass before merging.
 - Keep rules short and plain-English: fewer, clearer rules are followed more reliably.
 - One rule, one home: change a team rule only in `instructions/genie-instructions.md`. Skills and templates point to it rather than repeating it, so there is nothing to keep in step.
 - Raise `VERSION`: MAJOR (`2.0.0`) when developers must change how they work, MINOR (`1.1.0`) for new rules or skills, PATCH (`1.0.1`) for wording fixes.
@@ -175,3 +178,7 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 - **Admin option:** a workspace admin could install the instructions and skills workspace-wide, so nobody needs to run setup. This repo is ready for that.
 - **Not yet tested:** file locations follow the Databricks Genie Code docs as of December 2026. If Genie Code doesn't pick something up, check those docs first.
 - **Credits and handoffs rely on Genie Code following instructions.** Check them during merge request review.
+
+## License
+
+MIT (see `LICENSE`). Anyone may use, change and share this, including inside their own Databricks workspace, as long as the licence and copyright notice stay with every copy.

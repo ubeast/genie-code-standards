@@ -2,17 +2,19 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-06 · Michael Schertz · 1.7.0
+## 2026-12-06 · Michael Schertz · 1.7.0–1.7.1
 
-- **Branches:** main
+- **Branches:** chore/single-source-and-repo-setup
 - **Done:**
   - New coding rule: concise docstrings (one or two lines, no parameter or return lists, since type hints cover them).
   - One rule, one home: team rules now live only in `instructions/genie-instructions.md`. `templates/AGENTS.template.md` keeps only project sections (About, Settings, Project-specific rules); the create-package skill points to the coding rules; the wrap-up skill copies `templates/gitignore.template` instead of keeping its own list.
   - `tests/test_single_source.py` fails if the template gains team-rule sections or a skill copies the `.gitignore` list.
+  - 1.7.1: MIT `LICENSE`; `requirements-dev.txt` pins pytest and ruff; `.github/workflows/checks.yml` runs lint and tests on every push and pull request. This repo now works on branches with pull requests, like every project.
 - **Why:** The same rules were written in three places, so a change to one left the others out of date with nothing to catch it.
 - **Decisions:**
+  - MIT licence: free for anyone to use in their own Databricks, keeping the notice.
   - A project's `AGENTS.md` no longer carries team rules, so developers get them only by running setup (or a workspace-wide install). No projects exist yet, so nothing needs migrating.
-- **Files:** `instructions/genie-instructions.md`, `templates/AGENTS.template.md`, `skills/create-package/SKILL.md`, `skills/new-project/SKILL.md`, `skills/wrap-up/SKILL.md`, `tests/test_single_source.py`, `AGENTS.md`, `README.md`, `VERSION`, `CHANGELOG.md`, `docs/why-genie-code-standards.html`
+- **Files:** `instructions/genie-instructions.md`, `templates/AGENTS.template.md`, `skills/create-package/SKILL.md`, `skills/new-project/SKILL.md`, `skills/wrap-up/SKILL.md`, `tests/test_single_source.py`, `AGENTS.md`, `README.md`, `VERSION`, `CHANGELOG.md`, `docs/why-genie-code-standards.html`, `LICENSE`, `requirements-dev.txt`, `.github/workflows/checks.yml`
 
 ## 2026-12-05 · Michael Schertz · 1.0.0–1.6.5
 

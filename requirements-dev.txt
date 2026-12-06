@@ -1,0 +1,4 @@
+# Tools for checking this repo (not needed on Databricks). Pinned so results don't change unexpectedly;
+# raise them deliberately, run the checks, and commit the new pins.
+pytest==9.1.1
+ruff==0.14.10

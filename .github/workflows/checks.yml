@@ -1,0 +1,25 @@
+# Runs this repo's own checks on every push and pull request, so a broken change can't reach main unnoticed.
+# The ruff rules match the project pipeline (templates/gitlab-ci.template.yml): real errors and missing type hints.
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          # The Python version of current Databricks runtimes.
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Lint (real errors and type hints)
+        run: ruff check --select F,ANN --ignore F821,E402,ANN401 .
+      - name: Tests
+        run: pytest tests
