@@ -2,7 +2,7 @@
 
 **Our team playbook for Genie Code.** A playbook of rules, skills and templates that makes our AI assistant follow the team's development process: documented, tested and handed over the same way every time.
 
-It isn't an AI agent (Genie Code is the agent, and Databricks runs it). It's the set of instructions that tells the agent how our team works. **New here? [▶ View the slides](https://ubeast.github.io/genie-code-standards/why-genie-code-standards.html)**: what it is, why we use it, and the real files it writes. (Offline or at work, open `docs/why-genie-code-standards.html` in a browser, or show it in a Databricks notebook with `displayHTML`.)
+It isn't an AI agent (Genie Code is the agent, and Databricks runs it). It's the set of instructions that tells the agent how our team works. **New here? [▶ View the slides](https://ubeast.github.io/genie-code-standards/)**: what it is, why we use it, and the real files it writes. (Offline or at work, open `docs/index.html` in a browser, or show it in a Databricks notebook with `displayHTML`.)
 
 ## Credits
 
@@ -90,34 +90,76 @@ Every project keeps the same files in its top folder, so you always know where t
 
 ## What's in this repo
 
-| Path | What it is | Where it ends up |
-|---|---|---|
-| `instructions/genie-instructions.md` | The team's hard rules, coding rules, way of working and phrases: the one home for every team rule | Read from your genie-code-standards folder in every conversation |
-| `instructions/pointer-block.md` | The block setup (or the start command) writes into your personal instructions: where to read the rules, your name, the version and the hard rules | Your personal instructions, filled in |
-| `START_HERE.md` | What Genie Code does when you say the start command: load the rules and repair the pointer block | Stays here |
-| `skills/wrap-up/` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. | Read from your genie-code-standards folder when needed (not copied) |
-| `skills/continue/` | Resume a project from its `HANDOFF.md` | Read from your genie-code-standards folder when needed (not copied) |
-| `skills/new-project/` | Set up a new project with all the standard files | Read from your genie-code-standards folder when needed (not copied) |
-| `skills/create-package/` | Turn notebook code into an installable Python package | Read from your genie-code-standards folder when needed (not copied) |
-| `templates/AGENTS.template.md` | Project details, settings and project-only rules | Copied into each new project as `AGENTS.md` by Genie Code |
-| `templates/README.template.md` | Starting README, Credits at the top | Copied into each new project as `README.md` by Genie Code |
-| `templates/gitlab-ci.template.yml` | Pipeline that checks every merge request | Copied into each new project as `.gitlab-ci.yml` by Genie Code |
-| `templates/gitignore.template` | Keeps data, secrets and caches out of Git | Copied into each new project as `.gitignore` by Genie Code (also added at wrap up if missing) |
-| `templates/tests/` | `conftest.py` (the `spark` fixture) and the `run_tests` notebook | Copied into each new project's `tests/` folder by Genie Code |
-| `VERSION` | The current rules version | Stays here; recorded in your instructions at install |
-| `docs/why-genie-code-standards.html` | The pitch: what this does for you and why the team uses it, as a slide deck with an interactive route map. Start here if you're new. Open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/why-genie-code-standards.html").read())`. | Stays here |
-| `docs/index.html`, `docs/.nojekyll` | Make GitHub Pages open the slides at the site's main address and serve `docs/` as plain files | Stays here |
-| `docs/embed_files.py` | Copies this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` into the pitch deck, so people can open them there. Run it after changing those files; a test fails if you forget. | Stays here |
-| `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
-| `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
-| `setup/standards_setup.py` | The installer's logic, kept in a module so it can be tested | Stays here |
-| `tests/` | Tests for the installer's logic, the deck's copied files, the one-home rule and that every reference in the rules points at something real. Run with `pytest tests`; no Spark needed. `tests/genie-behaviour-checks.md` lists the by-hand checks of Genie Code itself | Stays here |
-| `requirements-dev.txt` | Pinned versions of the tools that check this repo (pytest, ruff) | Stays here |
-| `.github/workflows/checks.yml` | Runs the lint and tests on every push and pull request on GitHub | Stays here |
-| `LICENSE` | MIT licence | Stays here; keep it with any copy |
-| `AGENTS.md` | Rules for Genie Code when editing this repo | Stays here |
-| `HANDOFF.md` | Where this repo stands, what's next, decisions needed | Stays here |
-| `CHANGELOG.md` | History of rule changes, newest first | Stays here |
+### Why so many files?
+
+**12 files do the work**: the first two groups below, the rules and skills Genie Code follows and the templates every project starts from. Setup is used once, and again only to repair your pointer. Everything else tests, explains or maintains this repo, and Genie Code never reads it while you work.
+
+Each file does one job, and no file is a copy of another, so a change is made in one place only. `tests/test_rules_consistency.py` fails if this list and the repo don't match.
+
+### Process: what Genie Code follows (6 files)
+
+| File | What it does |
+|---|---|
+| `instructions/genie-instructions.md` | The hard rules, coding rules, way of working and phrases: the one home for every team rule. Read from your genie-code-standards folder in every conversation. |
+| `skills/wrap-up/SKILL.md` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. |
+| `skills/continue/SKILL.md` | Resume a project from its `HANDOFF.md`. |
+| `skills/new-project/SKILL.md` | Set up a new project with the standard files from the templates. |
+| `skills/create-package/SKILL.md` | Turn notebook code into an installable Python package. |
+| `VERSION` | The rules version. Genie Code compares it with your installed version and tells you when to update. |
+
+### Templates: copied into each new project (6 files)
+
+| File | Becomes |
+|---|---|
+| `templates/AGENTS.template.md` | `AGENTS.md`: project details, settings and project-only rules |
+| `templates/README.template.md` | `README.md`, with Credits at the top |
+| `templates/gitlab-ci.template.yml` | `.gitlab-ci.yml`: the pipeline that checks every merge request |
+| `templates/gitignore.template` | `.gitignore`: keeps data, secrets and caches out of Git (also added at wrap up if missing) |
+| `templates/tests/conftest.py` | `tests/conftest.py`: the `spark` fixture for tests |
+| `templates/tests/run_tests.py` | `tests/run_tests`: the notebook that runs the tests on the cluster |
+
+### Setup: installs or repairs your pointer (4 files)
+
+| File | What it does |
+|---|---|
+| `START_HERE.md` | What Genie Code does when you say the start command: load the rules and repair the pointer block. |
+| `instructions/pointer-block.md` | The block written into your personal instructions: where to read the rules, your name, the version and the hard rules. |
+| `setup/install_standards.py` | The setup notebook (thin: widgets and calls). |
+| `setup/standards_setup.py` | The setup notebook's logic, kept in a module so it can be tested. |
+
+### Testing: checks this repo (7 files)
+
+| File | What it does |
+|---|---|
+| `tests/test_standards_setup.py` | Tests the setup logic. |
+| `tests/test_rules_consistency.py` | Checks every skill, template, file and hard rule the rules name exists, and that this list matches the repo. |
+| `tests/test_single_source.py` | Checks no template or skill copies a team rule. |
+| `tests/test_embed_files.py` | Checks the slide deck's copies of README, HANDOFF and CHANGELOG are current. |
+| `tests/genie-behaviour-checks.md` | By-hand checks that Genie Code itself follows the rules, run in Databricks before a release. |
+| `requirements-dev.txt` | Pinned versions of the test tools (pytest, ruff, pyyaml), so results are the same everywhere. |
+| `.github/workflows/checks.yml` | Runs the lint and tests on every push and pull request on GitHub. |
+
+Run the tests with `pytest tests`; no Spark needed.
+
+### For people: read, never run (6 files)
+
+| File | What it does |
+|---|---|
+| `README.md` | This guide. |
+| `LICENSE` | MIT licence. Keep it with any copy. |
+| [`docs/index.html`](https://ubeast.github.io/genie-code-standards/) | The slide deck: what this does and why. Start here if you're new. GitHub's file view shows only its source; the link opens it. Offline, open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/index.html").read())`. |
+| `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules. |
+| `HANDOFF.md` | Where this repo stands, what's next, decisions needed. |
+| `CHANGELOG.md` | History of rule changes, newest first. |
+
+### Repo upkeep: keeps this repo working (4 files)
+
+| File | What it does |
+|---|---|
+| `AGENTS.md` | Rules for Genie Code (or any AI) when editing this repo. |
+| `.gitignore` | Keeps caches and personal files out of this repo. |
+| `docs/.nojekyll` | Makes GitHub Pages serve `docs/` as plain files, so the slides show at the site's main address. |
+| `docs/embed_files.py` | Copies README, HANDOFF and CHANGELOG into the slide deck, so its file buttons work offline. Run it after changing those files; a test fails if you forget. |
 
 **Don't edit anything in this repo directly**, templates included. Copy a template into your project and edit the copy there. Changes to the rules or templates themselves go through the maintainer as a merge request, and are published as a new version.
 
