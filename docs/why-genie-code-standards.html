@@ -661,9 +661,9 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 ## Done this session
 
-- Built the full standards (version 1.6.2): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
+- Built the full standards (version 1.6.3): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
 - All 35 tests pass (setup logic and the deck's copied files), and its code passes the pipeline's lint rules (checked on a Mac with Python 3.12).
-- Added `docs/why-genie-code-standards.html`, the interactive slide deck that pitches it to the team (version 1.6.2).
+- Added `docs/why-genie-code-standards.html`, the interactive slide deck that pitches it to the team (version 1.6.3).
 - Published to GitHub: https://github.com/ubeast/genie-code-standards (public), for transfer to the work GitLab.
 
 ## Decisions made this session
@@ -697,7 +697,7 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-05 · Michael Schertz · 1.0.0–1.6.2
+## 2026-12-05 · Michael Schertz · 1.0.0–1.6.3
 
 - **Branches:** main
 - **Done:** Built the Genie Code standards from scratch:
@@ -777,10 +777,11 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
 
   const cmp = document.getElementById("cmp");
   const views = {"v-today": "only-today", "v-after": "only-after", "v-both": ""};
-  Object.keys(views).forEach(id => document.getElementById(id).addEventListener("click", () => {
+  const setView = id => {
     cmp.className = "stack " + views[id];
     Object.keys(views).forEach(o => document.getElementById(o).setAttribute("aria-pressed", String(o === id)));
-  }));
+  };
+  Object.keys(views).forEach(id => document.getElementById(id).addEventListener("click", () => setView(id)));
 
   // Example-file viewer: a modal with tabs; closes with its button, Esc, or a click on the backdrop.
   const viewer = document.getElementById("viewer"), vbody = document.getElementById("vbody");
@@ -896,9 +897,6 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
     step();
   };
   document.getElementById("replay").addEventListener("click", play);
-  let played = false;
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !played) { played = true; play(); } }),
-    {root: document.getElementById("deck"), threshold: 0.6}).observe(document.getElementById("who-writes-it"));
 
   // Slide navigation: Back/Next, dots, arrow keys, and #slide-name in the address so a slide can be linked to.
   const deck = document.getElementById("deck");
@@ -910,7 +908,15 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   const dotBtns = [...dots.children];
   let cur = 0;
   const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); deck.scrollTo({left: i * deck.clientWidth}); };
+  const resets = {
+    "how-it-works": () => { show(""); stops.forEach(b => b.classList.remove("seen")); },
+    "compare": () => setView("v-today"),
+    "who-writes-it": () => play(),
+    "handover": () => document.querySelector(".peek")?.classList.remove("seen")
+  };
+  let shown = -1;
   const mark = i => {
+    if (i !== shown) { shown = i; resets[slides[i].id]?.(); }
     cur = i;
     dotBtns.forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
     count.textContent = `${i + 1} / ${slides.length}`;

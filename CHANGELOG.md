@@ -2,7 +2,7 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-05 · Michael Schertz · 1.0.0–1.6.2
+## 2026-12-05 · Michael Schertz · 1.0.0–1.6.3
 
 - **Branches:** main
 - **Done:** Built the Genie Code standards from scratch:
