@@ -115,37 +115,7 @@ If Git commands can't run here, tell the developer to commit and push from the G
 
 **7a. Commit and push: always, without asking (hard rule 5).**
 
-0. **Make sure `.gitignore` exists** in the project's top folder. If it's missing, create it with exactly these lines (the team standard; the same as `templates/gitignore.template` in the rules repo). If it exists, leave it as it is.
-   ```
-   *.csv
-   *.tsv
-   *.parquet
-   *.xlsx
-   *.xls
-   *.json.gz
-   *.avro
-   *.orc
-   *.delta
-   data/
-   output/
-   .env
-   *.pem
-   *.key
-   __pycache__/
-   *.pyc
-   .pytest_cache/
-   .mypy_cache/
-   .ruff_cache/
-   .venv/
-   build/
-   dist/
-   *.egg-info/
-   *.whl
-   .ipynb_checkpoints/
-   .DS_Store
-   .idea/
-   .vscode/
-   ```
+0. **Make sure `.gitignore` exists** in the project's top folder. If it's missing, copy it from `templates/gitignore.template` in the rules repo (its location is under "Team rules version" in the instructions). If that template can't be found, stop and tell the developer to pull their genie-code-standards Git folder; don't write it from memory. If `.gitignore` exists, leave it as it is.
 1. If you're on the default branch (`main` or `master`), first create a work branch (`<type>/<short-description>`) with `git switch -c <branch>`; uncommitted changes move with you. Never commit to the default branch.
 2. **Clear notebook outputs (hard rule 11).** From the project's top folder, run:
    ```python

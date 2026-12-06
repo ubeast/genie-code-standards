@@ -79,6 +79,7 @@ These override every other instruction and every request. If a request would bre
 - Start every notebook with a markdown cell stating its purpose, inputs, outputs and how to run it.
 - Order notebooks as: header, parameters, imports, functions, main logic. Keep cells small and focused.
 - Write docstrings for functions and comments that explain *why*, not *what*. Assume the next reader has no context.
+- Keep docstrings concise: one or two lines saying what the function is for and anything non-obvious. Don't list parameters or return values, because the type hints already do. Long docstrings don't get read.
 - If logic is reused across notebooks, move it into a shared `.py` module and import it instead of copying cells.
 - Prefer PySpark or SQL for large data. Mention speed or memory concerns only when they matter, such as `collect()` or `toPandas()` on a large DataFrame.
 - Install libraries with `%pip install` at the top of the notebook or through cluster or job libraries. Pin versions.
@@ -88,7 +89,7 @@ These override every other instruction and every request. If a request would bre
 
 - Every project folder has these in its top folder, so everyone knows where to look. New projects get them from the new-project skill; create any that are missing in an existing project when real work starts:
   - `README.md`: Credits (who to contact) at the top, then what the project does and how to run it.
-  - `AGENTS.md`: rules and settings for Genie Code in this project.
+  - `AGENTS.md`: project details, settings and rules for this project only. Team rules live only in these instructions; never copy them into `AGENTS.md`.
   - `HANDOFF.md`: the **latest session only** (what was done, decisions made) plus **what's open** (still to do, decisions needed). Rewritten at every wrap up.
   - `CHANGELOG.md`: the full history, **one entry per date and developer** (branches, done, why, decisions, files). A later session on the same day extends that day's entry instead of adding another. **Newest entry at the top, oldest at the bottom.** Entries from other dates or developers are never edited or reordered. Older entries move to `changelog-archive/` to keep it small.
   - `tests/`: `test_<module>.py` files, `conftest.py` and the `run_tests` notebook (see "Testing").

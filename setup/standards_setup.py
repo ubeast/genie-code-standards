@@ -17,6 +17,9 @@ SKILLS_DIR_PARTS: tuple[str, ...] = (".assistant", "skills")
 
 # Paths inside this repo, relative to its root.
 REPO_INSTRUCTIONS: str = "instructions/genie-instructions.md"
+# The block written into each developer's instructions file. START_HERE.md fills in the same file, so there's one copy.
+REPO_POINTER_BLOCK: str = "instructions/pointer-block.md"
+REPO_START_FILE: str = "START_HERE.md"
 REPO_INSTRUCTIONS_DIR: str = "instructions"
 REPO_SKILLS_DIR: str = "skills"
 REPO_VERSION_FILE: str = "VERSION"
@@ -24,16 +27,20 @@ REPO_VERSION_FILE: str = "VERSION"
 # Branches tried, in order, when Git can't tell us the remote's default branch.
 DEFAULT_BRANCH_CANDIDATES: tuple[str, ...] = ("main", "master")
 
-# Marker lines around the team block, so re-running replaces the old team rules instead of adding a second copy,
-# and anything the developer wrote themselves is left alone.
+# Marker lines around the team block, so re-running replaces the old block instead of adding a second copy, and
+# anything the developer wrote themselves is left alone. They must match the first and last lines of
+# instructions/pointer-block.md (a test checks), and must never change: older installs are found by them.
 BLOCK_START: str = "<!-- genie-code-standards:start (managed by install_standards; edits here are overwritten) -->"
 BLOCK_END: str = "<!-- genie-code-standards:end -->"
 
 # The line in the instructions file that records the installed version; check mode reads it back.
 VERSION_LINE_PREFIX: str = "- Installed team rules version:"
 
-# Files never copied into a developer's skills folder (operating-system clutter).
-IGNORED_FILE_NAMES: frozenset[str] = frozenset({".DS_Store"})
+# What a developer says to Genie Code to load the rules and repair the pointer. Setup prints it with their path.
+START_COMMAND: str = "genie read the development instructions: {path}"
+
+# The heading of the section copied into the pointer block, so the hard rules apply even if the full file isn't read.
+HARD_RULES_HEADING: str = "## HARD RULES"
 
 # Seconds to wait for a Git command before treating Git as unavailable.
 GIT_TIMEOUT_SECONDS: int = 60
@@ -147,29 +154,28 @@ def is_newer(candidate: str, current: str) -> bool:
     return version_key(candidate) > version_key(current)
 
 
-def developer_section(first_name: str, full_name: str) -> str:
-    """Return the "Developer" section that tells Genie Code who it's working with."""
-    return (
-        "## Developer\n\n"
-        f"- I am {full_name}. My first name is {first_name}.\n"
-        f'- Address me as "{first_name}" in your replies.\n'
-        f'- Record me as "{full_name}" in project README credits.\n'
+def hard_rules_section(instructions: str) -> str:
+    """The `## HARD RULES` section of the instructions, from its heading up to the next `## ` heading."""
+    start: int = instructions.find(HARD_RULES_HEADING)
+    if start == -1:
+        raise ValueError(f"The instructions have no '{HARD_RULES_HEADING}' section.")
+    end: int = instructions.find("\n## ", start + len(HARD_RULES_HEADING))
+    return instructions[start : end if end != -1 else None].strip()
+
+
+def render_pointer_block(repo_root: Path, version: str, branch: str, first_name: str, full_name: str) -> str:
+    """The filled-in pointer block, without its marker lines (merge_team_block adds them)."""
+    template: str = (repo_root / REPO_POINTER_BLOCK).read_text(encoding="utf-8").strip()
+    inner: str = template.removeprefix(BLOCK_START).removesuffix(BLOCK_END).strip()
+    rules: str = hard_rules_section((repo_root / REPO_INSTRUCTIONS).read_text(encoding="utf-8"))
+    return inner.format(
+        repo=repo_root, version=version, branch=branch, first_name=first_name, full_name=full_name, hard_rules=rules
     )
 
 
-def version_section(repo_root: Path, version: str, branch: str) -> str:
-    """Return the section recording the installed version and how Genie Code checks for a newer one."""
-    return (
-        "## Team rules version\n\n"
-        f"{VERSION_LINE_PREFIX} {version}\n"
-        f"- Rules repo: `{repo_root}` (default branch `{branch}`).\n"
-        "- At the start of each session, if Git commands work, check for a newer version without pulling: run "
-        f"`git -C {repo_root} fetch --quiet origin`, then `git -C {repo_root} show origin/{branch}:VERSION`. "
-        f"If that version is newer than {version}, tell me before anything else: "
-        f'"Team rules version <new> is available (you have {version}). Pull your genie-code-standards Git folder, '
-        'then re-run setup/install_standards." Then carry on with my request.\n'
-        "- When I say `rules version`, report the installed version and the latest version the same way.\n"
-    )
+def start_command(repo_root: Path) -> str:
+    """The start command with this developer's path to START_HERE.md filled in."""
+    return START_COMMAND.format(path=repo_root / REPO_START_FILE)
 
 
 def merge_team_block(existing: str, team_text: str) -> str:
@@ -183,15 +189,11 @@ def merge_team_block(existing: str, team_text: str) -> str:
     return existing.rstrip() + separator + block + "\n"
 
 
-def install_instructions(repo_root: Path, home: Path, header: str, dry_run: bool) -> str:
-    """Write the header sections and team instructions into the developer's instructions file.
-
-    Only the text between the marker lines is replaced. Returns a one-line message saying what happened.
-    """
+def install_instructions(home: Path, block: str, dry_run: bool) -> str:
+    """Write the pointer block into the developer's instructions file, keeping their own text. Returns a message."""
     target: Path = home / INSTRUCTIONS_FILE_NAME
-    team_text: str = header + "\n" + (repo_root / REPO_INSTRUCTIONS).read_text(encoding="utf-8")
     existing: str = target.read_text(encoding="utf-8") if target.exists() else ""
-    merged: str = merge_team_block(existing, team_text)
+    merged: str = merge_team_block(existing, block)
     if merged == existing:
         return f"Instructions: already up to date ({target})"
     action: str = "update" if target.exists() else "create"
@@ -202,31 +204,21 @@ def install_instructions(repo_root: Path, home: Path, header: str, dry_run: bool
     return f"Instructions: {action}d {target}"
 
 
-def install_skills(repo_root: Path, home: Path, dry_run: bool) -> list[str]:
-    """Copy each skill folder from the repo to the developer's skills folder, replacing same-named skills only.
+def remove_copied_skills(repo_root: Path, home: Path, dry_run: bool) -> list[str]:
+    """Delete skill copies left by older installs (same name as a repo skill); other skills are untouched.
 
-    Skills the developer added themselves, with other names, are not touched. Returns one message per skill.
+    Skills are now read from the Git folder, so an old copy would be out of date and could be followed instead.
     """
-    source_dir: Path = repo_root / REPO_SKILLS_DIR
     target_dir: Path = home.joinpath(*SKILLS_DIR_PARTS)
-    skills: list[Path] = sorted(p for p in source_dir.iterdir() if (p / "SKILL.md").is_file())
-    if not skills:
-        return [f"Skills: none found in {source_dir}"]
-    messages: list[str] = []
-    for skill in skills:
-        destination: Path = target_dir / skill.name
-        action: str = "replace" if destination.exists() else "add"
-        if dry_run:
-            messages.append(f"Skills: would {action} {destination}")
-            continue
-        destination.mkdir(parents=True, exist_ok=True)
-        for file in skill.rglob("*"):
-            if file.is_file() and file.name not in IGNORED_FILE_NAMES:
-                out: Path = destination / file.relative_to(skill)
-                out.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(file, out)
-        messages.append(f"Skills: {action}d {destination}")
-    return messages
+    names: list[str] = sorted(p.name for p in (repo_root / REPO_SKILLS_DIR).iterdir() if (p / "SKILL.md").is_file())
+    copies: list[Path] = [target_dir / name for name in names if (target_dir / name / "SKILL.md").is_file()]
+    if not copies:
+        return ["Skills: no old copies to remove"]
+    verb: str = "would remove" if dry_run else "removed"
+    for copy in copies:
+        if not dry_run:
+            shutil.rmtree(copy)
+    return [f"Skills: {verb} old copy {copy}" for copy in copies]
 
 
 def version_status(installed: str | None, here: str, latest: str | None) -> str:

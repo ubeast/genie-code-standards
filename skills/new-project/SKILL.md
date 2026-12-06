@@ -31,7 +31,7 @@ Copy each template, fill in the placeholders (`<...>`), and delete the template'
 | Create | From | Fill in |
 |---|---|---|
 | `README.md` | `templates/README.template.md` | Title = the folder name, with capitals and spaces only (`customer-churn-report` → `Customer Churn Report`); one-line purpose; **Credits** with the developer as **Created by** and today's date (Contributors: "None yet"), inputs and outputs if known. Credits stays at the top. |
-| `AGENTS.md` | `templates/AGENTS.template.md` | "About this project" (purpose, main tables, owner). Keep "Settings" and the rules as they are. |
+| `AGENTS.md` | `templates/AGENTS.template.md` | "About this project" (purpose, main tables, owner). Keep "Settings" as it is. |
 | `.gitignore` | `templates/gitignore.template` | Nothing; copy as is. Git folders only. |
 | `.gitlab-ci.yml` | `templates/gitlab-ci.template.yml` | Set `PYTHON_IMAGE` to the cluster's Python version if known. Git folders only. |
 | `HANDOFF.md` | The structure in the wrap-up skill | Done: "Project created". Decisions made: any made so far in this conversation. Still to do: the first steps. Decisions needed: anything open. |

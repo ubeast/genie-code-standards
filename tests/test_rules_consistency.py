@@ -1,0 +1,116 @@
+"""Checks that the rules, skills and templates hang together: every reference points at something real.
+
+Genie Code can't follow a rule that names a missing skill, template or hard rule, so these catch broken links early.
+"""
+
+import py_compile
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+import yaml
+
+REPO_ROOT: Path = Path(__file__).resolve().parent.parent
+INSTRUCTIONS: Path = REPO_ROOT / "instructions" / "genie-instructions.md"
+SKILLS_DIR: Path = REPO_ROOT / "skills"
+
+# The files Genie Code reads or copies, where a broken reference would mislead it.
+RULE_FILES: list[Path] = sorted(
+    [
+        *REPO_ROOT.glob("instructions/*.md"),
+        *SKILLS_DIR.glob("*/SKILL.md"),
+        *REPO_ROOT.glob("templates/*.md"),
+        REPO_ROOT / "START_HERE.md",
+        REPO_ROOT / "AGENTS.md",
+        REPO_ROOT / "README.md",
+    ]
+)
+
+# Made-up addresses used in examples. Any other email address in the repo is treated as personal data.
+EXAMPLE_EMAIL_DOMAINS: frozenset[str] = frozenset({"company.com", "corp.org", "x.com"})
+
+# Shapes of real credentials that must never be committed (GitHub, Databricks, AWS, private keys).
+SECRET_PATTERNS: list[str] = [r"gh[pousr]_[A-Za-z0-9]{30,}", r"dapi[0-9a-f]{32}", r"AKIA[0-9A-Z]{16}", r"BEGIN [A-Z ]*PRIVATE KEY"]
+
+
+def tracked_text_files() -> list[Path]:
+    """Every file Git tracks, skipping ones that aren't UTF-8 text."""
+    names: list[str] = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "ls-files"], capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    files: list[Path] = []
+    for name in names:
+        path: Path = REPO_ROOT / name
+        try:
+            path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, FileNotFoundError):
+            continue
+        files.append(path)
+    return files
+
+
+def hard_rule_count() -> int:
+    section: str = INSTRUCTIONS.read_text(encoding="utf-8").split("## HARD RULES", 1)[1].split("\n## ", 1)[0]
+    return len(re.findall(r"^\d+\. ", section, flags=re.M))
+
+
+@pytest.mark.parametrize("path", RULE_FILES, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_named_skills_exist(path: Path) -> None:
+    for name in re.findall(r"\bthe ([a-z]+(?:-[a-z]+)*) skill\b", path.read_text(encoding="utf-8")):
+        assert (SKILLS_DIR / name / "SKILL.md").is_file(), f"{path.name} names a missing skill: {name}"
+
+
+@pytest.mark.parametrize("path", RULE_FILES, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_hard_rule_numbers_exist(path: Path) -> None:
+    count: int = hard_rule_count()
+    for number in re.findall(r"\bhard rule (\d+)", path.read_text(encoding="utf-8"), flags=re.I):
+        assert 1 <= int(number) <= count, f"{path.name} cites hard rule {number}; there are {count}"
+
+
+@pytest.mark.parametrize("path", RULE_FILES, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_named_repo_paths_exist(path: Path) -> None:
+    text: str = path.read_text(encoding="utf-8")
+    for relative in re.findall(r"`(?:\{repo\}/|<repo>/)?((?:templates|instructions|skills|setup|docs)/[^`<>{}*\s]+)`", text):
+        # Databricks shows notebooks without their .py extension.
+        found: bool = (REPO_ROOT / relative).exists() or (REPO_ROOT / f"{relative}.py").exists()
+        assert found, f"{path.name} names a missing file: {relative}"
+
+
+def test_skills_have_matching_name_and_a_description() -> None:
+    for skill in SKILLS_DIR.glob("*/SKILL.md"):
+        front: dict[str, str] = yaml.safe_load(skill.read_text(encoding="utf-8").split("---")[1])
+        assert front["name"] == skill.parent.name, f"{skill}: name doesn't match its folder"
+        assert front.get("description", "").strip(), f"{skill}: no description"
+
+
+def test_top_changelog_entry_lists_the_current_version() -> None:
+    version: str = (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    heading: str = next(line for line in (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8").splitlines() if line.startswith("## "))
+    assert re.search(rf"(·|–)\s*{re.escape(version)}\s*$", heading), f"Top changelog entry doesn't list {version}: {heading}"
+
+
+def test_yaml_files_parse() -> None:
+    for path in [*REPO_ROOT.glob("templates/*.yml"), *REPO_ROOT.glob(".github/workflows/*.yml")]:
+        yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def test_python_templates_compile(tmp_path: Path) -> None:
+    for path in REPO_ROOT.glob("templates/**/*.py"):
+        py_compile.compile(str(path), cfile=str(tmp_path / f"{path.stem}.pyc"), doraise=True)
+
+
+def test_start_command_is_the_same_everywhere() -> None:
+    phrase: str = "genie read the development instructions"
+    for name in ("START_HERE.md", "instructions/pointer-block.md", "README.md", "setup/standards_setup.py"):
+        assert phrase in (REPO_ROOT / name).read_text(encoding="utf-8"), f"{name} doesn't use the start command"
+
+
+def test_no_personal_data_or_secrets() -> None:
+    for path in tracked_text_files():
+        text: str = path.read_text(encoding="utf-8")
+        for domain in re.findall(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9.-]+\.[a-z]{2,})", text):
+            assert domain in EXAMPLE_EMAIL_DOMAINS, f"{path.relative_to(REPO_ROOT)} has a real-looking email (@{domain})"
+        assert not re.search(r"(?<!/Workspace)/Users/[A-Za-z]", text), f"{path.relative_to(REPO_ROOT)} has a local home path"
+        for pattern in SECRET_PATTERNS:
+            assert not re.search(pattern, text), f"{path.relative_to(REPO_ROOT)} looks like it holds a secret"
