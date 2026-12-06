@@ -11,7 +11,7 @@
 
 ## Decisions made this session
 
-- The deck shows this repo's real README, HANDOFF and CHANGELOG, copied in by `docs/embed_files.py`; run it after changing them (the tests fail until you do).
+- The deck holds a fixed snapshot of this repo's README, HANDOFF and CHANGELOG as examples of what the process writes. It's never refreshed: it shows how the process works, not the files' current contents.
 - The deck stays in `docs/`, served by GitHub Pages; the README links to it at the top.
 - Describe it as "our team playbook for Genie Code"; labels say "written by AI" until Genie Code itself has produced real files.
 - The full list of the day's decisions is in the `CHANGELOG.md` entry for 2026-12-05.
@@ -24,7 +24,7 @@
 4. Demo on a throwaway project: `new project test`, add one small shared function with a test, run `tests/run_tests`, `wrap up`, then `clear` and `exit`, then `continue test`. Check the branch, commit, merge request, handoff, changelog, credits and branch cleanup.
 5. Add the pipeline to the test project and confirm every job runs (the `tests` job needs Java and PySpark in the runner).
 6. Open the deck in Databricks with `displayHTML` and check it displays and navigates properly.
-7. Fix anything that didn't work, raise `VERSION`, run `docs/embed_files.py`, and transfer the update.
+7. Fix anything that didn't work, raise `VERSION`, and transfer the update.
 8. Optional: replace the deck's copied files with real ones Genie Code produced in the pilot, then change the labels from "written by AI" to "written by Genie Code".
 
 ## Decisions needed
@@ -37,6 +37,5 @@
 ## How to run and test
 
 - **Tests (no Spark needed):** from this folder, `pytest tests`.
-- **Refresh the deck's copied files:** `python docs/embed_files.py`.
 - **Install for yourself (Databricks):** open `setup/install_standards`, set `mode`, and click Run all.
 - **Check the version:** `setup/install_standards` in check mode, or say `rules version` to Genie Code.

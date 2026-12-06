@@ -127,14 +127,13 @@ Each file does one job, and no file is a copy of another, so a change is made in
 | `setup/install_standards.py` | The setup notebook (thin: widgets and calls). |
 | `setup/standards_setup.py` | The setup notebook's logic, kept in a module so it can be tested. |
 
-### Testing: checks this repo (7 files)
+### Testing: checks this repo (6 files)
 
 | File | What it does |
 |---|---|
 | `tests/test_standards_setup.py` | Tests the setup logic. |
 | `tests/test_rules_consistency.py` | Checks every skill, template, file and hard rule the rules name exists, and that this list matches the repo. |
 | `tests/test_single_source.py` | Checks no template or skill copies a team rule. |
-| `tests/test_embed_files.py` | Checks the slide deck's copies of README, HANDOFF and CHANGELOG are current. |
 | `tests/genie-behaviour-checks.md` | By-hand checks that Genie Code itself follows the rules, run in Databricks before a release. |
 | `requirements-dev.txt` | Pinned versions of the test tools (pytest, ruff, pyyaml), so results are the same everywhere. |
 | `.github/workflows/checks.yml` | Runs the lint and tests on every push and pull request on GitHub. |
@@ -147,19 +146,18 @@ Run the tests with `pytest tests`; no Spark needed.
 |---|---|
 | `README.md` | This guide. |
 | `LICENSE` | MIT licence. Keep it with any copy. |
-| [`docs/index.html`](https://ubeast.github.io/genie-code-standards/) | The slide deck: what this does and why. Start here if you're new. GitHub's file view shows only its source; the link opens it. Offline, open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/index.html").read())`. |
+| [`docs/index.html`](https://ubeast.github.io/genie-code-standards/) | The slide deck: what this does and why. Start here if you're new. It holds a fixed snapshot of this repo's README, HANDOFF and CHANGELOG as examples, so it works offline; the snapshot is never refreshed. GitHub's file view shows only its source; the link opens it. Offline, open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/index.html").read())`. |
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules. |
 | `HANDOFF.md` | Where this repo stands, what's next, decisions needed. |
 | `CHANGELOG.md` | History of rule changes, newest first. |
 
-### Repo upkeep: keeps this repo working (4 files)
+### Repo upkeep: keeps this repo working (3 files)
 
 | File | What it does |
 |---|---|
 | `AGENTS.md` | Rules for Genie Code (or any AI) when editing this repo. |
 | `.gitignore` | Keeps caches and personal files out of this repo. |
 | `docs/.nojekyll` | Makes GitHub Pages serve `docs/` as plain files, so the slides show at the site's main address. |
-| `docs/embed_files.py` | Copies README, HANDOFF and CHANGELOG into the slide deck, so its file buttons work offline. Run it after changing those files; a test fails if you forget. |
 
 **Don't edit anything in this repo directly**, templates included. Copy a template into your project and edit the copy there. Changes to the rules or templates themselves go through the maintainer as a merge request, and are published as a new version.
 
