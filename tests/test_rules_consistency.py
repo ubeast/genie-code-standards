@@ -128,6 +128,9 @@ def test_readme_lists_every_file_once_with_correct_counts() -> None:
     readme: str = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     section: str = readme.split("## What's in this repo", 1)[1].split("\n## ", 1)[0]
     listed: list[str] = []
+    counts: list[int] = [int(n) for n in re.findall(r"^### .*\((\d+) files\)", section, flags=re.M)]
+    stated: re.Match[str] | None = re.search(r"\*\*(\d+) files do the work\*\*: the first two groups", section)
+    assert stated and int(stated.group(1)) == sum(counts[:2]), "README's 'N files do the work' must equal the first two groups"
     for group in re.split(r"^### ", section, flags=re.M)[1:]:
         heading: str = group.splitlines()[0]
         rows: list[str] = re.findall(r"^\| \[?`([^`]+)`", group, flags=re.M)

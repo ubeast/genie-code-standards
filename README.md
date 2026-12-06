@@ -92,7 +92,7 @@ Every project keeps the same files in its top folder, so you always know where t
 
 ### Why so many files?
 
-Only the first two groups below are what a developer's work depends on: the rules and skills Genie Code follows, and the templates every project starts from. Setup is used once, and again only to repair your pointer. Everything else tests, explains or maintains this repo, and Genie Code never reads it while you work.
+**12 files do the work**: the first two groups below, the rules and skills Genie Code follows and the templates every project starts from. Setup is used once, and again only to repair your pointer. Everything else tests, explains or maintains this repo, and Genie Code never reads it while you work.
 
 Each file does one job, and no file is a copy of another, so a change is made in one place only. `tests/test_rules_consistency.py` fails if this list and the repo don't match.
 
