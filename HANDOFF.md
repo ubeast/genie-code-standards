@@ -13,6 +13,7 @@
 - Deck copies are a fixed snapshot; removed the refresh script and its test (2.0.2).
 - Version check runs every session from the standards Git folder, whatever folder the developer works in, and says so if it can't run. Every pull request must raise `VERSION`. A test fails if this handoff falls behind the changelog. README "Changing the rules" now points to `AGENTS.md`. README "Best results": short sessions, then a fresh conversation reviews the work (2.0.3).
 - Social preview: an animated 1280×640 GIF whose first frame is the complete design. Uploaded in GitHub Settings → Social preview (checked: GitHub serves the exact file); in the repo as `docs/social-preview.gif`, shown at the top of the README and named in link-preview tags in `docs/index.html` (2.0.4).
+- New rule "Images in a README": Genie Code adds an image only when asked, never removes or changes one, and reports broken links; wrap up checks them; a test guards this repo's README image (2.1.0).
 - Checks: `pytest tests` passes locally and on GitHub.
 
 ## Decisions made this session
@@ -28,7 +29,7 @@
 ## Still to do (in order)
 
 1. In Databricks, clone the repo as a Git folder, run `setup/install_standards`, and save the start command it prints.
-2. Run `tests/genie-behaviour-checks.md` in Agent mode. Most important: check 2 (rules load even on a one-line question) and checks 3–7 (start command and version messages).
+2. Run `tests/genie-behaviour-checks.md` in Agent mode. Most important: check 2 (rules load even on a one-line question), checks 3–7 (start command and version messages) and check 15 (README images left alone).
 3. Demo on a throwaway project: `new project test`, add one shared function with a test, `wrap up`, then `clear`, `exit`, `continue test`.
 4. Set up your work GitLab copy with `docs/gitlab-setup.md`, and add the pipeline to the test project to confirm every job runs (the `tests` job needs Java and PySpark in the runner).
 5. Open the deck in Databricks with `displayHTML` and check it displays and navigates.
