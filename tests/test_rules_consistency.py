@@ -1,6 +1,7 @@
 """Checks that the rules, skills and templates hang together: every reference points at something real.
 
 Genie Code can't follow a rule that names a missing skill, template or hard rule, so these catch broken links early.
+They also guard "one rule, one home": templates and skills point to the rules instead of copying them, so nothing drifts.
 """
 
 import py_compile
@@ -14,6 +15,11 @@ import yaml
 REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 INSTRUCTIONS: Path = REPO_ROOT / "instructions" / "genie-instructions.md"
 SKILLS_DIR: Path = REPO_ROOT / "skills"
+AGENTS_TEMPLATE: Path = REPO_ROOT / "templates" / "AGENTS.template.md"
+GITIGNORE_TEMPLATE: Path = REPO_ROOT / "templates" / "gitignore.template"
+
+# The only sections a project's AGENTS.md may have; anything else would be a copy of team rules.
+PROJECT_SECTIONS: list[str] = ["About this project", "Settings", "Project-specific rules"]
 
 # The files Genie Code reads or copies, where a broken reference would mislead it.
 RULE_FILES: list[Path] = sorted(
@@ -162,3 +168,23 @@ def test_handoff_is_as_current_as_the_changelog() -> None:
     latest: re.Match[str] | None = re.search(r"^## (\d{4}-\d{2}-\d{2})", changelog, flags=re.M)
     assert updated and latest, "HANDOFF.md needs a 'Last updated' date and CHANGELOG.md a dated entry"
     assert updated.group(1) == latest.group(1), "HANDOFF.md is older than the newest changelog entry: rewrite it"
+
+
+def test_agents_template_holds_only_project_sections() -> None:
+    sections: list[str] = re.findall(r"^## (.+)$", AGENTS_TEMPLATE.read_text(encoding="utf-8"), flags=re.M)
+    assert sections == PROJECT_SECTIONS, (
+        "templates/AGENTS.template.md must hold only project-specific sections. "
+        "Put team rules in instructions/genie-instructions.md instead."
+    )
+
+
+def test_no_skill_copies_the_gitignore_template() -> None:
+    patterns: list[str] = [
+        line.strip()
+        for line in GITIGNORE_TEMPLATE.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.startswith("#")
+    ]
+    for skill in SKILLS_DIR.glob("*/SKILL.md"):
+        lines: set[str] = {line.strip() for line in skill.read_text(encoding="utf-8").splitlines()}
+        copied: list[str] = [p for p in patterns if p in lines]
+        assert len(copied) < 3, f"{skill.relative_to(REPO_ROOT)} copies the .gitignore list; point to the template."

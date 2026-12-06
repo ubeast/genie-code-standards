@@ -137,13 +137,12 @@ Each file does one job, and no file is a copy of another, so a change is made in
 | `setup/install_standards.py` | The setup notebook (thin: widgets and calls). |
 | `setup/standards_setup.py` | The setup notebook's logic, kept in a module so it can be tested. |
 
-### Testing: checks this repo (6 files)
+### Testing: checks this repo (5 files)
 
 | File | What it does |
 |---|---|
 | `tests/test_standards_setup.py` | Tests the setup logic. |
-| `tests/test_rules_consistency.py` | Checks every skill, template, file and hard rule the rules name exists, and that this list matches the repo. |
-| `tests/test_single_source.py` | Checks no template or skill copies a team rule. |
+| `tests/test_rules_consistency.py` | Checks every skill, template, file and hard rule the rules name exists, that this list matches the repo, and that no template or skill copies a team rule. |
 | `tests/genie-behaviour-checks.md` | By-hand checks that Genie Code itself follows the rules, run in Databricks before a release. |
 | `requirements-dev.txt` | Pinned versions of the test tools (pytest, ruff, pyyaml), so results are the same everywhere. |
 | `.github/workflows/checks.yml` | Runs the lint and tests on every push and pull request on GitHub. |
