@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history, to compare VERSION with the target branch
       - uses: actions/setup-python@v5
         with:
           # The Python version of current Databricks runtimes.
@@ -23,3 +25,11 @@ jobs:
         run: ruff check --select F,ANN --ignore F821,E402,ANN401 .
       - name: Tests
         run: pytest tests
+      # Developers are told to update only when VERSION goes up, so every pull request must raise it.
+      - name: VERSION raised
+        if: github.event_name == 'pull_request'
+        run: |
+          old=$(git show "origin/${{ github.base_ref }}:VERSION")
+          new=$(cat VERSION)
+          python -c "import sys; v = lambda s: tuple(map(int, s.split('.'))); sys.exit(v('$new'.strip()) <= v('$old'.strip()))" \
+            || { echo "VERSION is $new but must be above $old. Raise it and add it to the changelog."; exit 1; }
