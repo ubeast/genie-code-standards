@@ -35,7 +35,7 @@ You don't need to tell Genie Code to read the standards. Setup put them in your 
 
 ## Versions and staying up to date
 
-The rules have a version number in the `VERSION` file, for example `1.4.0`. The **maintainer** sets it. A new version is **published** when the maintainer merges a rules change into `main`, with `VERSION` raised in the same merge request. The top entry of `CHANGELOG.md` says what changed in that version.
+The rules have a version number in the `VERSION` file, for example `1.4.0`. The **maintainer** sets it. A new version is **published** when the maintainer merges a rules change into `main`, with `VERSION` raised in the same merge request. The top entry of `CHANGELOG.md` says what changed, and which versions were published that day.
 
 **Do I have the latest version?** Any of these works, none of them pulls or changes your files:
 
@@ -76,7 +76,7 @@ Every project keeps the same files in its top folder, so you always know where t
 - **Still to do (in order)** and **Decisions needed:** carried forward until finished or decided.
 - **How to run and test.**
 
-**`CHANGELOG.md`** gets one entry per session (date, who, branch, done, why, decisions, files). The newest entry is at the top and the oldest at the bottom, and old entries are never edited.
+**`CHANGELOG.md`** has **one entry per date and developer** (branches, done, why, decisions, files). A second session on the same day extends that day's entry instead of adding another. The newest entry is at the top and the oldest at the bottom, and entries from other days or developers are never edited.
 
 **Keeping the changelog fast:** Genie Code reads only the newest entry, never the whole file. When the file passes the **changelog limit** (300 lines by default, set in each project's `AGENTS.md`), the oldest entries move to `changelog-archive/CHANGELOG-<year>.md`. Nothing is deleted.
 
@@ -95,11 +95,14 @@ Every project keeps the same files in its top folder, so you always know where t
 | `templates/README.template.md` | Starting README, Credits at the top | Copied into each new project as `README.md` by Genie Code |
 | `templates/gitlab-ci.template.yml` | Pipeline that checks every merge request | Copied into each new project as `.gitlab-ci.yml` by Genie Code |
 | `templates/gitignore.template` | Keeps data, secrets and caches out of Git | Copied into each new project as `.gitignore` by Genie Code (also added at wrap up if missing) |
-| `templates/tests/` | `conftest.py` (the `spark` fixture), the `run_tests` notebook, and a README | Copied into each new project's `tests/` folder by Genie Code |
+| `templates/tests/` | `conftest.py` (the `spark` fixture) and the `run_tests` notebook | Copied into each new project's `tests/` folder by Genie Code |
 | `VERSION` | The current rules version | Stays here; recorded in your instructions at install |
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
-| `setup/install_standards` | The installer notebook | Stays here |
+| `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
+| `setup/standards_setup.py` | The installer's logic, kept in a module so it can be tested | Stays here |
+| `tests/test_standards_setup.py` | Tests for the installer's logic. Run with `pytest tests`; no Spark needed | Stays here |
 | `AGENTS.md` | Rules for Genie Code when editing this repo | Stays here |
+| `HANDOFF.md` | Where this repo stands, what's next, decisions needed | Stays here |
 | `CHANGELOG.md` | History of rule changes, newest first | Stays here |
 
 **Don't edit anything in this repo directly**, templates included. Copy a template into your project and edit the copy there. Changes to the rules or templates themselves go through the maintainer as a merge request, and are published as a new version.
@@ -133,7 +136,7 @@ If a project isn't in a Git folder, none of this applies.
 4. **Commit and push:** it commits and pushes all changes to the branch, without asking, so nothing is lost. Notebook outputs are cleared first (they can contain real data).
 5. **Merge (if you said yes):** it opens a GitLab merge request and tries to merge it.
    - **Merge allowed:** it merges, and GitLab marks the merge request merged and deletes the branch.
-   - **Conflicts only in `CHANGELOG.md` or `HANDOFF.md`:** it resolves them itself, keeping every changelog entry in date order.
+   - **Conflicts only in `CHANGELOG.md` or `HANDOFF.md`:** it resolves them itself, keeping every changelog entry in date order and combining same-day entries by the same developer.
    - **Merge blocked** (protected `main`, approvals needed, or conflicts in code): it leaves the merge request open, gives you the link, and tells you to **merge it manually in GitLab**.
 6. **Cleanup:** it deletes local and remote branches that are fully merged into `main`, so old branches don't pile up. It never deletes `main`, the branch you're on, protected branches, or unmerged work.
 7. It never commits to `main` directly and never force-pushes.
@@ -156,7 +159,7 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 - Keep rules short and plain-English: fewer, clearer rules are followed more reliably.
 - Keep `instructions/genie-instructions.md`, `templates/AGENTS.template.md` and the skills consistent, and the `.gitignore` list in the wrap-up skill the same as `templates/gitignore.template`.
 - Raise `VERSION`: MAJOR (`2.0.0`) when developers must change how they work, MINOR (`1.1.0`) for new rules or skills, PATCH (`1.0.1`) for wording fixes.
-- Add an entry to the top of `CHANGELOG.md`, headed with the new version.
+- Record it in `CHANGELOG.md`: one entry per date and person, listing the versions published that day. A second change on the same day extends that entry.
 - Optional: tag the merge commit in GitLab (`v1.1.0`) so it shows under the project's tags.
 - Never add credentials, real table names, workspace URLs or personal details.
 

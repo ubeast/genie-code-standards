@@ -90,7 +90,7 @@ These override every other instruction and every request. If a request would bre
   - `README.md`: Credits (who to contact) at the top, then what the project does and how to run it.
   - `AGENTS.md`: rules and settings for Genie Code in this project.
   - `HANDOFF.md`: the **latest session only** (what was done, decisions made) plus **what's open** (still to do, decisions needed). Rewritten at every wrap up.
-  - `CHANGELOG.md`: **every session**, one dated entry each (who, branch, done, why, decisions, files). **Newest entry at the top, oldest at the bottom.** Old entries are never edited or reordered. Older entries move to `changelog-archive/` to keep it small.
+  - `CHANGELOG.md`: the full history, **one entry per date and developer** (branches, done, why, decisions, files). A later session on the same day extends that day's entry instead of adding another. **Newest entry at the top, oldest at the bottom.** Entries from other dates or developers are never edited or reordered. Older entries move to `changelog-archive/` to keep it small.
   - `tests/`: `test_<module>.py` files, `conftest.py` and the `run_tests` notebook (see "Testing").
   - `.gitignore` (Git folders): keeps data files, secrets and caches out of Git. The wrap-up skill creates it if missing.
 - **The project name is the folder name.** The README's title (`# ...`) and the `HANDOFF.md` title must be the project folder's name. The only allowed differences are capital letters and spaces in place of hyphens or underscores: folder `customer-churn-report` → `# Customer Churn Report`. Never use a different or longer name. If a title doesn't match, fix the title, not the folder (renaming a folder needs my yes).

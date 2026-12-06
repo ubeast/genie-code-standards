@@ -28,14 +28,14 @@
 ## Every session
 
 1. **Start:** read `HANDOFF.md` and only the top entry of `CHANGELOG.md` before changing anything.
-2. **End:** when the work is done or before switching tasks, wrap up (follow the wrap-up skill exactly): rewrite `HANDOFF.md`, add a dated entry at the top of `CHANGELOG.md`, and update `README.md` if needed.
+2. **End:** when the work is done or before switching tasks, wrap up (follow the wrap-up skill exactly): rewrite `HANDOFF.md`, add or extend today's entry for this developer at the top of `CHANGELOG.md`, and update `README.md` if needed.
 3. Check before you write: anything recorded as done or working must be checked, not remembered.
 
 ## Files this project keeps
 
 - `README.md`: starts with a `## Credits` section, directly under the title, so people see who to contact first: **Created by** (the first developer) and **Contributors** (everyone else who has worked on it), full names only. Add the current developer if they aren't listed yet; never remove anyone. Then what it does and how to run it.
 - `HANDOFF.md`: the latest session only (done, decisions made) plus what's open (still to do, decisions needed). Rewritten every wrap up.
-- `CHANGELOG.md`: every session, one entry each (date, who, branch, done, why, decisions, files). Newest entry at the top, oldest at the bottom. Never edit or reorder old entries. Oldest entries move to `changelog-archive/CHANGELOG-<year>.md` when it passes the changelog limit.
+- `CHANGELOG.md`: one entry per date and developer (branches, done, why, decisions, files); a later session that day extends the same entry. Newest entry at the top, oldest at the bottom. Never edit or reorder entries from other dates or developers. Oldest entries move to `changelog-archive/CHANGELOG-<year>.md` when it passes the changelog limit.
 - `tests/`: `test_<module>.py` for each shared module, `conftest.py` (the `spark` fixture) and the `run_tests` notebook.
 - `.gitignore` (Git folders): the team standard, created at wrap up if missing. Never commit data files, secrets or caches.
 

@@ -36,7 +36,7 @@ Copy each template, fill in the placeholders (`<...>`), and delete the template'
 | `.gitlab-ci.yml` | `templates/gitlab-ci.template.yml` | Set `PYTHON_IMAGE` to the cluster's Python version if known. Git folders only. |
 | `HANDOFF.md` | The structure in the wrap-up skill | Done: "Project created". Decisions made: any made so far in this conversation. Still to do: the first steps. Decisions needed: anything open. |
 | `CHANGELOG.md` | The header and entry format in the wrap-up skill | One entry: "Project created", with the files listed. |
-| `tests/README.md`, `tests/conftest.py`, `tests/run_tests.py` | `templates/tests/` | Nothing; copy as is. `run_tests` is the notebook that runs the tests on the cluster; `conftest.py` provides the `spark` fixture. |
+| `tests/conftest.py`, `tests/run_tests.py` | `templates/tests/` | Nothing; copy as is. `run_tests` is the notebook that runs the tests on the cluster; `conftest.py` provides the `spark` fixture. |
 
 ## 5. Commit (Git folders only)
 

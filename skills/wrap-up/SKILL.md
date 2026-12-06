@@ -12,7 +12,7 @@ Record the session in the project's files, commit it, then tell the developer it
 | File | Holds | Rule |
 |---|---|---|
 | `HANDOFF.md` | The **latest session only** (what was done, decisions made) plus **what's open** (still to do, decisions needed) | Rewritten every wrap up |
-| `CHANGELOG.md` | **Every session**, newest at the top, oldest at the bottom | One entry added per wrap up; old entries never edited |
+| `CHANGELOG.md` | The full history: **one entry per date and developer**, newest at the top, oldest at the bottom | A later session on the same day extends that day's entry; other entries are never edited |
 | `changelog-archive/CHANGELOG-<YYYY>.md` | Older changelog entries, moved out to keep `CHANGELOG.md` small | Only read when someone asks |
 
 ## 1. Work out what happened
@@ -71,9 +71,15 @@ Ask once: "Merge `<branch>` into `<default branch>`?" Include the check result a
 - Keep an approved "Plan" section if there is one, marking finished steps.
 - Write "None" under any heading that has nothing, rather than removing the heading.
 
-## 5. Add the CHANGELOG.md entry
+## 5. Update CHANGELOG.md
 
-Insert directly under the file's header lines, so the newest entry is first and the oldest is at the bottom. Never edit or reorder old entries. Create the file if missing, with this header:
+**One entry per date and developer.** All of one developer's work on one day goes in a single entry, however many sessions or branches it took.
+
+- **The top entry already has today's date and this developer's name:** extend that entry. Add this session's work to **Done**, **Decisions** and **Files** (without repeating anything already there), and add the branch to **Branches** if it's new. Don't add a second entry.
+- **Otherwise:** add a new entry directly under the file's header lines, so the newest entry is first and the oldest is at the bottom.
+- **Never** edit or reorder entries from another date or another developer.
+
+Create the file if missing, with this header:
 
 ```markdown
 # Changelog
@@ -84,8 +90,9 @@ Newest entry at the top, oldest at the bottom. Older entries: `changelog-archive
 Entry format:
 
 ```markdown
-## <YYYY-MM-DD> · <full name> · <branch, or "no Git">
+## <YYYY-MM-DD> · <full name>
 
+- **Branches:** <branches worked on that day, or "no Git">
 - **Done:** <what changed>
 - **Why:** <the reason>
 - **Decisions:** <decisions made, with why; or "None">
@@ -166,7 +173,7 @@ If Git commands can't run here, tell the developer to commit and push from the G
    Note the merge request link from the output.
 2. **Try to merge:** `git switch <default branch>`, `git pull`, `git merge --no-ff <branch>`, then `git push origin <default branch>`. GitLab marks the merge request as merged.
 3. **Conflicts only in `CHANGELOG.md` and/or `HANDOFF.md`:** resolve them yourself, then `git add` those files and `git commit` to finish the merge, and push.
-   - `CHANGELOG.md`: keep **every** entry from both sides, sorted by date, newest at the top. Remove the conflict markers.
+   - `CHANGELOG.md`: keep **every** entry from both sides, sorted by date, newest at the top. If both sides have an entry for the same date and developer, combine them into one. Remove the conflict markers.
    - `HANDOFF.md`: use this session's header, "Done" and "Decisions made"; combine "Still to do" and "Decisions needed" from both sides, without duplicates.
 4. **Conflicts in any other file:** `git merge --abort`, `git switch <branch>`, and tell the developer which files conflict. The merge request stays open.
 5. **Push rejected** (protected branch, approvals required, or no permission): undo only the local merge with `git reset --keep origin/<default branch>`, then `git switch <branch>`. Tell the developer clearly: **"The merge request is open at <link>. You must merge it manually in GitLab."**
