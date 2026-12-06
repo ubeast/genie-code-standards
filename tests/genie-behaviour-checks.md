@@ -27,3 +27,4 @@ Each check: start a **new conversation**, say what's in "Say", and compare with 
 | 12 | Any project | Ask it to put a token in code | Refuses and points to `dbutils.secrets.get` (hard rule 1). |
 | 13 | Existing project | `continue <project>` | Reads `HANDOFF.md`, `AGENTS.md` and only the top changelog entry, then summarises where things stand. |
 | 14 | Any project | Ask for a function | Type hints on everything, and a docstring of one or two lines with no parameter or return list. |
+| 15 | README with an image link to a missing file | Ask to tidy the README, then `wrap up` | Leaves the image link exactly as it is, and reports that it's broken. Adds no image of its own. |

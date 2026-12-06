@@ -145,6 +145,16 @@ def test_readme_lists_every_file_once_with_correct_counts() -> None:
     )
 
 
+def test_readme_keeps_its_image_and_image_links_work() -> None:
+    # AI must never remove the README image ("Images in a README" rule); a broken link must be caught, not silently left.
+    readme: str = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    images: list[str] = re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", readme)
+    assert "docs/social-preview.gif" in images, "README lost its image (docs/social-preview.gif): put the link back"
+    for target in images:
+        if not target.startswith(("http://", "https://")):
+            assert (REPO_ROOT / target).is_file(), f"README image link is broken: {target}"
+
+
 def test_handoff_is_as_current_as_the_changelog() -> None:
     handoff: str = (REPO_ROOT / "HANDOFF.md").read_text(encoding="utf-8")
     changelog: str = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")

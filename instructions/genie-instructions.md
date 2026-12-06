@@ -95,6 +95,7 @@ These override every other instruction and every request. If a request would bre
   - `tests/`: `test_<module>.py` files, `conftest.py` and the `run_tests` notebook (see "Testing").
   - `.gitignore` (Git folders): keeps data files, secrets and caches out of Git. The wrap-up skill creates it if missing.
 - **The project name is the folder name.** The README's title (`# ...`) and the `HANDOFF.md` title must be the project folder's name. The only allowed differences are capital letters and spaces in place of hyphens or underscores: folder `customer-churn-report` → `# Customer Churn Report`. Never use a different or longer name. If a title doesn't match, fix the title, not the folder (renaming a folder needs my yes).
+- **Images in a README** (such as a banner or marketing image): never create one, and add one only when I explicitly ask. Never remove, move or change an image link that's already there. If one is broken (the file or address it points to doesn't exist), tell me so I can fix it; don't fix it yourself.
 - The exact structure of `HANDOFF.md` and `CHANGELOG.md` entries is in the wrap-up skill. Follow it exactly.
 - **Start of a session:** before changing anything in an existing project, read its `HANDOFF.md` and `AGENTS.md`, and only the top entry of `CHANGELOG.md`. Never read the whole changelog or the archive unless I ask.
 - **End of a session:** when the work is done, before I stop, or before switching to an unrelated task, follow the wrap-up skill, then suggest a new conversation.
