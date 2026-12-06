@@ -1,0 +1,7 @@
+# macOS Finder metadata and Python caches
+.DS_Store
+__pycache__/
+# Personal notes for Claude Code on the maintainer's computer; never shared.
+# (Not named CLAUDE.md because Genie Code reads CLAUDE.md files.)
+CLAUDE.local.md
+.claude/

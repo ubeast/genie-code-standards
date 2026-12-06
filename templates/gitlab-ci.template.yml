@@ -1,0 +1,105 @@
+# Team checks for Databricks projects.
+# Copy this file into the top of a project as .gitlab-ci.yml (the leading dot matters).
+# It runs on every merge request and on the default branch. Setup steps: docs/gitlab-setup.md.
+# Needs a GitLab runner that can run Docker images; ask your GitLab admin if pipelines don't start.
+
+stages:
+  - test
+
+include:
+  # GitLab's built-in secret scanner. Fails the pipeline if passwords, tokens or keys are committed.
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+variables:
+  # Match the Python version of your Databricks runtime.
+  PYTHON_IMAGE: "python:3.12-slim"
+  # Pinned so results don't change unexpectedly; raise deliberately.
+  RUFF_VERSION: "0.8.4"
+  PYTEST_VERSION: "8.3.4"
+  # Match the Spark version of your Databricks runtime.
+  PYSPARK_VERSION: "3.5.3"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Real errors (F) and missing type hints (ANN, hard rule 7) in every .py file, notebooks included.
+# F821 and E402 are ignored because Databricks notebooks use `spark` and `dbutils` without importing them,
+# and import in later cells. ANN401 is ignored so `Any` is allowed where it's genuinely needed.
+python-checks:
+  stage: test
+  image: $PYTHON_IMAGE
+  script:
+    - pip install --quiet "ruff==${RUFF_VERSION}"
+    - ruff check --select F,ANN --ignore F821,E402,ANN401 .
+  rules:
+    - exists: ["**/*.py"]
+
+# Type checking for packages only (src/ layout). Notebooks are skipped because they can't be type-checked
+# outside Databricks. Missing third-party imports are ignored since dependencies aren't installed here.
+package-type-check:
+  stage: test
+  image: $PYTHON_IMAGE
+  script:
+    - pip install --quiet mypy
+    - mypy --ignore-missing-imports src
+  rules:
+    - exists: ["src/**/*.py"]
+
+# The project's tests (hard rules 9 and 13), with a local Spark session from tests/conftest.py.
+# Tests marked @pytest.mark.databricks are skipped here; they run in tests/run_tests on a cluster.
+# PySpark needs Java, so it's installed first. Project dependencies come from requirements.txt if there is one.
+tests:
+  stage: test
+  image: $PYTHON_IMAGE
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq default-jre-headless > /dev/null
+    - pip install --quiet "pyspark==${PYSPARK_VERSION}" "pytest==${PYTEST_VERSION}"
+    - if [ -f requirements.txt ]; then pip install --quiet -r requirements.txt; fi
+  script:
+    - pytest tests -v -p no:cacheprovider
+  rules:
+    - exists: ["tests/**/test_*.py"]
+
+# No notebook outputs in Git (hard rule 11): outputs can contain real data, and Git history keeps it forever.
+notebook-outputs:
+  stage: test
+  image: $PYTHON_IMAGE
+  script:
+    - |
+      python - <<'EOF'
+      import json, sys
+      from pathlib import Path
+      bad = [
+          str(nb) for nb in Path(".").rglob("*.ipynb")
+          if any(cell.get("outputs") for cell in json.loads(nb.read_text(encoding="utf-8")).get("cells", []))
+      ]
+      if bad:
+          print("These notebooks contain outputs. Clear them and commit again:")
+          print("\n".join(f"  {b}" for b in bad))
+          sys.exit(1)
+      print("No notebook outputs found.")
+      EOF
+  rules:
+    - exists: ["**/*.ipynb"]
+
+# Every merge request must add a CHANGELOG.md entry (hard rule 8).
+changelog-updated:
+  stage: test
+  image:
+    name: alpine/git
+    entrypoint: [""]
+  variables:
+    GIT_DEPTH: 0  # full history, so the comparison with the target branch works
+  script:
+    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - |
+      if git diff --name-only "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME...HEAD" | grep -qx "CHANGELOG.md"; then
+        echo "CHANGELOG.md was updated."
+      else
+        echo "CHANGELOG.md was not updated in this merge request. Add a dated entry at the top (newest first)."
+        exit 1
+      fi
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

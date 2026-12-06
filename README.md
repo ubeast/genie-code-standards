@@ -1,0 +1,169 @@
+# Genie Code Standards
+
+Shared rules and skills so everyone's Databricks Genie Code writes code the same way and follows the same strict, documented process: briefs, plans, handoffs, changelogs, `wrap up` and `continue`.
+
+## Credits
+
+_Questions about these rules? Contact the people below._
+
+- **Created by:** Michael Schertz (2026-12-05)
+- **Contributors:**
+  - _none yet_
+
+## Quick start (about 5 minutes, once)
+
+1. **Clone** this repo into your Databricks workspace as a Git folder, in your own user folder (Workspace → your user folder → Create → Git folder).
+2. **Install:** open `setup/install_standards` and click **Run all**.
+   - Your skills go to `/Workspace/Users/<you>/.assistant/skills/`.
+   - The team instructions go into your personal Genie Code instructions file between two marker lines. Anything you wrote yourself is kept.
+   - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
+   - To preview first, set the `dry_run` widget to `true`.
+3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `brief:`, `go`, `wrap up` and the others.
+4. **Start projects with Genie Code:** say `new project <name>`. It confirms the folder, then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
+
+## Every day
+
+You don't need to tell Genie Code to read the standards. Setup put them in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, and the skills load on their own when needed. Just start with what you want to do:
+
+| You want to… | Say |
+|---|---|
+| Start a new project | `new project <name>` |
+| Work on an existing project | `continue <project>` |
+| Build something | `brief:` + the template, or `interview me` |
+| Finish for now | `wrap up`, then start a new conversation |
+| Check your rules version | `rules version` |
+
+## Versions and staying up to date
+
+The rules have a version number in the `VERSION` file, for example `1.4.0`. The **maintainer** sets it. A new version is **published** when the maintainer merges a rules change into `main`, with `VERSION` raised in the same merge request. The top entry of `CHANGELOG.md` says what changed in that version.
+
+**Do I have the latest version?** Any of these works, none of them pulls or changes your files:
+
+| Way | How |
+|---|---|
+| Ask Genie Code | Say `rules version`. It reports what you have installed and the latest in GitLab. |
+| Automatic | At the start of each session, Genie Code checks and tells you if a newer version is out. |
+| Setup notebook | Open `setup/install_standards`, set `mode` to **check**, and Run all. It shows installed, this folder, and latest. |
+| GitLab | Open this project in GitLab and look at the `VERSION` file. Compare with what the setup notebook or Genie Code says you have. |
+
+The first three need the Git CLI (see `docs/gitlab-setup.md`, step 5). They use `git fetch`, which looks at GitLab without changing your files, unlike `git pull`.
+
+**When a new version is out, every developer must update:** pull your genie-code-standards Git folder, then run the setup notebook in **install** mode. It replaces the team rules and skills with the new version and leaves your own additions alone.
+
+## Is my project copy current?
+
+Projects don't have version numbers; "current" means your copy matches GitLab. At the start of every session (`continue <project>`), Genie Code runs `git fetch` (which changes no files) and tells you whether you're **up to date** or **behind by N commits**, and who made the latest change. If your work branch has fallen behind `main`, it offers to bring it up to date. The project's `HANDOFF.md` header also shows who last worked on it, and when.
+
+## Project folder
+
+Genie Code always confirms which folder it's working in before changing any file ("Working in `<path>`. OK?"), and never creates project files in your home folder, the Workspace root or this rules repo. Reviewing code and making decisions needs no folder. When you then point Genie Code at a project, those decisions are recorded in that project's handoff and changelog at wrap up.
+
+## Where to look in every project
+
+Every project keeps the same files in its top folder, so you always know where to look:
+
+| To find… | Look in |
+|---|---|
+| Who to contact | `README.md`, **Credits** at the top |
+| What was done last session, decisions made, what's next, and decisions waiting to be made | `HANDOFF.md` |
+| The full history of every session's changes and decisions, newest first | `CHANGELOG.md`, with older entries in `changelog-archive/` |
+| Rules and settings for Genie Code in that project | `AGENTS.md` |
+
+**`HANDOFF.md`** is rewritten at every wrap up and always has the same sections:
+
+- **Header:** last updated, by whom, branch, merge status.
+- **Done this session** and **Decisions made this session:** the latest session only.
+- **Still to do (in order)** and **Decisions needed:** carried forward until finished or decided.
+- **How to run and test.**
+
+**`CHANGELOG.md`** gets one entry per session (date, who, branch, done, why, decisions, files). The newest entry is at the top and the oldest at the bottom, and old entries are never edited.
+
+**Keeping the changelog fast:** Genie Code reads only the newest entry, never the whole file. When the file passes the **changelog limit** (300 lines by default, set in each project's `AGENTS.md`), the oldest entries move to `changelog-archive/CHANGELOG-<year>.md`. Nothing is deleted.
+
+**`.gitignore`** keeps data files, secrets and caches out of Git. Genie Code creates the team standard at wrap up if a project doesn't have one; the template is `templates/gitignore.template`.
+
+## What's in this repo
+
+| Path | What it is | Where it ends up |
+|---|---|---|
+| `instructions/genie-instructions.md` | The team's hard rules, coding rules, way of working and phrases | Your personal instructions (installed by setup) |
+| `skills/wrap-up/` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. | Your skills folder (installed by setup) |
+| `skills/continue/` | Resume a project from its `HANDOFF.md` | Your skills folder (installed by setup) |
+| `skills/new-project/` | Set up a new project with all the standard files | Your skills folder (installed by setup) |
+| `skills/create-package/` | Turn notebook code into an installable Python package | Your skills folder (installed by setup) |
+| `templates/AGENTS.template.md` | Project rules and settings | Copied into each new project as `AGENTS.md` by Genie Code |
+| `templates/README.template.md` | Starting README, Credits at the top | Copied into each new project as `README.md` by Genie Code |
+| `templates/gitlab-ci.template.yml` | Pipeline that checks every merge request | Copied into each new project as `.gitlab-ci.yml` by Genie Code |
+| `templates/gitignore.template` | Keeps data, secrets and caches out of Git | Copied into each new project as `.gitignore` by Genie Code (also added at wrap up if missing) |
+| `templates/tests/` | `conftest.py` (the `spark` fixture), the `run_tests` notebook, and a README | Copied into each new project's `tests/` folder by Genie Code |
+| `VERSION` | The current rules version | Stays here; recorded in your instructions at install |
+| `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
+| `setup/install_standards` | The installer notebook | Stays here |
+| `AGENTS.md` | Rules for Genie Code when editing this repo | Stays here |
+| `CHANGELOG.md` | History of rule changes, newest first | Stays here |
+
+**Don't edit anything in this repo directly**, templates included. Copy a template into your project and edit the copy there. Changes to the rules or templates themselves go through the maintainer as a merge request, and are published as a new version.
+
+## How we work (short version)
+
+- Start a project with `new project <name>`. Start a session with `continue <project>`. End it with `wrap up`, then start a new conversation.
+- One project per conversation.
+- Start new work with `brief:` (Build / For / Input / Output / Must / Not / Done when) or `interview me`.
+- `plan first` for anything big; `go` to proceed; `fixes:` plus a list to apply several fixes at once.
+- Genie Code asks before deleting anything, destructive table operations, costly jobs, or merging.
+- Genie Code calls you by your first name.
+- **Credits:** the first developer to work on a project is recorded as **Created by**; everyone after that is added to **Contributors**. Genie Code keeps it up to date at the top of the README; nobody is ever removed.
+
+## Testing
+
+- **Logic lives in functions** in the project's `.py` modules; notebooks stay thin (parameters, function calls, data checks, writes). Logic left inside a notebook can't be tested.
+- **Every function in a shared module has pytest tests**, added or updated in the same change: the normal case, at least one edge case, and the error case. The only exceptions are thin wrappers with no logic (for example, only reading or writing a table); Genie Code says which it skipped.
+- **Test data is small and made up**, built inside each test. Never real or production data.
+- **Data checks:** notebooks check their result before writing a table (expected columns, no nulls in key columns, rows above zero, plus any project checks in `AGENTS.md`) and stop with a clear error if it's wrong.
+- **Where tests run:** the `tests/run_tests` notebook runs them on the cluster; Genie Code runs it at wrap up, and its result decides whether merging is allowed. The GitLab pipeline runs them again on every merge request. Tests that need `dbutils` or Unity Catalog are marked `@pytest.mark.databricks` and run on the cluster only.
+- **A failing test is never deleted or weakened** to get a pass.
+
+## Git workflow (Git folders only)
+
+If a project isn't in a Git folder, none of this applies.
+
+1. **Start:** Genie Code pulls the latest code and cleans up merged branches. If you're on `main`, it creates a work branch before changing anything, named `<type>/<short-description>`, such as `feature/customer-churn-report` or `fix/null-dates`. Types: `feature`, `fix`, `docs`, `refactor`, `chore`.
+2. **Checks:** at wrap up it runs the tests and the changed notebooks. If a check fails, it says which one and won't merge. If checks can't run, it says so and why, and merges only if you confirm.
+3. **Merge?** It always asks.
+4. **Commit and push:** it commits and pushes all changes to the branch, without asking, so nothing is lost. Notebook outputs are cleared first (they can contain real data).
+5. **Merge (if you said yes):** it opens a GitLab merge request and tries to merge it.
+   - **Merge allowed:** it merges, and GitLab marks the merge request merged and deletes the branch.
+   - **Conflicts only in `CHANGELOG.md` or `HANDOFF.md`:** it resolves them itself, keeping every changelog entry in date order.
+   - **Merge blocked** (protected `main`, approvals needed, or conflicts in code): it leaves the merge request open, gives you the link, and tells you to **merge it manually in GitLab**.
+6. **Cleanup:** it deletes local and remote branches that are fully merged into `main`, so old branches don't pile up. It never deletes `main`, the branch you're on, protected branches, or unmerged work.
+7. It never commits to `main` directly and never force-pushes.
+8. Each developer clones projects into **their own user folder**. A Git folder can only be on one branch at a time, so a shared folder would change files under everyone using it.
+
+**Requirements:** Genie Code can only run Git commands if a workspace admin has turned on **Git CLI for Git folders** (a preview feature), and on serverless compute environment version 5 or later, or Databricks Runtime 17.0 or later. Without it, Genie Code tells you the steps to do in the Git folder's Git dialog instead.
+
+## Making the rules stick
+
+Genie Code treats the **HARD RULES** at the top of the instructions as overriding everything else, and refuses requests that would break them. But it's an AI following written instructions, so it can still slip. GitLab settings back the rules up and block mistakes whatever Genie Code does. **Follow `docs/gitlab-setup.md`** for each project:
+
+- **Protect `main`:** no direct pushes; merge only through a merge request.
+- **Merge request settings:** require approval, delete the source branch on merge, and use merge commits rather than squash, so branch cleanup works.
+- **Pipeline** (`templates/gitlab-ci.template.yml`): secret detection, tests, type hints, real errors, no notebook outputs, and a changelog entry on every merge request.
+- **Protect this rules repo** so only the maintainer can change the rules.
+
+## Changing the rules
+
+- Open a merge request; the maintainer reviews it.
+- Keep rules short and plain-English: fewer, clearer rules are followed more reliably.
+- Keep `instructions/genie-instructions.md`, `templates/AGENTS.template.md` and the skills consistent, and the `.gitignore` list in the wrap-up skill the same as `templates/gitignore.template`.
+- Raise `VERSION`: MAJOR (`2.0.0`) when developers must change how they work, MINOR (`1.1.0`) for new rules or skills, PATCH (`1.0.1`) for wording fixes.
+- Add an entry to the top of `CHANGELOG.md`, headed with the new version.
+- Optional: tag the merge commit in GitLab (`v1.1.0`) so it shows under the project's tags.
+- Never add credentials, real table names, workspace URLs or personal details.
+
+## Good to know
+
+- **Skills only work in Agent mode.**
+- **`AGENTS.md` in a project works for everyone automatically.** The personal instructions and skills need each person to run setup.
+- **Admin option:** a workspace admin could install the instructions and skills workspace-wide, so nobody needs to run setup. This repo is ready for that.
+- **Not yet tested:** file locations follow the Databricks Genie Code docs as of December 2026. If Genie Code doesn't pick something up, check those docs first.
+- **Credits and handoffs rely on Genie Code following instructions.** Check them during merge request review.

@@ -1,0 +1,40 @@
+# Team .gitignore for Databricks projects.
+# Copy into a project's top folder as .gitignore (the leading dot matters).
+# Keep in sync with the copy in skills/wrap-up/SKILL.md, which Genie Code uses to create missing ones.
+
+# Data files: never commit data (it can be confidential, and Git keeps it forever).
+# If a small reference file genuinely belongs in the repo, un-ignore it by name, e.g. !reference/country_codes.csv
+*.csv
+*.tsv
+*.parquet
+*.xlsx
+*.xls
+*.json.gz
+*.avro
+*.orc
+*.delta
+data/
+output/
+
+# Secrets and local settings
+.env
+*.pem
+*.key
+
+# Python caches and build output
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+*.egg-info/
+*.whl
+
+# Notebook checkpoints and editor/OS clutter
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
