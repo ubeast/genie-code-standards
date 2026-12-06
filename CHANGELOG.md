@@ -2,7 +2,7 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-06 · Michael Schertz · 1.7.0–2.0.1
+## 2026-12-06 · Michael Schertz · 1.7.0–2.0.2
 
 - **Branches:** chore/single-source-and-repo-setup
 - **Done:**
@@ -16,9 +16,11 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - 2.0.0: `tests/test_rules_consistency.py` checks every named skill, template, file and hard rule exists, skill front matter, the changelog lists the current version, YAML and template code parse, and no personal data or secrets. `tests/genie-behaviour-checks.md` lists by-hand checks of Genie Code itself.
   - 2.0.1: GitHub shows HTML files as source code, so the README's links to them now open the rendered pages on GitHub Pages, and the deck starts with a note giving its page address. The deck is now `docs/index.html`, so it opens at the site's main address and the separate forwarding page is gone (the old long link no longer works).
   - 2.0.1: README "What's in this repo" answers "why so many files?": every file in six groups (process, templates, setup, testing, for people, repo upkeep) with counts; a test fails if the list and the repo don't match.
+  - 2.0.2: the deck's copies of README, HANDOFF and CHANGELOG are now a fixed snapshot, shown as examples and never refreshed. Removed `docs/embed_files.py` and `tests/test_embed_files.py`, and the step to re-run it after every change (33 files → 31).
   - GitHub: `main` protected (pull request and passing checks required, no force-push or deletion), merge commits only, merged branches deleted automatically, Wiki off, topics and homepage set.
 - **Why:** The same rules were written in three places, so a change to one left the others out of date with nothing to catch it. Copying into each developer's `.assistant` folder had the same problem, and the folder can change between sessions.
 - **Decisions:**
+  - The deck shows how the process works, not the files' current contents, so its copies never need updating.
   - MIT licence: free for anyone to use in their own Databricks, keeping the notice.
   - MAJOR (2.0.0) because developers update differently: pull only, plus the start command when the block needs refreshing.
   - The hard rules stay copied into the block (generated from the one file, never edited by hand), so they apply even if Genie Code skips reading the rules file.
