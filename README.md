@@ -97,6 +97,7 @@ Every project keeps the same files in its top folder, so you always know where t
 | `templates/gitignore.template` | Keeps data, secrets and caches out of Git | Copied into each new project as `.gitignore` by Genie Code (also added at wrap up if missing) |
 | `templates/tests/` | `conftest.py` (the `spark` fixture) and the `run_tests` notebook | Copied into each new project's `tests/` folder by Genie Code |
 | `VERSION` | The current rules version | Stays here; recorded in your instructions at install |
+| `docs/why-genie-code-standards.md` | The one-page pitch: what this does for you and why the team uses it. Start here if you're new. | Stays here |
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
 | `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
 | `setup/standards_setup.py` | The installer's logic, kept in a module so it can be tested | Stays here |
