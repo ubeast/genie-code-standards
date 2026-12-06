@@ -121,6 +121,22 @@ td:first-child{font-weight:600}
 @media(max-width:900px){.faq{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.faq{grid-template-columns:1fr}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-weight:600}}
+.stop .card{display:block;border:1.5px solid rgba(230,245,200,.55);background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;transition:background .15s,border-color .15s,transform .15s}
+.stop:hover .card{background:rgba(255,255,255,.14);border-color:#fff;transform:translateY(-2px)}
+.stop[aria-expanded=true] .card{background:#fff;border-color:#fff}
+.stop[aria-expanded=true] .card h3,.stop[aria-expanded=true] .more{color:var(--green)}
+.stop[aria-expanded=true] .say{background:var(--green);color:#fff}
+.stop:hover h3,.stop[aria-expanded=true] h3{text-decoration:none}
+.more{display:block;margin-top:6px;font-size:14px;font-weight:600;color:var(--lime)}
+.stop:not(.seen)::before{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,245,200,.7)}50%{box-shadow:0 0 0 10px rgba(230,245,200,0)}}
+@media(prefers-reduced-motion:reduce){.stop:not(.seen)::before{animation:none}.stop .card{transition:none}}
+.edge{position:fixed;top:calc(50% - var(--bar) / 2);transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink);font:700 26px/1 Inter,system-ui,sans-serif;cursor:pointer;z-index:3;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.edge:hover{background:var(--bg)}
+.edge:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.edge[hidden]{display:none}
+#eprev{left:max(1vw,6px)}#enext{right:max(1vw,6px)}
+@media(max-width:640px){.edge{width:40px;height:40px;font-size:22px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -139,7 +155,7 @@ td:first-child{font-weight:600}
 <div><b>Databricks</b><span>The harness: runs the agent and gives it its tools.</span></div>
 <div class="me"><b>This playbook</b><span>What we built: how our agent should work.</span></div>
 </div>
-<p class="hint">Use <b>Next</b> at the bottom right, or the <kbd>→</kbd> key, to go through the slides.</p>
+<p class="hint">Go through the slides with the <b>›</b> arrow on the right, <b>Next</b> at the bottom, or the <kbd>→</kbd> key.</p>
 </div>
 <div>
 <h3 style="color:#fff;margin-bottom:10px">What's in the playbook</h3>
@@ -173,12 +189,12 @@ td:first-child{font-weight:600}
 <section class="slide g" id="how-it-works" data-t="How it works">
 <div class="in">
 <h2>Every project rides the same route</h2>
-<p>Click a station to see exactly what Genie Code does there.</p>
+<p><b style="color:#fff">Click each station below</b> to see exactly what Genie Code does there.</p>
 <div class="route">
-<button class="stop" data-k="new" aria-expanded="false"><span class="say">new project</span><h3>Start right</h3></button>
-<button class="stop" data-k="build" aria-expanded="false"><span class="say">just work</span><h3>Build safely</h3></button>
-<button class="stop" data-k="wrap" aria-expanded="false"><span class="say">wrap up</span><h3>Recorded and saved</h3></button>
-<button class="stop" data-k="cont" aria-expanded="false"><span class="say">continue</span><h3>Pick up instantly</h3></button>
+<button class="stop" data-k="new" aria-expanded="false"><span class="card"><span class="say">new project</span><h3>Start right</h3><span class="more">See what happens ›</span></span></button>
+<button class="stop" data-k="build" aria-expanded="false"><span class="card"><span class="say">just work</span><h3>Build safely</h3><span class="more">See what happens ›</span></span></button>
+<button class="stop" data-k="wrap" aria-expanded="false"><span class="card"><span class="say">wrap up</span><h3>Recorded and saved</h3><span class="more">See what happens ›</span></span></button>
+<button class="stop" data-k="cont" aria-expanded="false"><span class="card"><span class="say">continue</span><h3>Pick up instantly</h3><span class="more">See what happens ›</span></span></button>
 </div>
 <div class="detail" id="detail" aria-live="polite"></div>
 </div>
@@ -333,6 +349,8 @@ td:first-child{font-weight:600}
 
 </main>
 
+<button class="edge" id="eprev" aria-label="Previous slide">‹</button>
+<button class="edge" id="enext" aria-label="Next slide">›</button>
 <nav class="bar" aria-label="Slides">
 <button id="prev" aria-label="Previous slide">← Back</button>
 <div class="dots" id="dots"></div>
@@ -364,8 +382,8 @@ td:first-child{font-weight:600}
     const [title, items, why] = steps[k];
     panel.innerHTML = `<h3>${esc(title)}</h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><p class="why">${esc(why)}</p>`;
   };
-  stops.forEach(b => b.addEventListener("click", () => show(b.dataset.k)));
-  show("wrap");
+  stops.forEach(b => b.addEventListener("click", () => { b.classList.add("seen"); show(b.dataset.k); }));
+  show("new");
 
   const cmp = document.getElementById("cmp");
   const views = {"v-today": "only-today", "v-after": "only-after", "v-both": ""};
@@ -389,6 +407,8 @@ td:first-child{font-weight:600}
     dotBtns.forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
     count.textContent = `${i + 1} / ${slides.length}`;
     prev.disabled = i === 0;
+    eprev.hidden = i === 0;
+    enext.hidden = i === slides.length - 1;
     const last = i === slides.length - 1;
     nextLabel.textContent = last ? "Back to start" : "Next: " + slides[i + 1].dataset.t;
     next.setAttribute("aria-label", last ? "Back to the first slide" : "Next slide: " + slides[i + 1].dataset.t);
@@ -396,6 +416,9 @@ td:first-child{font-weight:600}
   };
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(slides.indexOf(e.target)); }), {root: deck, threshold: 0.6});
   slides.forEach(s => io.observe(s));
+  const eprev = document.getElementById("eprev"), enext = document.getElementById("enext");
+  eprev.addEventListener("click", () => go(cur - 1));
+  enext.addEventListener("click", () => go(cur + 1));
   prev.addEventListener("click", () => go(cur - 1));
   next.addEventListener("click", () => go(cur === slides.length - 1 ? 0 : cur + 1));
   dotBtns.forEach((d, i) => d.addEventListener("click", () => go(i)));
