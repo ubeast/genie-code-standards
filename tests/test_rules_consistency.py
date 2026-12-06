@@ -34,6 +34,14 @@ EXAMPLE_EMAIL_DOMAINS: frozenset[str] = frozenset({"company.com", "corp.org", "x
 SECRET_PATTERNS: list[str] = [r"gh[pousr]_[A-Za-z0-9]{30,}", r"dapi[0-9a-f]{32}", r"AKIA[0-9A-Z]{16}", r"BEGIN [A-Z ]*PRIVATE KEY"]
 
 
+def tracked_files() -> list[Path]:
+    """Every file Git tracks."""
+    names: list[str] = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "ls-files"], capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    return [REPO_ROOT / name for name in names]
+
+
 def tracked_text_files() -> list[Path]:
     """Every file Git tracks, skipping ones that aren't UTF-8 text."""
     names: list[str] = subprocess.run(
@@ -114,3 +122,21 @@ def test_no_personal_data_or_secrets() -> None:
         assert not re.search(r"(?<!/Workspace)/Users/[A-Za-z]", text), f"{path.relative_to(REPO_ROOT)} has a local home path"
         for pattern in SECRET_PATTERNS:
             assert not re.search(pattern, text), f"{path.relative_to(REPO_ROOT)} looks like it holds a secret"
+
+
+def test_readme_lists_every_file_once_with_correct_counts() -> None:
+    readme: str = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    section: str = readme.split("## What's in this repo", 1)[1].split("\n## ", 1)[0]
+    listed: list[str] = []
+    for group in re.split(r"^### ", section, flags=re.M)[1:]:
+        heading: str = group.splitlines()[0]
+        rows: list[str] = re.findall(r"^\| \[?`([^`]+)`", group, flags=re.M)
+        count: re.Match[str] | None = re.search(r"\((\d+) files\)", heading)
+        if count:
+            assert int(count.group(1)) == len(rows), f"README group '{heading}' says {count.group(1)} files, lists {len(rows)}"
+        listed += rows
+    tracked: list[str] = sorted(str(p.relative_to(REPO_ROOT)) for p in tracked_files())
+    assert sorted(listed) == tracked, (
+        f"README 'What's in this repo' doesn't match the repo. Missing: {sorted(set(tracked) - set(listed))}; "
+        f"not in repo: {sorted(set(listed) - set(tracked))}; listed twice: {sorted({x for x in listed if listed.count(x) > 1})}"
+    )

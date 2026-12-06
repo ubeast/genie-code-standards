@@ -15,6 +15,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - 2.0.0: the README says the standards can live in a regular folder as well as a Git folder (import the files; update by replacing them). Projects already worked in both.
   - 2.0.0: `tests/test_rules_consistency.py` checks every named skill, template, file and hard rule exists, skill front matter, the changelog lists the current version, YAML and template code parse, and no personal data or secrets. `tests/genie-behaviour-checks.md` lists by-hand checks of Genie Code itself.
   - 2.0.1: GitHub shows HTML files as source code, so the README's links to them now open the rendered pages on GitHub Pages, and the deck starts with a note giving its page address. The deck is now `docs/index.html`, so it opens at the site's main address and the separate forwarding page is gone (the old long link no longer works).
+  - 2.0.1: README "What's in this repo" answers "why so many files?": every file in six groups (process, templates, setup, testing, for people, repo upkeep) with counts; a test fails if the list and the repo don't match.
   - GitHub: `main` protected (pull request and passing checks required, no force-push or deletion), merge commits only, merged branches deleted automatically, Wiki off, topics and homepage set.
 - **Why:** The same rules were written in three places, so a change to one left the others out of date with nothing to catch it. Copying into each developer's `.assistant` folder had the same problem, and the folder can change between sessions.
 - **Decisions:**
