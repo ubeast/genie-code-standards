@@ -1,6 +1,6 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-06 by Michael Schertz · **Branch:** feat/social-preview · **Merge:** waiting for the maintainer's approval (not pushed yet)
+**Last updated:** 2026-12-06 by Michael Schertz · **Branch:** `main` (everything merged; no open branches or pull requests)
 
 ## Done this session
 
@@ -14,6 +14,7 @@
 - Version check runs every session from the standards Git folder, whatever folder the developer works in, and says so if it can't run. Every pull request must raise `VERSION`. A test fails if this handoff falls behind the changelog. README "Changing the rules" now points to `AGENTS.md`. README "Best results": short sessions, then a fresh conversation reviews the work (2.0.3).
 - Social preview: an animated 1280×640 GIF whose first frame is the complete design. Uploaded in GitHub Settings → Social preview (checked: GitHub serves the exact file); in the repo as `docs/social-preview.gif`, shown at the top of the README and named in link-preview tags in `docs/index.html` (2.0.4).
 - New rule "Images in a README": Genie Code adds an image only when asked, never removes or changes one, and reports broken links; wrap up checks them; a test guards this repo's README image (2.1.0).
+- This handoff now describes the state after its pull request is merged, so `main` never says "waiting" (2.1.1).
 - Checks: `pytest tests` passes locally and on GitHub.
 
 ## Decisions made this session

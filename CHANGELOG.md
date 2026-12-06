@@ -2,9 +2,9 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-06 · Michael Schertz · 1.7.0–2.1.0
+## 2026-12-06 · Michael Schertz · 1.7.0–2.1.1
 
-- **Branches:** chore/single-source-and-repo-setup, feat/social-preview
+- **Branches:** chore/single-source-and-repo-setup, feat/social-preview, docs/handoff-after-merge
 - **Done:**
   - New coding rule: concise docstrings (one or two lines, no parameter or return lists, since type hints cover them).
   - One rule, one home: team rules now live only in `instructions/genie-instructions.md`. `templates/AGENTS.template.md` keeps only project sections (About, Settings, Project-specific rules); the create-package skill points to the coding rules; the wrap-up skill copies `templates/gitignore.template` instead of keeping its own list.
@@ -20,6 +20,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - 2.0.3: the version check runs every session from the standards Git folder, whatever folder the developer works in, and says so if Git can't run instead of skipping. The checks fail if a pull request doesn't raise `VERSION`, and a test fails if `HANDOFF.md` is older than the newest changelog entry (the handoff had been left at yesterday's state). README: removed the outdated admin option; "Changing the rules" points to `AGENTS.md`, its one home, which now opens with the keep-it-simple principle. The deck mentions the start command. README "Best results": short sessions (`wrap up`, `clear`, `exit`), then a fresh conversation reviews the work for bugs, security and missing tests.
   - 2.0.4: social preview: `docs/social-preview.gif` (1280×640, animated; its first frame is the complete design) at the top of the README and in link-preview tags in `docs/index.html`. The same image is uploaded as the repo's social preview in GitHub Settings (31 files → 32).
   - 2.1.0: new rule **Images in a README**: Genie Code never creates an image and adds one only when the developer explicitly asks; it never removes, moves or changes an image link, and reports a broken one instead of fixing it. Wrap up checks README image links. By-hand check 15. In this repo, a test fails if the README loses its image or an image link breaks; `AGENTS.md` says only the maintainer replaces it.
+  - 2.1.1: `HANDOFF.md` on `main` still said the 2.1.0 pull request was waiting for approval. Fixed, and `AGENTS.md` now says to write the handoff as the state after the merge.
   - GitHub: `main` protected (pull request and passing checks required, no force-push or deletion), merge commits only, merged branches deleted automatically, Wiki off, topics and homepage set.
 - **Why:** The same rules were written in three places, so a change to one left the others out of date with nothing to catch it. Copying into each developer's `.assistant` folder had the same problem, and the folder can change between sessions.
 - **Decisions:**
