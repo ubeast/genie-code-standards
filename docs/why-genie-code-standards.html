@@ -210,6 +210,11 @@ pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
 @keyframes blink{50%{opacity:0}}
 .proof{margin-top:clamp(10px,2vh,18px);font-size:14.5px;max-width:none}
 .stamp{display:inline-block;margin-top:6px;font:800 11px Inter,sans-serif;letter-spacing:.02em;color:#fff;background:var(--coral);border-radius:4px;padding:2px 6px;transform:rotate(-2deg)}
+.wins{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.wins li{padding:8px 12px 8px 36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);position:relative}
+.wins li::before{content:"✓";position:absolute;left:12px;top:8px;font-weight:800;color:var(--teal)}
+.wins b{color:var(--ink)}
+.next-step{margin-top:14px;padding:12px 16px;border-left:5px solid var(--coral);background:var(--panel);border-radius:0 8px 8px 0;font-weight:600}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -238,6 +243,30 @@ pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
 <li><b>Skills</b><span>Step-by-step routines Genie Code runs on a phrase: new project, wrap up, continue, create package.</span></li>
 <li><b>Templates</b><span>The standard files every project starts with: README, handoff, changelog, tests, pipeline.</span></li>
 <li><b>Installer</b><span>One notebook, run once per developer: about five minutes, never repeated daily.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="slide" id="how-it-came-about" data-t="How it came about">
+<div class="in two">
+<div>
+<h2>How it came about</h2>
+<p>Too much of my work depended on manual entries: handoff notes, changelogs, credits, commit messages. They were easy to forget, easy to get wrong, and different every time.</p>
+<p>So I standardized it. I built this process on my own machine with an AI coding assistant doing the writing, and I've used it every day since. It has saved me many hours, and it uses far fewer AI tokens, because each session starts from a short handoff instead of re-reading everything or re-explaining the project.</p>
+<p class="next-step">Now I want the same productivity in Databricks, so I'm bringing the process over to Genie Code. The pilot is how we find out how well it carries over.</p>
+</div>
+<div>
+<h3>What it does for me every day</h3>
+<ul class="wins">
+<li><b>No manual entries to forget.</b> Handoff, changelog and credits are written at every wrap up.</li>
+<li><b>No entries done wrong.</b> Same structure every time, written from what actually happened.</li>
+<li><b>Instant restarts.</b> A new session reads the handoff and knows where I stopped, what's decided and what's next.</li>
+<li><b>Far fewer tokens.</b> The AI reads one short handoff and the newest changelog entry, not the whole history.</li>
+<li><b>Nothing lost.</b> Every session ends committed and pushed.</li>
+<li><b>Decisions on record.</b> Every decision and its reason, findable months later.</li>
+<li><b>Tested by default.</b> Tests are written and run before anything is merged.</li>
+<li><b>Clean repos.</b> Work on branches, merged branches cleaned up.</li>
 </ul>
 </div>
 </div>
@@ -632,9 +661,9 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 ## Done this session
 
-- Built the full standards (version 1.6.1): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
+- Built the full standards (version 1.6.2): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
 - All 35 tests pass (setup logic and the deck's copied files), and its code passes the pipeline's lint rules (checked on a Mac with Python 3.12).
-- Added `docs/why-genie-code-standards.html`, the interactive slide deck that pitches it to the team (version 1.6.1).
+- Added `docs/why-genie-code-standards.html`, the interactive slide deck that pitches it to the team (version 1.6.2).
 - Published to GitHub: https://github.com/ubeast/genie-code-standards (public), for transfer to the work GitLab.
 
 ## Decisions made this session
@@ -668,7 +697,7 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-05 · Michael Schertz · 1.0.0–1.6.1
+## 2026-12-05 · Michael Schertz · 1.0.0–1.6.2
 
 - **Branches:** main
 - **Done:** Built the Genie Code standards from scratch:
@@ -681,6 +710,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - **Docs:** `docs/gitlab-setup.md` (protect `main`, merge commits, approvals, pipeline, protecting this repo, Databricks Git CLI, linking GitLab).
   - **Pitch:** `docs/why-genie-code-standards.html`, a self-contained interactive slide deck (Back/Next, dots, arrow keys, one slide per screen) for convincing the team, opening with what it is (a playbook, not an agent): a clickable route map of the process, the five phrases, the benefits, an example handoff, the hard rules, a before-and-after switch, cost, rollout plan, how to back out, and common questions.
   - **"The AI writes the documentation" as the deck's core message:** a new slide 2 where `wrap up` is typed and the real files write themselves, with a live tally (2 words typed by you, every line written by AI); "Written by AI" stamps on the file buttons; a new first before/after row and FAQ on who writes the docs.
+  - **"How it came about" slide:** why the process exists (manual entries forgotten or wrong), its daily benefits, and that it's being brought to Databricks as a pilot.
   - **Real files in the deck:** the pitch deck opens this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` (formatted or raw), copied in by `docs/embed_files.py`; `tests/test_embed_files.py` fails if the copies fall behind.
   - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab.
 - **Why:** Every developer's Genie Code should follow the same strict, documented process, with known places to look for what changed, what's next and what's been decided.
