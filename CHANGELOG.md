@@ -2,7 +2,7 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-05 · Michael Schertz · 1.0.0–1.5.2
+## 2026-12-05 · Michael Schertz · 1.0.0–1.6.0
 
 - **Branches:** main
 - **Done:** Built the Genie Code standards from scratch:
@@ -11,10 +11,10 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - **Project standard:** every project keeps `README.md` (Credits at the top, title matching the folder name), `AGENTS.md`, `HANDOFF.md` (latest session plus open items), `CHANGELOG.md` (one entry per date and developer, newest first, archived to `changelog-archive/` past a limit), `.gitignore` and `tests/`.
   - **Git (Git folders only):** work on `<type>/<short-description>` branches; commit and push everything at wrap up; merge only after asking and only when checks pass, otherwise open a merge request and tell the developer to merge it in GitLab; delete merged branches; never commit notebook outputs.
   - **Testing:** logic in module functions, tests for every shared-module function, made-up test data only, data checks before writing tables; `templates/tests/` (a `spark` fixture and the `run_tests` notebook); a GitLab pipeline that also runs tests, secret detection, type-hint checks, a notebook-output check and a changelog check.
-  - **Setup:** `setup/install_standards` installs the instructions and skills for each developer, records their name (from their email) and the installed version, and has a check mode that compares versions without pulling. Its logic lives in `setup/standards_setup.py`, with 29 passing tests in `tests/test_standards_setup.py`.
+  - **Setup:** `setup/install_standards` installs the instructions and skills for each developer, records their name (from their email) and the installed version, and has a check mode that compares versions without pulling. Its logic lives in `setup/standards_setup.py`, with tests in `tests/` (35 passing).
   - **Docs:** `docs/gitlab-setup.md` (protect `main`, merge commits, approvals, pipeline, protecting this repo, Databricks Git CLI, linking GitLab).
   - **Pitch:** `docs/why-genie-code-standards.html`, a self-contained interactive slide deck (Back/Next, dots, arrow keys, one slide per screen) for convincing the team, opening with what it is (a playbook, not an agent): a clickable route map of the process, the five phrases, the benefits, an example handoff, the hard rules, a before-and-after switch, cost, rollout plan, how to back out, and common questions.
-  - **Example files:** the pitch deck opens complete example `README.md`, `HANDOFF.md` and `CHANGELOG.md` files in a viewer, so people see exactly what they get.
+  - **Real files in the deck:** the pitch deck opens this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` (formatted or raw), copied in by `docs/embed_files.py`; `tests/test_embed_files.py` fails if the copies fall behind.
   - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab.
 - **Why:** Every developer's Genie Code should follow the same strict, documented process, with known places to look for what changed, what's next and what's been decided.
 - **Decisions:**
@@ -23,6 +23,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - No notebook outputs in Git, because they can contain real data.
   - Changelog: one entry per date and developer; archive by year past the limit (300 lines by default); never delete entries.
   - Describe it as "our team playbook for Genie Code": Genie Code is the agent, Databricks the harness, this is the playbook.
+  - The deck shows real files, not samples, and copies them in rather than loading them, so it still works offline as one file.
   - The pitch is one self-contained HTML file (works offline at work), replacing the Markdown version so there's only one copy.
   - Handoff holds only the latest session plus open items; the changelog holds everything.
   - Credits at the top of every README; the first developer is the creator, everyone after is a contributor.

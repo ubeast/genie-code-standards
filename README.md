@@ -100,10 +100,11 @@ Every project keeps the same files in its top folder, so you always know where t
 | `templates/tests/` | `conftest.py` (the `spark` fixture) and the `run_tests` notebook | Copied into each new project's `tests/` folder by Genie Code |
 | `VERSION` | The current rules version | Stays here; recorded in your instructions at install |
 | `docs/why-genie-code-standards.html` | The pitch: what this does for you and why the team uses it, as a slide deck with an interactive route map. Start here if you're new. Open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/why-genie-code-standards.html").read())`. | Stays here |
+| `docs/embed_files.py` | Copies this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` into the pitch deck, so people can open them there. Run it after changing those files; a test fails if you forget. | Stays here |
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
 | `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
 | `setup/standards_setup.py` | The installer's logic, kept in a module so it can be tested | Stays here |
-| `tests/test_standards_setup.py` | Tests for the installer's logic. Run with `pytest tests`; no Spark needed | Stays here |
+| `tests/` | Tests for the installer's logic and for the deck's copied files. Run with `pytest tests`; no Spark needed | Stays here |
 | `AGENTS.md` | Rules for Genie Code when editing this repo | Stays here |
 | `HANDOFF.md` | Where this repo stands, what's next, decisions needed | Stays here |
 | `CHANGELOG.md` | History of rule changes, newest first | Stays here |

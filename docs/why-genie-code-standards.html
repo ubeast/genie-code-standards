@@ -147,9 +147,17 @@ td:first-child{font-weight:600}
 .pane.empty{align-content:center}
 .pane.empty p{color:var(--lime);margin:0}
 .peek{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
-.peek span{flex-basis:100%;font-size:15px;font-weight:700}
-.peek button{font:700 15px ui-monospace,Menlo,Consolas,monospace;min-height:48px;padding:0 16px;border-radius:9px;border:2px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
-.peek button:hover{filter:brightness(1.25)}
+.peek span{grid-column:1/-1;font-size:16px;font-weight:800}
+.peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.peek button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--coral);background:var(--lime);color:#00463c;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--coral) 70%,#000);animation:nudge 2.4s ease-in-out infinite}
+.peek button b{font:800 15px ui-monospace,Menlo,Consolas,monospace}
+.peek button small{font-size:13px;color:#2b4a43}
+.peek button i{font-style:normal;font-weight:800;color:#b23a28;margin-top:4px}
+.peek.seen button{animation:none}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.peek button{animation:none}}
+@media(max-width:560px){.peek{grid-template-columns:1fr}}
+.peek button:hover{background:#fff}
 .peek button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 dialog#viewer{width:min(880px,94vw);height:min(86vh,900px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog#viewer[open]{display:flex;flex-direction:column}
@@ -157,7 +165,13 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
 .vh{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
 .vh .tab{font:600 14px ui-monospace,Menlo,Consolas,monospace;min-height:40px;padding:0 12px;border-radius:7px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .vh .tab[aria-selected=true]{background:var(--green);color:#fff}
-.vh .close{margin-left:auto;font:600 15px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.vh .mode{margin-left:auto;font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.vh .mode[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.md pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.md pre code{background:none;border:0;padding:0;white-space:pre}
+pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.vh .close{font:600 15px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .vh button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .vnote{font-size:13px;color:var(--soft);padding:6px 20px 0}
 .vb{overflow:auto;padding:8px 28px 28px;flex:1}
@@ -272,7 +286,7 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
 <h2>What the next developer actually gets</h2>
 <p>At every <code>wrap up</code>, Genie Code leaves a note with the same five parts: the latest session plus everything still open. The full history goes in <code>CHANGELOG.md</code>, one entry per developer per day, newest at the top.</p>
 <p>When the next person says <code>continue</code>, Genie Code reads it and briefs them, decisions first. Old changelog entries are archived automatically, so it stays fast.</p>
-<div class="peek"><span>Open a complete example file to see what it looks like:</span><button data-f="readme">README.md</button><button data-f="handoff">HANDOFF.md</button><button data-f="changelog">CHANGELOG.md</button></div>
+<div class="peek"><span>See the real files. Click to open:</span><button data-f="README.md"><b>README.md</b><small>Who to ask, how to run</small><i>Open ›</i></button><button data-f="HANDOFF.md"><b>HANDOFF.md</b><small>Where it stands, what's next</small><i>Open ›</i></button><button data-f="CHANGELOG.md"><b>CHANGELOG.md</b><small>Everything that changed</small><i>Open ›</i></button></div>
 </div>
 <div>
 <div class="file">
@@ -387,44 +401,264 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
 </main>
 
 <dialog id="viewer" aria-label="Example project files">
-<div class="vh" role="tablist"><button class="tab" role="tab" data-f="readme">README.md</button><button class="tab" role="tab" data-f="handoff">HANDOFF.md</button><button class="tab" role="tab" data-f="changelog">CHANGELOG.md</button><button class="close" id="vclose">✕ Close</button></div>
-<p class="vnote">Example project <code>customer-churn-report</code>, made-up names and data, laid out exactly as the templates and the wrap-up skill produce it.</p>
+<div class="vh"><div role="tablist" class="tabs"><button class="tab" role="tab" data-f="README.md">README.md</button><button class="tab" role="tab" data-f="HANDOFF.md">HANDOFF.md</button><button class="tab" role="tab" data-f="CHANGELOG.md">CHANGELOG.md</button></div><button class="mode" id="vmode" aria-pressed="false">Show raw file</button><button class="close" id="vclose">✕ Close</button></div>
+<p class="vnote">The real file from the <code>genie-code-standards</code> repo, which follows its own standards. Every project gets these same files.</p>
 <div class="vb md" id="vbody"></div>
 </dialog>
-<template id="f-readme"><h1>Customer Churn Report</h1>
-<p>Weekly churn figures by customer segment for the retention team, written to a Unity Catalog table every Monday.</p>
-<h2>Credits</h2>
-<p><em>Questions about this project? Contact the people below.</em></p>
-<ul><li><b>Created by:</b> Dana Reyes (2026-11-18)</li><li><b>Contributors:</b><ul><li>Lee Chen (first contributed 2026-11-27)</li></ul></li></ul>
-<h2>Where to look</h2>
-<table><thead><tr><th>To find…</th><th>Look in</th></tr></thead><tbody>
-<tr><td>What was done last session, what's next, and decisions waiting to be made</td><td><code>HANDOFF.md</code></td></tr>
-<tr><td>The full history of changes and decisions, newest first</td><td><code>CHANGELOG.md</code> (older entries in <code>changelog-archive/</code>)</td></tr>
-<tr><td>Rules and settings for Genie Code in this project</td><td><code>AGENTS.md</code></td></tr></tbody></table>
-<h2>How to run</h2>
-<p>Run the <code>weekly_churn</code> notebook with <code>catalog</code> and <code>run_date</code> set (defaults: <code>analytics</code>, last Monday). Tests: run <code>tests/run_tests</code>.</p>
-<h2>Inputs and outputs</h2>
-<ul><li><b>Reads:</b> <code>analytics.sales.customers</code>, <code>analytics.sales.subscriptions</code></li><li><b>Writes:</b> <code>analytics.retention.weekly_churn</code></li></ul></template>
-<template id="f-handoff"><h1>Handoff: Customer Churn Report</h1>
-<p class="meta"><b>Last updated:</b> 2026-12-03 by Dana Reyes · <b>Branch:</b> feature/weekly-churn-table · <b>Merge:</b> requested, tests passed (6)</p>
-<h2>Done this session</h2>
-<ul><li>Added the weekly churn table and its data checks (columns, no null customer IDs, rows above zero)</li><li>Tests for <code>score_customers</code>: 6 passed</li></ul>
-<h2>Decisions made this session</h2>
-<ul><li>Count trial accounts as customers: matches the finance report</li></ul>
-<h2>Still to do (in order)</h2>
-<ol><li>Schedule the job for Mondays 06:00</li><li>Add the region breakdown</li></ol>
-<h2>Decisions needed</h2>
-<ul><li>How much history to keep: 2 years or 5. Recommend 2 (enough for year-on-year, cheaper). Retention team lead decides.</li></ul>
-<h2>How to run and test</h2>
-<p>Run <code>weekly_churn</code> with <code>run_date</code> set to a Monday; check the row count printed at the end. Run <code>tests/run_tests</code> for the unit tests.</p></template>
-<template id="f-changelog"><h1>Changelog</h1>
-<p>Newest entry at the top, oldest at the bottom. Older entries: <code>changelog-archive/</code>.</p>
-<h2>2026-12-03 · Dana Reyes</h2>
-<ul><li><b>Branches:</b> feature/weekly-churn-table</li><li><b>Done:</b> Added the weekly churn table with data checks; tests for <code>score_customers</code> (6 passed).</li><li><b>Why:</b> The retention team needs churn by week, not by month.</li><li><b>Decisions:</b> Count trial accounts as customers, to match the finance report.</li><li><b>Files:</b> <code>weekly_churn</code>, <code>churn/scoring.py</code>, <code>tests/test_scoring.py</code>, table <code>analytics.retention.weekly_churn</code>.</li></ul>
-<h2>2026-11-27 · Lee Chen</h2>
-<ul><li><b>Branches:</b> feature/customer-scoring, fix/null-segments</li><li><b>Done:</b> Moved the scoring logic into <code>churn/scoring.py</code> with tests; fixed customers with no segment being dropped.</li><li><b>Why:</b> Scoring was copied between two notebooks; about 3% of customers were missing.</li><li><b>Decisions:</b> Customers with no segment go into "Unassigned" rather than being dropped.</li><li><b>Files:</b> <code>churn/scoring.py</code>, <code>tests/test_scoring.py</code>, <code>explore_churn</code>.</li></ul>
-<h2>2026-11-18 · Dana Reyes</h2>
-<ul><li><b>Branches:</b> main (first commit)</li><li><b>Done:</b> Project created with the standard files.</li><li><b>Why:</b> New weekly churn report for the retention team.</li><li><b>Decisions:</b> None.</li><li><b>Files:</b> <code>README.md</code>, <code>AGENTS.md</code>, <code>HANDOFF.md</code>, <code>CHANGELOG.md</code>, <code>.gitignore</code>, <code>.gitlab-ci.yml</code>, <code>tests/</code>.</li></ul></template>
+<!-- embedded-files:start (generated by docs/embed_files.py; don't edit by hand) -->
+<template data-file="README.md"># Genie Code Standards
+
+**Our team playbook for Genie Code.** A playbook of rules, skills and templates that makes our AI assistant follow the team's development process: documented, tested and handed over the same way every time.
+
+It isn't an AI agent (Genie Code is the agent, and Databricks runs it). It's the set of instructions that tells the agent how our team works. New here? Start with the slides in `docs/why-genie-code-standards.html`.
+
+## Credits
+
+_Questions about these rules? Contact the people below._
+
+- **Created by:** Michael Schertz (2026-12-05)
+- **Contributors:**
+  - _none yet_
+
+## Quick start (once per developer, about 5 minutes; no daily setup)
+
+1. **Clone** this repo into your Databricks workspace as a Git folder, in your own user folder (Workspace → your user folder → Create → Git folder).
+2. **Install:** open `setup/install_standards` and click **Run all**.
+   - Your skills go to `/Workspace/Users/&lt;you&gt;/.assistant/skills/`.
+   - The team instructions go into your personal Genie Code instructions file between two marker lines. Anything you wrote yourself is kept.
+   - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
+   - To preview first, set the `dry_run` widget to `true`.
+3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `brief:`, `go`, `wrap up` and the others.
+4. **Start projects with Genie Code:** say `new project &lt;name&gt;`. It confirms the folder, then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
+
+## Every day
+
+You don't need to tell Genie Code to read the standards. Setup put them in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, and the skills load on their own when needed. Just start with what you want to do:
+
+| You want to… | Say |
+|---|---|
+| Start a new project | `new project &lt;name&gt;` |
+| Work on an existing project | `continue &lt;project&gt;` |
+| Build something | `brief:` + the template, or `interview me` |
+| Finish for now, or start fresh | `wrap up`, then Genie Code's own `clear`, then `exit`. Always wrap up first: `clear` erases the conversation, and only what's in the project's files carries over. |
+| Check your rules version | `rules version` |
+
+## Versions and staying up to date
+
+The rules have a version number in the `VERSION` file, for example `1.4.0`. The **maintainer** sets it. A new version is **published** when the maintainer merges a rules change into `main`, with `VERSION` raised in the same merge request. The top entry of `CHANGELOG.md` says what changed, and which versions were published that day.
+
+**Do I have the latest version?** Any of these works, none of them pulls or changes your files:
+
+| Way | How |
+|---|---|
+| Ask Genie Code | Say `rules version`. It reports what you have installed and the latest in GitLab. |
+| Automatic | At the start of each session, Genie Code checks and tells you if a newer version is out. |
+| Setup notebook | Open `setup/install_standards`, set `mode` to **check**, and Run all. It shows installed, this folder, and latest. |
+| GitLab | Open this project in GitLab and look at the `VERSION` file. Compare with what the setup notebook or Genie Code says you have. |
+
+The first three need the Git CLI (see `docs/gitlab-setup.md`, step 5). They use `git fetch`, which looks at GitLab without changing your files, unlike `git pull`.
+
+**When a new version is out, every developer must update:** pull your genie-code-standards Git folder, then run the setup notebook in **install** mode. It replaces the team rules and skills with the new version and leaves your own additions alone.
+
+## Is my project copy current?
+
+Projects don't have version numbers; "current" means your copy matches GitLab. At the start of every session (`continue &lt;project&gt;`), Genie Code runs `git fetch` (which changes no files) and tells you whether you're **up to date** or **behind by N commits**, and who made the latest change. If your work branch has fallen behind `main`, it offers to bring it up to date. The project's `HANDOFF.md` header also shows who last worked on it, and when.
+
+## Project folder
+
+Genie Code always confirms which folder it's working in before changing any file ("Working in `&lt;path&gt;`. OK?"), and never creates project files in your home folder, the Workspace root or this rules repo. Reviewing code and making decisions needs no folder. When you then point Genie Code at a project, those decisions are recorded in that project's handoff and changelog at wrap up.
+
+## Where to look in every project
+
+Every project keeps the same files in its top folder, so you always know where to look:
+
+| To find… | Look in |
+|---|---|
+| Who to contact | `README.md`, **Credits** at the top |
+| What was done last session, decisions made, what's next, and decisions waiting to be made | `HANDOFF.md` |
+| The full history of every session's changes and decisions, newest first | `CHANGELOG.md`, with older entries in `changelog-archive/` |
+| Rules and settings for Genie Code in that project | `AGENTS.md` |
+
+**`HANDOFF.md`** is rewritten at every wrap up and always has the same sections:
+
+- **Header:** last updated, by whom, branch, merge status.
+- **Done this session** and **Decisions made this session:** the latest session only.
+- **Still to do (in order)** and **Decisions needed:** carried forward until finished or decided.
+- **How to run and test.**
+
+**`CHANGELOG.md`** has **one entry per date and developer** (branches, done, why, decisions, files). A second session on the same day extends that day's entry instead of adding another. The newest entry is at the top and the oldest at the bottom, and entries from other days or developers are never edited.
+
+**Keeping the changelog fast:** Genie Code reads only the newest entry, never the whole file. When the file passes the **changelog limit** (300 lines by default, set in each project's `AGENTS.md`), the oldest entries move to `changelog-archive/CHANGELOG-&lt;year&gt;.md`. Nothing is deleted.
+
+**`.gitignore`** keeps data files, secrets and caches out of Git. Genie Code creates the team standard at wrap up if a project doesn't have one; the template is `templates/gitignore.template`.
+
+## What's in this repo
+
+| Path | What it is | Where it ends up |
+|---|---|---|
+| `instructions/genie-instructions.md` | The team's hard rules, coding rules, way of working and phrases | Your personal instructions (installed by setup) |
+| `skills/wrap-up/` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. | Your skills folder (installed by setup) |
+| `skills/continue/` | Resume a project from its `HANDOFF.md` | Your skills folder (installed by setup) |
+| `skills/new-project/` | Set up a new project with all the standard files | Your skills folder (installed by setup) |
+| `skills/create-package/` | Turn notebook code into an installable Python package | Your skills folder (installed by setup) |
+| `templates/AGENTS.template.md` | Project rules and settings | Copied into each new project as `AGENTS.md` by Genie Code |
+| `templates/README.template.md` | Starting README, Credits at the top | Copied into each new project as `README.md` by Genie Code |
+| `templates/gitlab-ci.template.yml` | Pipeline that checks every merge request | Copied into each new project as `.gitlab-ci.yml` by Genie Code |
+| `templates/gitignore.template` | Keeps data, secrets and caches out of Git | Copied into each new project as `.gitignore` by Genie Code (also added at wrap up if missing) |
+| `templates/tests/` | `conftest.py` (the `spark` fixture) and the `run_tests` notebook | Copied into each new project's `tests/` folder by Genie Code |
+| `VERSION` | The current rules version | Stays here; recorded in your instructions at install |
+| `docs/why-genie-code-standards.html` | The pitch: what this does for you and why the team uses it, as a slide deck with an interactive route map. Start here if you're new. Open it in a browser, or in a Databricks notebook cell run `displayHTML(open("&lt;path to repo&gt;/docs/why-genie-code-standards.html").read())`. | Stays here |
+| `docs/embed_files.py` | Copies this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` into the pitch deck, so people can open them there. Run it after changing those files; a test fails if you forget. | Stays here |
+| `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
+| `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
+| `setup/standards_setup.py` | The installer's logic, kept in a module so it can be tested | Stays here |
+| `tests/` | Tests for the installer's logic and for the deck's copied files. Run with `pytest tests`; no Spark needed | Stays here |
+| `AGENTS.md` | Rules for Genie Code when editing this repo | Stays here |
+| `HANDOFF.md` | Where this repo stands, what's next, decisions needed | Stays here |
+| `CHANGELOG.md` | History of rule changes, newest first | Stays here |
+
+**Don't edit anything in this repo directly**, templates included. Copy a template into your project and edit the copy there. Changes to the rules or templates themselves go through the maintainer as a merge request, and are published as a new version.
+
+## How we work (short version)
+
+- Start a project with `new project &lt;name&gt;`. Start a session with `continue &lt;project&gt;`. End it with `wrap up`, then `clear` and `exit`.
+- One project per conversation.
+- Start new work with `brief:` (Build / For / Input / Output / Must / Not / Done when) or `interview me`.
+- `plan first` for anything big; `go` to proceed; `fixes:` plus a list to apply several fixes at once.
+- Genie Code asks before deleting anything, destructive table operations, costly jobs, or merging.
+- Genie Code calls you by your first name.
+- **Credits:** the first developer to work on a project is recorded as **Created by**; everyone after that is added to **Contributors**. Genie Code keeps it up to date at the top of the README; nobody is ever removed.
+
+## Testing
+
+- **Logic lives in functions** in the project's `.py` modules; notebooks stay thin (parameters, function calls, data checks, writes). Logic left inside a notebook can't be tested.
+- **Every function in a shared module has pytest tests**, added or updated in the same change: the normal case, at least one edge case, and the error case. The only exceptions are thin wrappers with no logic (for example, only reading or writing a table); Genie Code says which it skipped.
+- **Test data is small and made up**, built inside each test. Never real or production data.
+- **Data checks:** notebooks check their result before writing a table (expected columns, no nulls in key columns, rows above zero, plus any project checks in `AGENTS.md`) and stop with a clear error if it's wrong.
+- **Where tests run:** the `tests/run_tests` notebook runs them on the cluster; Genie Code runs it at wrap up, and its result decides whether merging is allowed. The GitLab pipeline runs them again on every merge request. Tests that need `dbutils` or Unity Catalog are marked `@pytest.mark.databricks` and run on the cluster only.
+- **A failing test is never deleted or weakened** to get a pass.
+
+## Git workflow (Git folders only)
+
+If a project isn't in a Git folder, none of this applies.
+
+1. **Start:** Genie Code pulls the latest code and cleans up merged branches. If you're on `main`, it creates a work branch before changing anything, named `&lt;type&gt;/&lt;short-description&gt;`, such as `feature/customer-churn-report` or `fix/null-dates`. Types: `feature`, `fix`, `docs`, `refactor`, `chore`.
+2. **Checks:** at wrap up it runs the tests and the changed notebooks. If a check fails, it says which one and won't merge. If checks can't run, it says so and why, and merges only if you confirm.
+3. **Merge?** It always asks.
+4. **Commit and push:** it commits and pushes all changes to the branch, without asking, so nothing is lost. Notebook outputs are cleared first (they can contain real data).
+5. **Merge (if you said yes):** it opens a GitLab merge request and tries to merge it.
+   - **Merge allowed:** it merges, and GitLab marks the merge request merged and deletes the branch.
+   - **Conflicts only in `CHANGELOG.md` or `HANDOFF.md`:** it resolves them itself, keeping every changelog entry in date order and combining same-day entries by the same developer.
+   - **Merge blocked** (protected `main`, approvals needed, or conflicts in code): it leaves the merge request open, gives you the link, and tells you to **merge it manually in GitLab**.
+6. **Cleanup:** it deletes local and remote branches that are fully merged into `main`, so old branches don't pile up. It never deletes `main`, the branch you're on, protected branches, or unmerged work.
+7. It never commits to `main` directly and never force-pushes.
+8. Each developer clones projects into **their own user folder**. A Git folder can only be on one branch at a time, so a shared folder would change files under everyone using it.
+
+**Requirements:** Genie Code can only run Git commands if a workspace admin has turned on **Git CLI for Git folders** (a preview feature), and on serverless compute environment version 5 or later, or Databricks Runtime 17.0 or later. Without it, Genie Code tells you the steps to do in the Git folder's Git dialog instead.
+
+## Making the rules stick
+
+Genie Code treats the **HARD RULES** at the top of the instructions as overriding everything else, and refuses requests that would break them. But it's an AI following written instructions, so it can still slip. GitLab settings back the rules up and block mistakes whatever Genie Code does. **Follow `docs/gitlab-setup.md`** for each project:
+
+- **Protect `main`:** no direct pushes; merge only through a merge request.
+- **Merge request settings:** require approval, delete the source branch on merge, and use merge commits rather than squash, so branch cleanup works.
+- **Pipeline** (`templates/gitlab-ci.template.yml`): secret detection, tests, type hints, real errors, no notebook outputs, and a changelog entry on every merge request.
+- **Protect this rules repo** so only the maintainer can change the rules.
+
+## Changing the rules
+
+- Open a merge request; the maintainer reviews it.
+- Keep rules short and plain-English: fewer, clearer rules are followed more reliably.
+- Keep `instructions/genie-instructions.md`, `templates/AGENTS.template.md` and the skills consistent, and the `.gitignore` list in the wrap-up skill the same as `templates/gitignore.template`.
+- Raise `VERSION`: MAJOR (`2.0.0`) when developers must change how they work, MINOR (`1.1.0`) for new rules or skills, PATCH (`1.0.1`) for wording fixes.
+- Record it in `CHANGELOG.md`: one entry per date and person, listing the versions published that day. A second change on the same day extends that entry.
+- Optional: tag the merge commit in GitLab (`v1.1.0`) so it shows under the project's tags.
+- Never add credentials, real table names, workspace URLs or personal details.
+
+## Good to know
+
+- **Skills only work in Agent mode.**
+- **`AGENTS.md` in a project works for everyone automatically.** The personal instructions and skills need each person to run setup.
+- **Admin option:** a workspace admin could install the instructions and skills workspace-wide, so nobody needs to run setup. This repo is ready for that.
+- **Not yet tested:** file locations follow the Databricks Genie Code docs as of December 2026. If Genie Code doesn't pick something up, check those docs first.
+- **Credits and handoffs rely on Genie Code following instructions.** Check them during merge request review.
+</template>
+<template data-file="HANDOFF.md"># Handoff: Genie Code Standards
+
+**Last updated:** 2026-12-05 by Michael Schertz · **Branch:** main · **Merge:** not applicable (published directly to GitHub as the first version)
+
+## Done this session
+
+- Built the full standards (version 1.6.0): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
+- All 35 tests pass (setup logic and the deck's copied files), and its code passes the pipeline's lint rules (checked on a Mac with Python 3.12).
+- Added `docs/why-genie-code-standards.html`, the interactive slide deck that pitches it to the team (version 1.6.0).
+- Published to GitHub: https://github.com/ubeast/genie-code-standards (public), for transfer to the work GitLab.
+
+## Decisions made this session
+
+- The pitch deck shows this repo's real README, HANDOFF and CHANGELOG, copied in by `docs/embed_files.py`; run it after changing them.
+- Changelog: one entry per date and developer; a later session the same day extends that entry.
+- This repo follows its own standards: it has a handoff, a changelog, and tests for its code.
+- The full list of the day's decisions is in the `CHANGELOG.md` entry for 2026-12-05.
+
+## Still to do (in order)
+
+1. Transfer the repo to the work GitLab as a project named `genie-code-standards` (keep the folder structure and the hidden `.gitignore`).
+2. Work through `docs/gitlab-setup.md`: protect `main`, merge settings, approvals, and ask the workspace admin to enable the Git CLI for Git folders.
+3. In Databricks, clone it as a Git folder, run `setup/install_standards` in **check** mode, then **install** mode.
+4. Test on a throwaway project: `new project test`, add one small shared function with a test, run `tests/run_tests`, then `wrap up` (check the branch, commit, merge request, handoff, changelog, credits and branch cleanup).
+5. Add the pipeline to the test project and confirm every job runs (the `tests` job needs Java and PySpark in the runner).
+6. Fix anything that didn't work here, raise `VERSION`, and transfer the update.
+
+## Decisions needed
+
+- **Pipeline for this repo itself:** add `.gitlab-ci.yml` here so `pytest tests` runs on every merge request to the standards? Recommended once the work GitLab has a runner. Maintainer decides.
+- **Master copy:** keep editing on GitHub and transfer to GitLab, or make GitLab the master once the team adopts it? Maintainer decides.
+
+## How to run and test
+
+- **Tests (no Spark needed):** from this folder, `pytest tests`.
+- **Install for yourself (Databricks):** open `setup/install_standards`, set `mode`, and click Run all.
+- **Check the version:** `setup/install_standards` in check mode, or say `rules version` to Genie Code.
+</template>
+<template data-file="CHANGELOG.md"># Changelog
+
+Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
+
+## 2026-12-05 · Michael Schertz · 1.0.0–1.6.0
+
+- **Branches:** main
+- **Done:** Built the Genie Code standards from scratch:
+  - **Instructions:** 13 hard rules that override everything else; coding rules for Databricks (type hints, no hardcoded values, secret scopes, Unity Catalog names, notebook layout); testing; Git; project folder; credits; phrases (`brief:`, `interview me`, `go`, `plan first`, `fixes:`, `new project`, `continue`, `wrap up`, `short answer`, `rules version`). To start fresh, developers use Genie Code's own `clear` then `exit`, always after `wrap up`; Genie Code reminds them if work isn't recorded yet.
+  - **Skills:** `wrap-up` (handoff, changelog, credits, tests, commit, merge, branch cleanup), `continue`, `new-project`, `create-package`.
+  - **Project standard:** every project keeps `README.md` (Credits at the top, title matching the folder name), `AGENTS.md`, `HANDOFF.md` (latest session plus open items), `CHANGELOG.md` (one entry per date and developer, newest first, archived to `changelog-archive/` past a limit), `.gitignore` and `tests/`.
+  - **Git (Git folders only):** work on `&lt;type&gt;/&lt;short-description&gt;` branches; commit and push everything at wrap up; merge only after asking and only when checks pass, otherwise open a merge request and tell the developer to merge it in GitLab; delete merged branches; never commit notebook outputs.
+  - **Testing:** logic in module functions, tests for every shared-module function, made-up test data only, data checks before writing tables; `templates/tests/` (a `spark` fixture and the `run_tests` notebook); a GitLab pipeline that also runs tests, secret detection, type-hint checks, a notebook-output check and a changelog check.
+  - **Setup:** `setup/install_standards` installs the instructions and skills for each developer, records their name (from their email) and the installed version, and has a check mode that compares versions without pulling. Its logic lives in `setup/standards_setup.py`, with tests in `tests/` (35 passing).
+  - **Docs:** `docs/gitlab-setup.md` (protect `main`, merge commits, approvals, pipeline, protecting this repo, Databricks Git CLI, linking GitLab).
+  - **Pitch:** `docs/why-genie-code-standards.html`, a self-contained interactive slide deck (Back/Next, dots, arrow keys, one slide per screen) for convincing the team, opening with what it is (a playbook, not an agent): a clickable route map of the process, the five phrases, the benefits, an example handoff, the hard rules, a before-and-after switch, cost, rollout plan, how to back out, and common questions.
+  - **Real files in the deck:** the pitch deck opens this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` (formatted or raw), copied in by `docs/embed_files.py`; `tests/test_embed_files.py` fails if the copies fall behind.
+  - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab.
+- **Why:** Every developer's Genie Code should follow the same strict, documented process, with known places to look for what changed, what's next and what's been decided.
+- **Decisions:**
+  - Name: `genie-code-standards` (the folder name and README title must match).
+  - Merge commits, not squash, so merged branches can be found and cleaned up.
+  - No notebook outputs in Git, because they can contain real data.
+  - Changelog: one entry per date and developer; archive by year past the limit (300 lines by default); never delete entries.
+  - Describe it as "our team playbook for Genie Code": Genie Code is the agent, Databricks the harness, this is the playbook.
+  - The deck shows real files, not samples, and copies them in rather than loading them, so it still works offline as one file.
+  - The pitch is one self-contained HTML file (works offline at work), replacing the Markdown version so there's only one copy.
+  - Handoff holds only the latest session plus open items; the changelog holds everything.
+  - Credits at the top of every README; the first developer is the creator, everyone after is a contributor.
+  - Versions follow MAJOR.MINOR.PATCH and are set only by the maintainer; publishing means merging into `main`.
+  - Projects don't get version numbers; "current" means matching GitLab.
+  - Tests are required for every shared-module function except thin wrappers, and run both in Databricks and in the GitLab pipeline.
+  - No separate notes file; the handoff and changelog cover it.
+  - Genie Code sets up new projects; developers never edit the templates directly.
+  - Dev and prod are separate Databricks accounts, so no extra dev/prod rules are needed.
+- **Files:** all.
+</template>
+<!-- embedded-files:end -->
 <button class="edge" id="eprev" aria-label="Previous slide">‹</button>
 <button class="edge" id="enext" aria-label="Next slide">›</button>
 <nav class="bar" aria-label="Slides">
@@ -453,7 +687,7 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
   const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   // Turn file names into buttons that open the example file in the viewer.
   const fileLinks = s => s.replace(/\b(README|HANDOFF\.md|CHANGELOG\.md)\b/g, (m, f) =>
-    `<button class="fl" data-f="${f.startsWith("README") ? "readme" : f.startsWith("HANDOFF") ? "handoff" : "changelog"}" title="Open an example ${f}">${f}</button>`);
+    `<button class="fl" data-f="${f === "README" ? "README.md" : f}" title="Open the real ${f}">${f}</button>`);
   const panel = document.getElementById("detail");
   const stops = [...document.querySelectorAll(".stop")];
   panel.innerHTML = Object.entries(steps).map(([k, [title, items, why]]) =>
@@ -477,12 +711,77 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
   // Example-file viewer: a modal with tabs; closes with its button, Esc, or a click on the backdrop.
   const viewer = document.getElementById("viewer"), vbody = document.getElementById("vbody");
   const tabs = [...viewer.querySelectorAll(".tab")];
-  const openFile = f => {
-    vbody.replaceChildren(document.getElementById("f-" + f).content.cloneNode(true));
+  // A small Markdown renderer, enough for these files: headings, lists, tables, code, bold, italics, links.
+  const inline = s => esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[\s(])[*_]([^*_]+)[*_](?=[\s).,:;]|$)/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1");
+  const isItem = l => /^\s*([-*]|\d+\.)\s/.test(l);
+  const list = items => {
+    const tag = items[0].o ? "ol" : "ul";
+    let h = `<${tag}>`, inner = false;
+    items.forEach((it, k) => {
+      if (it.d === 0) { h += inner ? "</ul></li>" : (k ? "</li>" : ""); inner = false; h += `<li>${inline(it.t)}`; }
+      else { if (!inner) { h += "<ul>"; inner = true; } h += `<li>${inline(it.t)}</li>`; }
+    });
+    return h + (inner ? "</ul></li>" : "</li>") + `</${tag}>`;
+  };
+  const md = src => {
+    const L = src.replace(/<!--[\s\S]*?-->/g, "").split("\n");
+    let out = "", i = 0;
+    while (i < L.length) {
+      const l = L[i];
+      if (/^```/.test(l)) {
+        const b = []; i++;
+        while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]);
+        i++; out += `<pre><code>${esc(b.join("\n"))}</code></pre>`; continue;
+      }
+      const h = l.match(/^(#{1,4})\s+(.*)/);
+      if (h) { out += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`; i++; continue; }
+      if (/^\|/.test(l)) {
+        const rows = [];
+        while (i < L.length && /^\|/.test(L[i])) rows.push(L[i++]);
+        const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+        const body = rows.filter(r => !/^[\s|:-]+$/.test(r));
+        out += `<div class="scroll"><table><thead><tr>${cells(body[0]).map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.slice(1).map(r => `<tr>${cells(r).map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        continue;
+      }
+      if (isItem(l)) {
+        const items = [];
+        while (i < L.length && (isItem(L[i]) || (items.length && /^\s{2,}\S/.test(L[i])))) {
+          const m = L[i].match(/^(\s*)([-*]|\d+\.)\s+(.*)/);
+          if (m) items.push({d: m[1].length >= 2 ? 1 : 0, o: /\d/.test(m[2]), t: m[3]});
+          else items[items.length - 1].t += " " + L[i].trim();
+          i++;
+        }
+        out += list(items); continue;
+      }
+      if (!l.trim()) { i++; continue; }
+      const para = [];
+      while (i < L.length && L[i].trim() && !/^(#{1,4}\s|\||```)/.test(L[i]) && !isItem(L[i])) para.push(L[i++]);
+      if (!para.length) para.push(L[i++]);
+      out += `<p>${inline(para.join(" "))}</p>`;
+    }
+    return out;
+  };
+  const vmode = document.getElementById("vmode");
+  let curFile = "README.md", raw = false;
+  const render = () => {
+    const tpl = document.querySelector(`template[data-file="${curFile}"]`);
+    const text = tpl ? tpl.content.textContent : "This file wasn't copied into the page. Run: python docs/embed_files.py";
+    vbody.innerHTML = raw ? `<pre class="raw">${esc(text)}</pre>` : md(text);
     vbody.scrollTop = 0;
+    vmode.setAttribute("aria-pressed", String(raw));
+    vmode.textContent = raw ? "Show formatted" : "Show raw file";
+  };
+  const openFile = f => {
+    curFile = f; render();
     tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.f === f)));
+    document.querySelector(".peek")?.classList.add("seen");
     if (!viewer.open) { viewer.showModal ? viewer.showModal() : viewer.setAttribute("open", ""); }
   };
+  vmode.addEventListener("click", () => { raw = !raw; render(); });
   const closeViewer = () => { viewer.close ? viewer.close() : viewer.removeAttribute("open"); };
   document.addEventListener("click", e => { const b = e.target.closest(".peek button, .fl"); if (b) openFile(b.dataset.f); });
   tabs.forEach(b => b.addEventListener("click", () => openFile(b.dataset.f)));
