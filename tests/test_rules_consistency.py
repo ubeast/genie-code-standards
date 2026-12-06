@@ -143,3 +143,12 @@ def test_readme_lists_every_file_once_with_correct_counts() -> None:
         f"README 'What's in this repo' doesn't match the repo. Missing: {sorted(set(tracked) - set(listed))}; "
         f"not in repo: {sorted(set(listed) - set(tracked))}; listed twice: {sorted({x for x in listed if listed.count(x) > 1})}"
     )
+
+
+def test_handoff_is_as_current_as_the_changelog() -> None:
+    handoff: str = (REPO_ROOT / "HANDOFF.md").read_text(encoding="utf-8")
+    changelog: str = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    updated: re.Match[str] | None = re.search(r"\*\*Last updated:\*\* (\d{4}-\d{2}-\d{2})", handoff)
+    latest: re.Match[str] | None = re.search(r"^## (\d{4}-\d{2}-\d{2})", changelog, flags=re.M)
+    assert updated and latest, "HANDOFF.md needs a 'Last updated' date and CHANGELOG.md a dated entry"
+    assert updated.group(1) == latest.group(1), "HANDOFF.md is older than the newest changelog entry: rewrite it"
