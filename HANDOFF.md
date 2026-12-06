@@ -16,7 +16,7 @@
 - New rule "Images in a README": Genie Code adds an image only when asked, never removes or changes one, and reports broken links; wrap up checks them; a test guards this repo's README image (2.1.0).
 - Merged `tests/test_single_source.py` into `tests/test_rules_consistency.py` (32 files → 31); no more tags.
 - This handoff now describes the state after its pull request is merged, so `main` never says "waiting" (2.1.1).
-- Removed the untested create-package skill; 11 files do the work (2.2.0).
+- Untested features moved to README "Planned, not yet included": the create-package skill and the phrases `brief:`, `interview me`, `plan first`, `go`, `fixes:`; 11 files do the work (2.2.0).
 - Checks: `pytest tests` passes locally and on GitHub.
 
 ## Decisions made this session
@@ -30,7 +30,7 @@
 - GitHub is the master, always. A GitLab copy is a visitor's own choice and has no bearing on this project.
 - No tags: `VERSION` and `CHANGELOG.md` are the record; the old tags were deleted.
 - No rules version in project changelog entries: this repo's `CHANGELOG.md` is the rules log, and an entry's date maps to a version.
-- Removed the create-package skill: it was never tested and isn't part of the maintainer's own workflow.
+- Offer only what the maintainer already uses in Claude Code; list the rest as planned, not as features.
 - Social preview: the light-through-the-cards design, rebuilt at full size; the GIF is used everywhere, since sites that can't animate show its first frame. If a site ever rejects GIFs, upload a PNG of the GIF's first frame instead.
 
 ## Still to do (in order)

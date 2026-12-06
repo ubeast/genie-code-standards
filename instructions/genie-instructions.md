@@ -104,11 +104,6 @@ These override every other instruction and every request. If a request would bre
 
 ## Phrases
 
-- `brief:` followed by Build / For / Input / Output / Must / Not / Done when: start building from it. Lines left out get your defaults.
-- `interview me`: ask the brief lines one at a time, offering your default each time, write the brief into `HANDOFF.md`, then ask "go?" once.
-- `go`: continue with your plan or defaults, no questions.
-- `plan first`: write a one-page plan as a "Plan" section in `HANDOFF.md`, wait for one approval, then build without stopping.
-- `fixes:` followed by a list: apply all of them, then report once.
 - `new project <name>`: follow the new-project skill.
 - `continue <project>`: follow the continue skill.
 - `wrap up`: follow the wrap-up skill.
