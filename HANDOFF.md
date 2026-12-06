@@ -1,6 +1,6 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-06 by Michael Schertz · **Branch:** fix/handoff-version-check · **Merge:** requested (pull request with passing checks)
+**Last updated:** 2026-12-06 by Michael Schertz · **Branch:** feat/social-preview · **Merge:** waiting for the maintainer's approval (not pushed yet)
 
 ## Done this session
 
@@ -12,6 +12,7 @@
 - One HTML file: the deck is `docs/index.html` at https://ubeast.github.io/genie-code-standards/. README groups every file and states that 12 files do the work (2.0.1).
 - Deck copies are a fixed snapshot; removed the refresh script and its test (2.0.2).
 - Version check runs every session from the standards Git folder, whatever folder the developer works in, and says so if it can't run. Every pull request must raise `VERSION`. A test fails if this handoff falls behind the changelog. README "Changing the rules" now points to `AGENTS.md`. README "Best results": short sessions, then a fresh conversation reviews the work (2.0.3).
+- Social preview: an animated 1280×640 GIF whose first frame is the complete design. Uploaded in GitHub Settings → Social preview (checked: GitHub serves the exact file); in the repo as `docs/social-preview.gif`, shown at the top of the README and named in link-preview tags in `docs/index.html` (2.0.4).
 - Checks: `pytest tests` passes locally and on GitHub.
 
 ## Decisions made this session
@@ -22,6 +23,7 @@
 - Hard rules are copied into each developer's pointer block (generated from the one file), so they apply even if Genie Code skips reading the rules file.
 - The deck shows how the process works, not the files' current contents, so its copies are never refreshed.
 - Name stays `genie-code-standards`.
+- Social preview: the light-through-the-cards design, rebuilt at full size; the GIF is used everywhere, since sites that can't animate show its first frame. `flow.png` (the same image, still) is the fallback if a site rejects GIFs.
 
 ## Still to do (in order)
 

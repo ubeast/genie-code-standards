@@ -1,5 +1,7 @@
 # Genie Code Standards
 
+[![Get more done. Use fewer tokens. Spend less. Read the playbook slides.](docs/social-preview.gif)](https://ubeast.github.io/genie-code-standards/)
+
 **Our team playbook for Genie Code.** A playbook of rules, skills and templates that makes our AI assistant follow the team's development process: documented, tested and handed over the same way every time.
 
 It isn't an AI agent (Genie Code is the agent, and Databricks runs it). It's the set of instructions that tells the agent how our team works. **New here? [▶ View the slides](https://ubeast.github.io/genie-code-standards/)**: what it is, why we use it, and the real files it writes. (Offline or at work, open `docs/index.html` in a browser, or show it in a Databricks notebook with `displayHTML`.)
@@ -148,13 +150,14 @@ Each file does one job, and no file is a copy of another, so a change is made in
 
 Run the tests with `pytest tests`; no Spark needed.
 
-### For people: read, never run (6 files)
+### For people: read, never run (7 files)
 
 | File | What it does |
 |---|---|
 | `README.md` | This guide. |
 | `LICENSE` | MIT licence. Keep it with any copy. |
 | [`docs/index.html`](https://ubeast.github.io/genie-code-standards/) | The slide deck: what this does and why. Start here if you're new. It holds a fixed snapshot of this repo's README, HANDOFF and CHANGELOG as examples, so it works offline; the snapshot is never refreshed. GitHub's file view shows only its source; the link opens it. Offline, open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/index.html").read())`. |
+| `docs/social-preview.gif` | The picture at the top of this README and in link previews of the slides. The repo's own link preview is uploaded separately in GitHub Settings → Social preview. |
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules. |
 | `HANDOFF.md` | Where this repo stands, what's next, decisions needed. |
 | `CHANGELOG.md` | History of rule changes, newest first. |
