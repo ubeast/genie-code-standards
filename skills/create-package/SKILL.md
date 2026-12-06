@@ -34,9 +34,10 @@ Create this structure in a Git folder:
 
 ## 3. Code rules
 
-- Type hints on every function, including return types.
-- Docstrings on every public function and module.
-- No hardcoded settings or secrets. Take values as function arguments; read secrets in the notebook with `dbutils.secrets.get` and pass them in.
+Follow the coding rules in the instructions. For a package, also:
+
+- Give every public function and module a docstring.
+- Take settings as function arguments, and read secrets in the notebook with `dbutils.secrets.get`, passing them in.
 - Do not call `dbutils` or `display` inside the package; keep it plain Python and PySpark so it can be tested.
 
 ## 4. README

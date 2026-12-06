@@ -69,7 +69,7 @@ Every project keeps the same files in its top folder, so you always know where t
 | Who to contact | `README.md`, **Credits** at the top |
 | What was done last session, decisions made, what's next, and decisions waiting to be made | `HANDOFF.md` |
 | The full history of every session's changes and decisions, newest first | `CHANGELOG.md`, with older entries in `changelog-archive/` |
-| Rules and settings for Genie Code in that project | `AGENTS.md` |
+| Project details, settings and project-only rules for Genie Code | `AGENTS.md` |
 
 **`HANDOFF.md`** is rewritten at every wrap up and always has the same sections:
 
@@ -93,7 +93,7 @@ Every project keeps the same files in its top folder, so you always know where t
 | `skills/continue/` | Resume a project from its `HANDOFF.md` | Your skills folder (installed by setup) |
 | `skills/new-project/` | Set up a new project with all the standard files | Your skills folder (installed by setup) |
 | `skills/create-package/` | Turn notebook code into an installable Python package | Your skills folder (installed by setup) |
-| `templates/AGENTS.template.md` | Project rules and settings | Copied into each new project as `AGENTS.md` by Genie Code |
+| `templates/AGENTS.template.md` | Project details, settings and project-only rules | Copied into each new project as `AGENTS.md` by Genie Code |
 | `templates/README.template.md` | Starting README, Credits at the top | Copied into each new project as `README.md` by Genie Code |
 | `templates/gitlab-ci.template.yml` | Pipeline that checks every merge request | Copied into each new project as `.gitlab-ci.yml` by Genie Code |
 | `templates/gitignore.template` | Keeps data, secrets and caches out of Git | Copied into each new project as `.gitignore` by Genie Code (also added at wrap up if missing) |
@@ -162,7 +162,7 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 - Open a merge request; the maintainer reviews it.
 - Keep rules short and plain-English: fewer, clearer rules are followed more reliably.
-- Keep `instructions/genie-instructions.md`, `templates/AGENTS.template.md` and the skills consistent, and the `.gitignore` list in the wrap-up skill the same as `templates/gitignore.template`.
+- One rule, one home: change a team rule only in `instructions/genie-instructions.md`. Skills and templates point to it rather than repeating it, so there is nothing to keep in step.
 - Raise `VERSION`: MAJOR (`2.0.0`) when developers must change how they work, MINOR (`1.1.0`) for new rules or skills, PATCH (`1.0.1`) for wording fixes.
 - Record it in `CHANGELOG.md`: one entry per date and person, listing the versions published that day. A second change on the same day extends that entry.
 - Optional: tag the merge commit in GitLab (`v1.1.0`) so it shows under the project's tags.
@@ -171,7 +171,7 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 ## Good to know
 
 - **Skills only work in Agent mode.**
-- **`AGENTS.md` in a project works for everyone automatically.** The personal instructions and skills need each person to run setup.
+- **Team rules need setup.** A project's `AGENTS.md` holds only project details, so the team rules and skills reach a developer only once they run setup (or an admin installs them workspace-wide). The pipeline still checks every merge request either way.
 - **Admin option:** a workspace admin could install the instructions and skills workspace-wide, so nobody needs to run setup. This repo is ready for that.
 - **Not yet tested:** file locations follow the Databricks Genie Code docs as of December 2026. If Genie Code doesn't pick something up, check those docs first.
 - **Credits and handoffs rely on Genie Code following instructions.** Check them during merge request review.
