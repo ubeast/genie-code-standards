@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Genie Code Standards</title>
+<!-- Self-contained on purpose: it must work inside a network with no internet access. If Google Fonts can't load, the
+     system fonts named after them are used instead. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a pitch to colleagues, confident and concrete, no hype
+   IDEA a transit line map: every project rides the same route, stopping at the same stations
+   PICTURE the route new project → build → wrap up → continue, with the files dropped off at wrap up; later a real handoff note
+   COLOUR deep green ground for the first screen, white, lime-white, coral for what goes wrong today
+   TYPE Inter Tight 800 for titles, Inter for text
+   LAYOUT title across the top, route full width beneath; then bands with text beside its graphic; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#14201d,#e8eeec);--soft:light-dark(#4b5b57,#a9b8b4);--line:light-dark(#d9e2df,#2a3632);--panel:light-dark(#f2f7f5,#16201d);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--teal:light-dark(#00695a,#7fd1bf)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--green);color:#fff}
+.hero p.lede{font-size:clamp(17px,1.8vw,20px);color:var(--lime);max-width:60ch;margin-top:16px}
+.hero code{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:22px;font-size:14px}
+nav.scroll a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--lime)}
+/* Route map */
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:23px;height:10px;border-radius:5px;background:var(--lime)}
+.token{position:absolute;top:19px;left:4%;width:18px;height:18px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--green);animation:ride 9s ease-in-out infinite}
+@keyframes ride{0%{left:4%}30%{left:34%}55%{left:63%}85%,100%{left:calc(96% - 18px)}}
+@media(prefers-reduced-motion:reduce){.token{animation:none;left:63%}}
+.stop{position:relative;padding-top:66px}
+.stop::before{content:"";position:absolute;top:13px;left:0;width:30px;height:30px;border-radius:50%;background:var(--green);border:6px solid #fff}
+.stop .say{display:inline-block;font:700 15px ui-monospace,Menlo,Consolas,monospace;background:#fff;color:var(--green);border-radius:6px;padding:3px 9px;margin-bottom:10px}
+.stop h3{color:#fff}
+.stop p{color:var(--lime);font-size:15px;margin:0}
+.drops{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.drops span{font:600 12.5px ui-monospace,Menlo,Consolas,monospace;border:1px solid rgba(230,245,200,.5);color:#fff;border-radius:4px;padding:2px 7px}
+.loop{margin-top:26px;font-size:14px;color:var(--lime)}
+@media(max-width:760px){.route{grid-template-columns:1fr;gap:4px}.route::before{left:10px;right:auto;top:20px;bottom:20px;width:10px;height:auto}.token{display:none}.stop{padding:6px 0 22px 52px}.stop::before{top:6px}}
+/* Shared */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qs li{font:700 clamp(18px,2vw,22px)/1.3 "Inter Tight",Inter,sans-serif;padding:12px 16px;border-left:5px solid var(--coral);background:var(--panel);border-radius:0 8px 8px 0}
+.alt{background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td:first-child{font-weight:600}
+.phr td:first-child{white-space:nowrap}
+.bad{color:light-dark(#b23a28,#ff8f7d)}
+.good{color:var(--teal);font-weight:600}
+.gains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 40px;margin-top:10px}
+.gains p{color:var(--soft)}
+/* Handoff mock */
+.file{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.file .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 13px ui-monospace,Menlo,Consolas,monospace;padding:9px 14px;background:var(--green);color:#fff}
+.file .body{padding:16px 18px;font-size:14.5px}
+.file h4{font:700 14px "Inter Tight",Inter,sans-serif;margin:12px 0 4px;color:var(--teal)}
+.file h4:first-child{margin-top:0}
+.file ul{margin:0;padding-left:20px}
+.reply{margin-top:16px;background:var(--green);color:#fff;border-radius:14px 14px 14px 4px;padding:14px 18px;font-size:15px}
+.reply b{color:var(--lime)}
+.note{font-size:13px;color:var(--soft);margin-top:8px}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rules li{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.rules b{color:var(--teal)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font:800 16px "Inter Tight",sans-serif}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 40px}
+.faq p{color:var(--soft)}
+.cta{background:var(--green);color:#fff}
+.cta p{color:var(--lime)}
+.cta code{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-weight:600}}
+button.stop{background:none;border:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:block;width:100%;border-radius:10px}
+button.stop:hover h3,button.stop[aria-expanded=true] h3{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:5px}
+button.stop:focus-visible{outline:3px solid var(--lime);outline-offset:6px}
+button.stop[aria-expanded=true]::before{background:var(--coral)}
+.detail{margin-top:26px;background:rgba(0,0,0,.22);border:1px solid rgba(230,245,200,.35);border-radius:12px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px}
+.detail h3{color:#fff;grid-column:1/-1}
+.detail ul{margin:0;padding-left:20px;color:#fff}
+.detail li{margin-bottom:6px}
+.detail .why{color:var(--lime)}
+.detail[hidden]{display:none}
+@media(max-width:760px){.detail{grid-template-columns:1fr}}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:16px}
+.seg button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:7px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#cmp.only-today th:nth-child(3),#cmp.only-today td:nth-child(3),#cmp.only-after th:nth-child(2),#cmp.only-after td:nth-child(2){display:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<h1>Genie Code does the paperwork.<br>You do the building.</h1>
+<p class="lede">Genie Code Standards teach our Genie Code assistant the team's way of working. It documents every session, keeps work safe in Git, tests it, and hands it over cleanly to whoever comes next. Every project, every developer, the same way.</p>
+<nav class="scroll" aria-label="Sections">
+<a href="#problem">The problem</a><a href="#phrases">Five phrases</a><a href="#gains">What you get</a><a href="#handover">Handovers</a><a href="#standards">Standards</a><a href="#compare">Before and after</a><a href="#rollout">Rollout</a><a href="#faq">Questions</a><a href="#start">Get started</a>
+</nav>
+
+<div class="route" aria-label="Every project follows the same route: new project, build, wrap up, continue, and back to build.">
+<span class="token" aria-hidden="true"></span>
+<button class="stop" data-k="new" aria-expanded="false"><span class="say">new project</span><h3>Start right</h3><p>Every standard file created, the same layout as every other project.</p></button>
+<button class="stop" data-k="build" aria-expanded="false"><span class="say">just work</span><h3>Build safely</h3><p>Work goes on its own branch, follows the coding rules, and gets tests.</p></button>
+<button class="stop" data-k="wrap" aria-expanded="false"><span class="say">wrap up</span><h3>Recorded and saved</h3><p>Tests run, the session is written up, everything is pushed to Git.</p>
+<div class="drops"><span>HANDOFF.md</span><span>CHANGELOG.md</span><span>README credits</span><span>Git push</span></div></button>
+<button class="stop" data-k="cont" aria-expanded="false"><span class="say">continue</span><h3>Pick up instantly</h3><p>The next developer sees what was done, what's decided, and what's next.</p></button>
+</div>
+<div class="detail" id="detail" aria-live="polite" hidden></div>
+<p class="loop">Click a station to see exactly what happens there. Then round again: same route, every project, every developer.</p>
+</div>
+</header>
+
+<section class="band" id="problem">
+<div class="wrap two">
+<div>
+<h2>Every handover today starts with guesswork</h2>
+<p>We've all opened someone else's notebook, or our own from three months ago, and had to work out what's going on. At the end of a long session nobody wants to write documentation, so it doesn't get written. A "please document your work" rule doesn't fix this: people forget, people are busy, and everyone does it differently.</p>
+<p>Genie Code Standards fix it by moving the job to the assistant we already use. You don't have to remember the process; Genie Code follows it for you.</p>
+</div>
+<ul class="qs" aria-label="Questions we ask today">
+<li>Who wrote this, and who do I ask?</li>
+<li>Is it finished? Is it safe to run?</li>
+<li>Why was it done this way?</li>
+<li>What was the next step meant to be?</li>
+<li>Which version is the right one?</li>
+</ul>
+</div>
+</section>
+
+<section class="band alt" id="phrases">
+<div class="wrap">
+<h2>Five phrases. That's the whole process.</h2>
+<p>Nothing to memorise beyond these. Setup loads the standards automatically, so you never have to ask Genie Code to read them.</p>
+<div class="scroll">
+<table class="phr stack">
+<thead><tr><th>You say</th><th>Genie Code does</th></tr></thead>
+<tbody>
+<tr><td><code>new project &lt;name&gt;</code></td><td>Creates the project with every standard file: README with Credits, handoff, changelog, tests and Git settings.</td></tr>
+<tr><td><code>continue &lt;project&gt;</code></td><td>Reads where the last person stopped and tells you what was done, which decisions are waiting on you, and the next step.</td></tr>
+<tr><td><code>wrap up</code></td><td>Writes missing tests and runs them, records the session, adds you to Credits, saves and pushes to Git, then <b>asks</b> before merging.</td></tr>
+<tr><td><code>brief:</code> or <code>interview me</code></td><td>Turns your idea into a clear plan before any code is written.</td></tr>
+<tr><td><code>rules version</code></td><td>Tells you whether your standards are up to date.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="gains">
+<div class="wrap">
+<h2>What changes for you</h2>
+<div class="gains">
+<div><h3>Documentation writes itself</h3><p>At <code>wrap up</code>, Genie Code writes the handoff, the changelog entry and the README updates from what actually happened. You review it in a minute instead of writing it from scratch.</p></div>
+<div><h3>Nothing is lost between developers</h3><p>Holidays, sick days and reassignments stop being a risk. The next person starts in minutes, and never has to guess why something was done.</p></div>
+<div><h3>Standards are met without policing</h3><p>Hard rules are built into Genie Code and backed by GitLab. Code reviews can focus on the logic instead of chasing missing docs and tests.</p></div>
+<div><h3>Your work is always safe</h3><p>Every <code>wrap up</code> commits and pushes. A closed browser or an expired cluster can't take a day's work with it.</p></div>
+<div><h3>Every project looks the same</h3><p>Who to ask: README Credits. Where it stands: <code>HANDOFF.md</code>. Full history: <code>CHANGELOG.md</code>. Does it work: <code>tests/</code>. In every project.</p></div>
+<div><h3>No branch swamp</h3><p>Branches are cleaned up as soon as they're merged, so the repo stays tidy without anyone having to do it.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="handover">
+<div class="wrap two">
+<div>
+<h2>What the next developer actually gets</h2>
+<p>This is the kind of note Genie Code leaves at every <code>wrap up</code>. It always has the same five parts, and holds only the latest session plus everything still open. The full history goes in <code>CHANGELOG.md</code>, one entry per developer per day, newest at the top.</p>
+<p>When the next person says <code>continue</code>, Genie Code reads it and briefs them, decisions first.</p>
+<p>Old changelog entries move to an archive automatically, so Genie Code stays fast however long the project runs.</p>
+</div>
+<div>
+<div class="file">
+<div class="bar"><span>HANDOFF.md</span><span>Last updated 3 Dec by Dana Reyes</span></div>
+<div class="body">
+<h4>Done this session</h4>
+<ul><li>Added the weekly churn table and its data checks</li><li>Tests for <code>score_customers</code>: 6 passed</li></ul>
+<h4>Decisions made</h4>
+<ul><li>Count trial accounts as customers (matches the finance report)</li></ul>
+<h4>Still to do</h4>
+<ul><li>Schedule the job for Mondays 06:00</li><li>Add the region breakdown</li></ul>
+<h4>Decisions needed</h4>
+<ul><li>Keep 2 years of history, or 5?</li></ul>
+</div>
+</div>
+<div class="reply"><b>Genie Code, to the next developer:</b> Hi Sam. Dana last worked on this on 3 Dec. One decision needs you first: keep 2 or 5 years of history? After that, the next step is scheduling the Monday job.</div>
+<p class="note">Example with made-up names and project.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="standards">
+<div class="wrap two">
+<div>
+<h2>Standards that hold, even on a busy day</h2>
+<p>Thirteen hard rules override everything else Genie Code is asked to do. If a request would break one, it names the rule and asks instead.</p>
+<p>GitLab backs them up: <code>main</code> is protected, merge requests need a review, and a pipeline checks every merge request for secrets, failing tests, missing type hints, saved notebook outputs and a missing changelog entry.</p>
+</div>
+<ul class="rules">
+<li><b>No secrets</b> in code or output, ever.</li>
+<li><b>Nothing deleted</b>, dropped or overwritten without asking first.</li>
+<li><b>New work on its own branch</b>; nobody overwrites the main version.</li>
+<li><b>Tests for every shared function</b>, using made-up data only.</li>
+<li><b>No merge</b> unless tests pass, and never without asking.</li>
+<li><b>No notebook outputs</b> in Git, because they can contain real data.</li>
+<li><b>Type hints</b> everywhere and <b>no hardcoded values</b>.</li>
+<li><b>Handoff, changelog and Credits</b> kept current every session.</li>
+</ul>
+</div>
+</section>
+
+<section class="band alt" id="compare">
+<div class="wrap">
+<h2>Before and after</h2>
+<div class="seg" role="group" aria-label="Show"><button id="v-both" aria-pressed="true">Side by side</button><button id="v-today" aria-pressed="false">Today</button><button id="v-after" aria-pressed="false">With the standards</button></div>
+<div class="scroll">
+<table class="stack" id="cmp">
+<thead><tr><th></th><th>Today</th><th>With Genie Code Standards</th></tr></thead>
+<tbody>
+<tr><td>Documentation</td><td class="bad">When someone remembers</td><td class="good">Written at every wrap up, same format</td></tr>
+<tr><td>Handover</td><td class="bad">A meeting, a chat thread, or nothing</td><td class="good"><code>HANDOFF.md</code>, always current</td></tr>
+<tr><td>Who to ask</td><td class="bad">Dig through Git history</td><td class="good">Credits at the top of the README</td></tr>
+<tr><td>Testing</td><td class="bad">Sometimes</td><td class="good">Required for shared code, run before merging</td></tr>
+<tr><td>Saving work</td><td class="bad">Up to each person</td><td class="good">Committed and pushed at every wrap up</td></tr>
+<tr><td>Merging</td><td class="bad">Varies by person</td><td class="good">Always asks; only when checks pass</td></tr>
+<tr><td>Old branches</td><td class="bad">Pile up</td><td class="good">Cleaned up automatically</td></tr>
+<tr><td>Project layout</td><td class="bad">Different every time</td><td class="good">Identical everywhere</td></tr>
+<tr><td>Meeting standards</td><td class="bad">Memory and review comments</td><td class="good">Built into Genie Code, checked by GitLab</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="rollout">
+<div class="wrap two">
+<div>
+<h2>Low cost, low risk, easy to undo</h2>
+<h3>What it costs you</h3>
+<p>About five minutes of setup, once. Day to day, saying <code>wrap up</code> at the end of a session and reading what Genie Code wrote. When a new version is published, Genie Code tells you; you pull and re-run setup.</p>
+<h3>How to back out</h3>
+<p>Setup only touches a marked team section in your personal Genie Code instructions, plus the team skills. Remove that section and those skills, and Genie Code behaves exactly as before. Your own notes are never touched, and all your project files are ordinary files.</p>
+</div>
+<div>
+<h3>How we'll roll it out</h3>
+<ol class="steps">
+<li><div><b>Demo.</b> One live run: a new project, a small change, <code>wrap up</code>, then <code>continue</code> in a fresh conversation.</div></li>
+<li><div><b>Pilot, two weeks.</b> Two or three volunteers use it on real work. We fix what's rough.</div></li>
+<li><div><b>Team rollout.</b> Everyone installs it; GitLab settings are switched on for new projects.</div></li>
+<li><div><b>Measure.</b> How long it takes to pick up someone else's project, how many projects have a current handoff, and how many problems tests catch before merging.</div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="faq">
+<div class="wrap">
+<h2>Questions people ask</h2>
+<div class="faq">
+<div><h3>Will it merge my work without asking?</h3><p>No. It always asks, and only merges when tests pass. If it can't merge, it opens a merge request and tells you.</p></div>
+<div><h3>Does it slow Genie Code down?</h3><p>No. It reads only the handoff and the newest changelog entry, never the whole history.</p></div>
+<div><h3>Can I still work my own way?</h3><p>Yes, within the hard rules. Your personal Genie Code instructions are kept; setup manages only the team section.</p></div>
+<div><h3>What if I'm not in a Git folder?</h3><p>Everything except the Git steps still works: documentation, tests and the handoff.</p></div>
+<div><h3>Who changes the rules?</h3><p>Anyone can suggest a change. The maintainer reviews it and publishes it as a new version, so everyone stays on the same rules.</p></div>
+<div><h3>What if Genie Code gets something wrong?</h3><p>You review before anything is merged, and nothing is deleted without your yes. Consistent records make mistakes easier to spot, not harder.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band cta" id="start">
+<div class="wrap two">
+<div>
+<h2>Get started in five minutes</h2>
+<p>Full instructions are in the <code>genie-code-standards</code> README. Questions go to the maintainer named in its Credits.</p>
+</div>
+<ol class="steps">
+<li><div>Clone <code>genie-code-standards</code> into your Databricks user folder as a Git folder.</div></li>
+<li><div>Open <code>setup/install_standards</code> and click <b>Run all</b>.</div></li>
+<li><div>Open Genie Code in Agent mode and say <code>new project &lt;name&gt;</code> or <code>continue &lt;project&gt;</code>.</div></li>
+</ol>
+</div>
+</section>
+
+<script>
+{
+  const steps = {
+    new: ["new project <name>: start right",
+      ["Confirms the folder with you before writing anything", "Creates README (Credits at the top), AGENTS.md, HANDOFF.md, CHANGELOG.md, .gitignore, the pipeline and tests/", "Names everything to match the project folder", "Makes the first commit in Git"],
+      "Every project starts identical, so nobody has to learn a new layout."],
+    build: ["Just work: build safely",
+      ["Starts a labelled branch, such as feature/weekly-churn", "Follows the team coding rules: type hints, no hardcoded values, secrets only from secret scopes", "Writes pytest tests for every shared function it adds or changes", "Asks before deleting, dropping or overwriting anything"],
+      "Good habits happen by default instead of by memory."],
+    wrap: ["wrap up: recorded and saved",
+      ["Writes any missing tests, then runs them and the changed notebooks", "Asks whether to merge, with the test result and a recommendation", "Rewrites HANDOFF.md and adds today's CHANGELOG.md entry", "Adds you to the README Credits", "Clears notebook outputs, commits and pushes, merges if you said yes, and cleans up merged branches"],
+      "The documentation nobody wants to write gets written, from what really happened."],
+    cont: ["continue <project>: pick up instantly",
+      ["Gets the latest changes from GitLab", "Reads the handoff, the project rules and the newest changelog entry", "Tells you who worked on it last, which decisions are waiting on you, and the next step", "Adds you to the Credits before your first change"],
+      "A handover takes minutes, not a meeting."]
+  };
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const panel = document.getElementById("detail");
+  const stops = [...document.querySelectorAll("button.stop")];
+  const show = k => {
+    stops.forEach(b => b.setAttribute("aria-expanded", String(b.dataset.k === k)));
+    if (!k) { panel.hidden = true; return; }
+    const [title, items, why] = steps[k];
+    panel.innerHTML = `<h3>${esc(title)}</h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><p class="why">${esc(why)}</p>`;
+    panel.hidden = false;
+  };
+  stops.forEach(b => b.addEventListener("click", () => show(b.getAttribute("aria-expanded") === "true" ? null : b.dataset.k)));
+  show("wrap");
+  const cmp = document.getElementById("cmp");
+  const views = {"v-both": "", "v-today": "only-today", "v-after": "only-after"};
+  Object.keys(views).forEach(id => document.getElementById(id).addEventListener("click", () => {
+    cmp.className = "stack " + views[id];
+    Object.keys(views).forEach(o => document.getElementById(o).setAttribute("aria-pressed", String(o === id)));
+  }));
+}
+</script>
+</body>
+</html>
