@@ -427,9 +427,9 @@ pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
 <div>
 <h2>Low cost, low risk, easy to undo</h2>
 <h3>What it costs you</h3>
-<p><b>Setup is once, ever: about five minutes, the first time only.</b> There is no daily setup. After that, the only extra step is saying <code>wrap up</code> at the end of a session, which replaces the documentation you would otherwise write yourself. When a new version is published, Genie Code tells you, and updating is a pull and one notebook run.</p>
+<p><b>Setup is once, ever: about five minutes, the first time only.</b> There is no daily setup. After that, the only extra step is saying <code>wrap up</code> at the end of a session, which replaces the documentation you would otherwise write yourself. When a new version is published, Genie Code tells you, and updating is a pull of your Git folder.</p>
 <h3>How to back out</h3>
-<p>Setup only touches a marked team section in your personal Genie Code instructions, plus the team skills. Remove them and Genie Code behaves exactly as before. Your own notes are never touched.</p>
+<p>Setup only touches a marked team section in your personal Genie Code instructions. Remove it and Genie Code behaves exactly as before. Your own notes are never touched.</p>
 </div>
 <div>
 <h3>How we'll roll it out</h3>
@@ -498,16 +498,17 @@ _Questions about these rules? Contact the people below._
 
 1. **Clone** this repo into your Databricks workspace as a Git folder, in your own user folder (Workspace → your user folder → Create → Git folder).
 2. **Install:** open `setup/install_standards` and click **Run all**.
-   - Your skills go to `/Workspace/Users/&lt;you&gt;/.assistant/skills/`.
-   - The team instructions go into your personal Genie Code instructions file between two marker lines. Anything you wrote yourself is kept.
+   - It writes a short pointer block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your Git folder in every conversation, and holds a copy of the hard rules so they always apply.
+   - Nothing is copied, so after a new version you only pull your Git folder.
    - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
    - To preview first, set the `dry_run` widget to `true`.
+   - **Save the start command it prints**: `genie read the development instructions: /Workspace/Users/&lt;you&gt;/genie-code-standards/START_HERE.md`. Saying it to Genie Code loads the rules and repairs the pointer block, so it fixes things if your `.assistant` folder was changed. It also works instead of running the notebook.
 3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `brief:`, `go`, `wrap up` and the others.
 4. **Start projects with Genie Code:** say `new project &lt;name&gt;`. It confirms the folder, then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
 
 ## Every day
 
-You don't need to tell Genie Code to read the standards. Setup put them in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, and the skills load on their own when needed. Just start with what you want to do:
+You don't need to tell Genie Code to read the standards. The pointer block in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, tells it to read them from your Git folder. Use Agent mode. Just start with what you want to do:
 
 | You want to… | Say |
 |---|---|
@@ -516,6 +517,7 @@ You don't need to tell Genie Code to read the standards. Setup put them in your 
 | Build something | `brief:` + the template, or `interview me` |
 | Finish for now, or start fresh | `wrap up`, then Genie Code's own `clear`, then `exit`. Always wrap up first: `clear` erases the conversation, and only what's in the project's files carries over. |
 | Check your rules version | `rules version` |
+| Rules not loading (Genie Code doesn't know `wrap up`, or your `.assistant` folder changed) | Your start command: `genie read the development instructions: &lt;path to START_HERE.md&gt;` |
 
 ## Versions and staying up to date
 
@@ -532,7 +534,7 @@ The rules have a version number in the `VERSION` file, for example `1.4.0`. The 
 
 The first three need the Git CLI (see `docs/gitlab-setup.md`, step 5). They use `git fetch`, which looks at GitLab without changing your files, unlike `git pull`.
 
-**When a new version is out, every developer must update:** pull your genie-code-standards Git folder, then run the setup notebook in **install** mode. It replaces the team rules and skills with the new version and leaves your own additions alone.
+**When a new version is out, every developer must update:** pull your genie-code-standards Git folder. That's all for the rules and skills, which are read from the folder. If Genie Code then says your rules block is out of date (the hard rules or the block itself changed), say your start command or run the setup notebook in **install** mode.
 
 ## Is my project copy current?
 
@@ -570,11 +572,13 @@ Every project keeps the same files in its top folder, so you always know where t
 
 | Path | What it is | Where it ends up |
 |---|---|---|
-| `instructions/genie-instructions.md` | The team's hard rules, coding rules, way of working and phrases | Your personal instructions (installed by setup) |
-| `skills/wrap-up/` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. | Your skills folder (installed by setup) |
-| `skills/continue/` | Resume a project from its `HANDOFF.md` | Your skills folder (installed by setup) |
-| `skills/new-project/` | Set up a new project with all the standard files | Your skills folder (installed by setup) |
-| `skills/create-package/` | Turn notebook code into an installable Python package | Your skills folder (installed by setup) |
+| `instructions/genie-instructions.md` | The team's hard rules, coding rules, way of working and phrases: the one home for every team rule | Read from your Git folder in every conversation |
+| `instructions/pointer-block.md` | The block setup (or the start command) writes into your personal instructions: where to read the rules, your name, the version and the hard rules | Your personal instructions, filled in |
+| `START_HERE.md` | What Genie Code does when you say the start command: load the rules and repair the pointer block | Stays here |
+| `skills/wrap-up/` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. | Read from your Git folder when needed (not copied) |
+| `skills/continue/` | Resume a project from its `HANDOFF.md` | Read from your Git folder when needed (not copied) |
+| `skills/new-project/` | Set up a new project with all the standard files | Read from your Git folder when needed (not copied) |
+| `skills/create-package/` | Turn notebook code into an installable Python package | Read from your Git folder when needed (not copied) |
 | `templates/AGENTS.template.md` | Project details, settings and project-only rules | Copied into each new project as `AGENTS.md` by Genie Code |
 | `templates/README.template.md` | Starting README, Credits at the top | Copied into each new project as `README.md` by Genie Code |
 | `templates/gitlab-ci.template.yml` | Pipeline that checks every merge request | Copied into each new project as `.gitlab-ci.yml` by Genie Code |
@@ -587,7 +591,7 @@ Every project keeps the same files in its top folder, so you always know where t
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
 | `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
 | `setup/standards_setup.py` | The installer's logic, kept in a module so it can be tested | Stays here |
-| `tests/` | Tests for the installer's logic, the deck's copied files and the one-home rule. Run with `pytest tests`; no Spark needed | Stays here |
+| `tests/` | Tests for the installer's logic, the deck's copied files, the one-home rule and that every reference in the rules points at something real. Run with `pytest tests`; no Spark needed. `tests/genie-behaviour-checks.md` lists the by-hand checks of Genie Code itself | Stays here |
 | `requirements-dev.txt` | Pinned versions of the tools that check this repo (pytest, ruff) | Stays here |
 | `.github/workflows/checks.yml` | Runs the lint and tests on every push and pull request on GitHub | Stays here |
 | `LICENSE` | MIT licence | Stays here; keep it with any copy |
@@ -655,10 +659,10 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 ## Good to know
 
-- **Skills only work in Agent mode.**
-- **Team rules need setup.** A project's `AGENTS.md` holds only project details, so the team rules and skills reach a developer only once they run setup (or an admin installs them workspace-wide). The pipeline still checks every merge request either way.
+- **Use Agent mode.** Genie Code reads the rules and skills from your Git folder, which needs Agent mode.
+- **Team rules need the pointer block.** A project's `AGENTS.md` holds only project details. Each developer gets the team rules once they run setup or say the start command; no admin is needed. The pipeline still checks every merge request either way.
 - **Admin option:** a workspace admin could install the instructions and skills workspace-wide, so nobody needs to run setup. This repo is ready for that.
-- **Not yet tested:** file locations follow the Databricks Genie Code docs as of December 2026. If Genie Code doesn't pick something up, check those docs first.
+- **Not yet tested:** file locations follow the Databricks Genie Code docs as of December 2026. If Genie Code doesn't pick something up, check those docs first. Whether Genie Code reads the rules file in every conversation (including one-line questions) must be confirmed in the pilot; `tests/genie-behaviour-checks.md` lists the checks.
 - **Credits and handoffs rely on Genie Code following instructions.** Check them during merge request review.
 
 ## License
@@ -712,7 +716,7 @@ MIT (see `LICENSE`). Anyone may use, change and share this, including inside the
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-06 · Michael Schertz · 1.7.0–1.7.1
+## 2026-12-06 · Michael Schertz · 1.7.0–2.0.0
 
 - **Branches:** chore/single-source-and-repo-setup
 - **Done:**
@@ -720,11 +724,17 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - One rule, one home: team rules now live only in `instructions/genie-instructions.md`. `templates/AGENTS.template.md` keeps only project sections (About, Settings, Project-specific rules); the create-package skill points to the coding rules; the wrap-up skill copies `templates/gitignore.template` instead of keeping its own list.
   - `tests/test_single_source.py` fails if the template gains team-rule sections or a skill copies the `.gitignore` list.
   - 1.7.1: MIT `LICENSE`; `requirements-dev.txt` pins pytest and ruff; `.github/workflows/checks.yml` runs lint and tests on every push and pull request. This repo now works on branches with pull requests, like every project.
-- **Why:** The same rules were written in three places, so a change to one left the others out of date with nothing to catch it.
+  - 2.0.0: **Pointer instead of copies.** Setup no longer copies the rules and skills. It writes a short block (`instructions/pointer-block.md`) telling Genie Code to read them from the developer's Git folder in every conversation, with the hard rules copied in so they always apply. Updating is now a pull. Old skill copies are removed.
+  - 2.0.0: **Start command** `genie read the development instructions: &lt;path&gt;/START_HERE.md` loads the rules and repairs the block, for when the `.assistant` folder changes; it also works instead of running setup. Setup prints it with the developer's path.
+  - 2.0.0: `tests/test_rules_consistency.py` checks every named skill, template, file and hard rule exists, skill front matter, the changelog lists the current version, YAML and template code parse, and no personal data or secrets. `tests/genie-behaviour-checks.md` lists by-hand checks of Genie Code itself.
+  - GitHub: `main` protected (pull request and passing checks required, no force-push or deletion), merge commits only, merged branches deleted automatically, Wiki off, topics and homepage set.
+- **Why:** The same rules were written in three places, so a change to one left the others out of date with nothing to catch it. Copying into each developer's `.assistant` folder had the same problem, and the folder can change between sessions.
 - **Decisions:**
   - MIT licence: free for anyone to use in their own Databricks, keeping the notice.
+  - MAJOR (2.0.0) because developers update differently: pull only, plus the start command when the block needs refreshing.
+  - The hard rules stay copied into the block (generated from the one file, never edited by hand), so they apply even if Genie Code skips reading the rules file.
   - A project's `AGENTS.md` no longer carries team rules, so developers get them only by running setup (or a workspace-wide install). No projects exist yet, so nothing needs migrating.
-- **Files:** `instructions/genie-instructions.md`, `templates/AGENTS.template.md`, `skills/create-package/SKILL.md`, `skills/new-project/SKILL.md`, `skills/wrap-up/SKILL.md`, `tests/test_single_source.py`, `AGENTS.md`, `README.md`, `VERSION`, `CHANGELOG.md`, `docs/why-genie-code-standards.html`, `LICENSE`, `requirements-dev.txt`, `.github/workflows/checks.yml`
+- **Files:** `instructions/genie-instructions.md`, `templates/AGENTS.template.md`, `skills/create-package/SKILL.md`, `skills/new-project/SKILL.md`, `skills/wrap-up/SKILL.md`, `tests/test_single_source.py`, `AGENTS.md`, `README.md`, `VERSION`, `CHANGELOG.md`, `docs/why-genie-code-standards.html`, `LICENSE`, `requirements-dev.txt`, `.github/workflows/checks.yml`, `START_HERE.md`, `instructions/pointer-block.md`, `setup/standards_setup.py`, `setup/install_standards.py`, `tests/test_standards_setup.py`, `tests/test_rules_consistency.py`, `tests/genie-behaviour-checks.md`
 
 ## 2026-12-05 · Michael Schertz · 1.0.0–1.6.5
 

@@ -4,6 +4,7 @@ No Spark or Databricks needed: run with `pytest tests` from the repo's top folde
 values and temporary folders, never real user files.
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -16,11 +17,17 @@ if str(SETUP_DIR) not in sys.path:
 
 import standards_setup as setup  # noqa: E402  (must come after the path change above)
 
+REAL_REPO: Path = SETUP_DIR.parent
+INSTRUCTIONS: str = "# Rules\n\n## HARD RULES: always\n\n1. NEVER do X.\n\n## Testing\n\n- Test it.\n"
 
-def make_repo(root: Path, skills: dict[str, dict[str, str]], instructions: str = "RULES") -> Path:
-    """Create a fake standards repo with the given skills ({name: {relative path: text}}) and return its root."""
+
+def make_repo(root: Path, skills: dict[str, dict[str, str]], instructions: str = INSTRUCTIONS) -> Path:
+    """Create a fake standards repo (real pointer template, given skills as {name: {path: text}})."""
     (root / setup.REPO_INSTRUCTIONS_DIR).mkdir(parents=True)
     (root / setup.REPO_INSTRUCTIONS).write_text(instructions, encoding="utf-8")
+    (root / setup.REPO_POINTER_BLOCK).write_text(
+        (REAL_REPO / setup.REPO_POINTER_BLOCK).read_text(encoding="utf-8"), encoding="utf-8"
+    )
     (root / setup.REPO_VERSION_FILE).write_text("1.2.3\n", encoding="utf-8")
     for name, files in skills.items():
         for relative, text in files.items():
@@ -71,9 +78,10 @@ def test_is_newer_compares_numbers_not_text() -> None:
 
 
 def test_installed_version_reads_back_what_install_writes(tmp_path: Path) -> None:
-    section: str = setup.version_section(Path("/Workspace/Users/x/genie-code-standards"), "1.2.3", "main")
-    (tmp_path / setup.INSTRUCTIONS_FILE_NAME).write_text(setup.merge_team_block("my note", section), encoding="utf-8")
-    assert setup.installed_version(tmp_path) == "1.2.3"
+    repo: Path = make_repo(tmp_path / "repo", {})
+    block: str = setup.render_pointer_block(repo, "1.2.3", "main", "Jane", "Jane Doe")
+    setup.install_instructions(tmp_path / "home", block, dry_run=False)
+    assert setup.installed_version(tmp_path / "home") == "1.2.3"
 
 
 def test_installed_version_none_when_never_installed(tmp_path: Path) -> None:
@@ -130,63 +138,103 @@ def test_merge_into_empty_file_has_no_leading_blank_lines() -> None:
     assert setup.merge_team_block("", "TEAM").startswith(setup.BLOCK_START)
 
 
+# --- the pointer block ---------------------------------------------------------------------------------------------
+
+
+def test_pointer_template_starts_and_ends_with_the_markers() -> None:
+    template: str = (REAL_REPO / setup.REPO_POINTER_BLOCK).read_text(encoding="utf-8").strip()
+    assert template.startswith(setup.BLOCK_START)
+    assert template.endswith(setup.BLOCK_END)
+
+
+def test_hard_rules_section_stops_at_the_next_heading() -> None:
+    assert setup.hard_rules_section(INSTRUCTIONS) == "## HARD RULES: always\n\n1. NEVER do X."
+
+
+def test_hard_rules_section_fails_clearly_when_missing() -> None:
+    with pytest.raises(ValueError, match="HARD RULES"):
+        setup.hard_rules_section("# Rules\n\n## Testing\n")
+
+
+def test_real_instructions_have_thirteen_hard_rules() -> None:
+    rules: str = setup.hard_rules_section((REAL_REPO / setup.REPO_INSTRUCTIONS).read_text(encoding="utf-8"))
+    assert re.findall(r"^(\d+)\. ", rules, flags=re.M) == [str(n) for n in range(1, 14)]
+
+
+def test_render_fills_every_placeholder(tmp_path: Path) -> None:
+    repo: Path = make_repo(tmp_path / "repo", {})
+    block: str = setup.render_pointer_block(repo, "1.2.3", "main", "Jane", "Jane Doe")
+    assert "{" not in block and "}" not in block
+    assert f"`{repo}/instructions/genie-instructions.md`" in block
+    assert "1. NEVER do X." in block
+    assert "## Testing" not in block  # only the hard rules are copied
+    assert setup.BLOCK_START not in block  # merge_team_block adds the markers
+
+
+def test_start_command_points_at_start_here(tmp_path: Path) -> None:
+    command: str = setup.start_command(tmp_path)
+    assert command.endswith(str(tmp_path / setup.REPO_START_FILE))
+    assert command.startswith("genie read the development instructions")
+
+
 # --- installing ---------------------------------------------------------------------------------------------------
 
 
 def test_install_instructions_create_update_and_up_to_date(tmp_path: Path) -> None:
-    repo: Path = make_repo(tmp_path / "repo", {})
     home: Path = tmp_path / "home"
     target: Path = home / setup.INSTRUCTIONS_FILE_NAME
 
-    assert setup.install_instructions(repo, home, "HEADER", dry_run=False).startswith("Instructions: created")
-    assert "RULES" in target.read_text(encoding="utf-8")
-    assert setup.install_instructions(repo, home, "HEADER", dry_run=False).startswith(
-        "Instructions: already up to date"
-    )
-    assert setup.install_instructions(repo, home, "NEW HEADER", dry_run=False).startswith("Instructions: updated")
+    assert setup.install_instructions(home, "BLOCK", dry_run=False).startswith("Instructions: created")
+    assert "BLOCK" in target.read_text(encoding="utf-8")
+    assert setup.install_instructions(home, "BLOCK", dry_run=False).startswith("Instructions: already up to date")
+    assert setup.install_instructions(home, "NEW BLOCK", dry_run=False).startswith("Instructions: updated")
 
 
 def test_install_instructions_dry_run_writes_nothing(tmp_path: Path) -> None:
-    repo: Path = make_repo(tmp_path / "repo", {})
     home: Path = tmp_path / "home"
-    assert setup.install_instructions(repo, home, "HEADER", dry_run=True).startswith("Instructions: would create")
+    assert setup.install_instructions(home, "BLOCK", dry_run=True).startswith("Instructions: would create")
     assert not (home / setup.INSTRUCTIONS_FILE_NAME).exists()
 
 
-def test_install_skills_copies_replaces_and_leaves_others_alone(tmp_path: Path) -> None:
-    repo: Path = make_repo(
-        tmp_path / "repo",
-        {"wrap-up": {"SKILL.md": "new wrap-up", "extra/notes.md": "x", ".DS_Store": "junk"}, "not-a-skill": {"a.md": "x"}},
-    )
+def test_install_replaces_a_block_from_an_older_version(tmp_path: Path) -> None:
     home: Path = tmp_path / "home"
-    skills_dir: Path = home.joinpath(*setup.SKILLS_DIR_PARTS)
-    (skills_dir / "wrap-up").mkdir(parents=True)
-    (skills_dir / "wrap-up" / "SKILL.md").write_text("old wrap-up", encoding="utf-8")
-    (skills_dir / "my-own-skill").mkdir()
-    (skills_dir / "my-own-skill" / "SKILL.md").write_text("mine", encoding="utf-8")
-
-    messages: list[str] = setup.install_skills(repo, home, dry_run=False)
-
-    assert messages == [f"Skills: replaced {skills_dir / 'wrap-up'}"]
-    assert (skills_dir / "wrap-up" / "SKILL.md").read_text(encoding="utf-8") == "new wrap-up"
-    assert (skills_dir / "wrap-up" / "extra" / "notes.md").exists()
-    assert not (skills_dir / "wrap-up" / ".DS_Store").exists()
-    assert (skills_dir / "my-own-skill" / "SKILL.md").read_text(encoding="utf-8") == "mine"
-    assert not (skills_dir / "not-a-skill").exists()
+    home.mkdir()
+    old: str = setup.merge_team_block("my own note", "OLD FULL RULES")
+    (home / setup.INSTRUCTIONS_FILE_NAME).write_text(old, encoding="utf-8")
+    setup.install_instructions(home, "NEW BLOCK", dry_run=False)
+    text: str = (home / setup.INSTRUCTIONS_FILE_NAME).read_text(encoding="utf-8")
+    assert "OLD FULL RULES" not in text and "NEW BLOCK" in text and text.startswith("my own note")
 
 
-def test_install_skills_dry_run_writes_nothing(tmp_path: Path) -> None:
-    repo: Path = make_repo(tmp_path / "repo", {"continue": {"SKILL.md": "x"}})
-    home: Path = tmp_path / "home"
-    assert setup.install_skills(repo, home, dry_run=True) == [
-        f"Skills: would add {home.joinpath(*setup.SKILLS_DIR_PARTS) / 'continue'}"
+def make_skill(folder: Path, text: str) -> None:
+    folder.mkdir(parents=True)
+    (folder / "SKILL.md").write_text(text, encoding="utf-8")
+
+
+def test_remove_copied_skills_removes_only_team_copies(tmp_path: Path) -> None:
+    repo: Path = make_repo(tmp_path / "repo", {"wrap-up": {"SKILL.md": "x"}, "continue": {"SKILL.md": "x"}})
+    skills_dir: Path = (tmp_path / "home").joinpath(*setup.SKILLS_DIR_PARTS)
+    make_skill(skills_dir / "wrap-up", "old copy")
+    make_skill(skills_dir / "my-own-skill", "mine")
+
+    assert setup.remove_copied_skills(repo, tmp_path / "home", dry_run=False) == [
+        f"Skills: removed old copy {skills_dir / 'wrap-up'}"
     ]
-    assert not home.exists()
+    assert not (skills_dir / "wrap-up").exists()
+    assert (skills_dir / "my-own-skill" / "SKILL.md").exists()
 
 
-def test_install_skills_reports_when_none_found(tmp_path: Path) -> None:
-    repo: Path = make_repo(tmp_path / "repo", {})
-    assert setup.install_skills(repo, tmp_path / "home", dry_run=False)[0].startswith("Skills: none found")
+def test_remove_copied_skills_dry_run_deletes_nothing(tmp_path: Path) -> None:
+    repo: Path = make_repo(tmp_path / "repo", {"continue": {"SKILL.md": "x"}})
+    skills_dir: Path = (tmp_path / "home").joinpath(*setup.SKILLS_DIR_PARTS)
+    make_skill(skills_dir / "continue", "old copy")
+    assert setup.remove_copied_skills(repo, tmp_path / "home", dry_run=True)[0].startswith("Skills: would remove")
+    assert (skills_dir / "continue" / "SKILL.md").exists()
+
+
+def test_remove_copied_skills_when_there_are_none(tmp_path: Path) -> None:
+    repo: Path = make_repo(tmp_path / "repo", {"continue": {"SKILL.md": "x"}})
+    assert setup.remove_copied_skills(repo, tmp_path / "home", dry_run=False) == ["Skills: no old copies to remove"]
 
 
 # --- finding the repo ---------------------------------------------------------------------------------------------

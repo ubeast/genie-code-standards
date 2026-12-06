@@ -2,7 +2,7 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-06 · Michael Schertz · 1.7.0–1.7.1
+## 2026-12-06 · Michael Schertz · 1.7.0–2.0.0
 
 - **Branches:** chore/single-source-and-repo-setup
 - **Done:**
@@ -10,11 +10,17 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - One rule, one home: team rules now live only in `instructions/genie-instructions.md`. `templates/AGENTS.template.md` keeps only project sections (About, Settings, Project-specific rules); the create-package skill points to the coding rules; the wrap-up skill copies `templates/gitignore.template` instead of keeping its own list.
   - `tests/test_single_source.py` fails if the template gains team-rule sections or a skill copies the `.gitignore` list.
   - 1.7.1: MIT `LICENSE`; `requirements-dev.txt` pins pytest and ruff; `.github/workflows/checks.yml` runs lint and tests on every push and pull request. This repo now works on branches with pull requests, like every project.
-- **Why:** The same rules were written in three places, so a change to one left the others out of date with nothing to catch it.
+  - 2.0.0: **Pointer instead of copies.** Setup no longer copies the rules and skills. It writes a short block (`instructions/pointer-block.md`) telling Genie Code to read them from the developer's Git folder in every conversation, with the hard rules copied in so they always apply. Updating is now a pull. Old skill copies are removed.
+  - 2.0.0: **Start command** `genie read the development instructions: <path>/START_HERE.md` loads the rules and repairs the block, for when the `.assistant` folder changes; it also works instead of running setup. Setup prints it with the developer's path.
+  - 2.0.0: `tests/test_rules_consistency.py` checks every named skill, template, file and hard rule exists, skill front matter, the changelog lists the current version, YAML and template code parse, and no personal data or secrets. `tests/genie-behaviour-checks.md` lists by-hand checks of Genie Code itself.
+  - GitHub: `main` protected (pull request and passing checks required, no force-push or deletion), merge commits only, merged branches deleted automatically, Wiki off, topics and homepage set.
+- **Why:** The same rules were written in three places, so a change to one left the others out of date with nothing to catch it. Copying into each developer's `.assistant` folder had the same problem, and the folder can change between sessions.
 - **Decisions:**
   - MIT licence: free for anyone to use in their own Databricks, keeping the notice.
+  - MAJOR (2.0.0) because developers update differently: pull only, plus the start command when the block needs refreshing.
+  - The hard rules stay copied into the block (generated from the one file, never edited by hand), so they apply even if Genie Code skips reading the rules file.
   - A project's `AGENTS.md` no longer carries team rules, so developers get them only by running setup (or a workspace-wide install). No projects exist yet, so nothing needs migrating.
-- **Files:** `instructions/genie-instructions.md`, `templates/AGENTS.template.md`, `skills/create-package/SKILL.md`, `skills/new-project/SKILL.md`, `skills/wrap-up/SKILL.md`, `tests/test_single_source.py`, `AGENTS.md`, `README.md`, `VERSION`, `CHANGELOG.md`, `docs/why-genie-code-standards.html`, `LICENSE`, `requirements-dev.txt`, `.github/workflows/checks.yml`
+- **Files:** `instructions/genie-instructions.md`, `templates/AGENTS.template.md`, `skills/create-package/SKILL.md`, `skills/new-project/SKILL.md`, `skills/wrap-up/SKILL.md`, `tests/test_single_source.py`, `AGENTS.md`, `README.md`, `VERSION`, `CHANGELOG.md`, `docs/why-genie-code-standards.html`, `LICENSE`, `requirements-dev.txt`, `.github/workflows/checks.yml`, `START_HERE.md`, `instructions/pointer-block.md`, `setup/standards_setup.py`, `setup/install_standards.py`, `tests/test_standards_setup.py`, `tests/test_rules_consistency.py`, `tests/genie-behaviour-checks.md`
 
 ## 2026-12-05 · Michael Schertz · 1.0.0–1.6.5
 
