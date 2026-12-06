@@ -2,7 +2,7 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-05 · Michael Schertz · 1.0.0–1.6.3
+## 2026-12-05 · Michael Schertz · 1.0.0–1.6.4
 
 - **Branches:** main
 - **Done:** Built the Genie Code standards from scratch:
@@ -17,7 +17,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - **"The AI writes the documentation" as the deck's core message:** a new slide 2 where `wrap up` is typed and the real files write themselves, with a live tally (2 words typed by you, every line written by AI); "Written by AI" stamps on the file buttons; a new first before/after row and FAQ on who writes the docs.
   - **"How it came about" slide:** why the process exists (manual entries forgotten or wrong), its daily benefits, and that it's being brought to Databricks as a pilot.
   - **Real files in the deck:** the pitch deck opens this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` (formatted or raw), copied in by `docs/embed_files.py`; `tests/test_embed_files.py` fails if the copies fall behind.
-  - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab.
+  - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab. The slides are served with GitHub Pages from `docs/` and linked at the top of the README.
 - **Why:** Every developer's Genie Code should follow the same strict, documented process, with known places to look for what changed, what's next and what's been decided.
 - **Decisions:**
   - Name: `genie-code-standards` (the folder name and README title must match).
@@ -26,6 +26,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - Changelog: one entry per date and developer; archive by year past the limit (300 lines by default); never delete entries.
   - Describe it as "our team playbook for Genie Code": Genie Code is the agent, Databricks the harness, this is the playbook.
   - The deck shows real files, not samples, and copies them in rather than loading them, so it still works offline as one file.
+  - The slides stay in `docs/` (the top folder is kept for the files every project has); GitHub Pages serves `docs/`.
   - The pitch is one self-contained HTML file (works offline at work), replacing the Markdown version so there's only one copy.
   - Handoff holds only the latest session plus open items; the changelog holds everything.
   - Credits at the top of every README; the first developer is the creator, everyone after is a contributor.

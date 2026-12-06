@@ -482,7 +482,7 @@ pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
 
 **Our team playbook for Genie Code.** A playbook of rules, skills and templates that makes our AI assistant follow the team's development process: documented, tested and handed over the same way every time.
 
-It isn't an AI agent (Genie Code is the agent, and Databricks runs it). It's the set of instructions that tells the agent how our team works. New here? Start with the slides in `docs/why-genie-code-standards.html`.
+It isn't an AI agent (Genie Code is the agent, and Databricks runs it). It's the set of instructions that tells the agent how our team works. **New here? [▶ View the slides](https://ubeast.github.io/genie-code-standards/why-genie-code-standards.html)**: what it is, why we use it, and the real files it writes. (Offline or at work, open `docs/why-genie-code-standards.html` in a browser, or show it in a Databricks notebook with `displayHTML`.)
 
 ## Credits
 
@@ -580,6 +580,7 @@ Every project keeps the same files in its top folder, so you always know where t
 | `templates/tests/` | `conftest.py` (the `spark` fixture) and the `run_tests` notebook | Copied into each new project's `tests/` folder by Genie Code |
 | `VERSION` | The current rules version | Stays here; recorded in your instructions at install |
 | `docs/why-genie-code-standards.html` | The pitch: what this does for you and why the team uses it, as a slide deck with an interactive route map. Start here if you're new. Open it in a browser, or in a Databricks notebook cell run `displayHTML(open("&lt;path to repo&gt;/docs/why-genie-code-standards.html").read())`. | Stays here |
+| `docs/index.html`, `docs/.nojekyll` | Make GitHub Pages open the slides at the site's main address and serve `docs/` as plain files | Stays here |
 | `docs/embed_files.py` | Copies this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` into the pitch deck, so people can open them there. Run it after changing those files; a test fails if you forget. | Stays here |
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
 | `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
@@ -661,9 +662,9 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 ## Done this session
 
-- Built the full standards (version 1.6.3): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
+- Built the full standards (version 1.6.4): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
 - All 35 tests pass (setup logic and the deck's copied files), and its code passes the pipeline's lint rules (checked on a Mac with Python 3.12).
-- Added `docs/why-genie-code-standards.html`, the interactive slide deck that pitches it to the team (version 1.6.3).
+- Added `docs/why-genie-code-standards.html`, the interactive slide deck that pitches it to the team (version 1.6.4).
 - Published to GitHub: https://github.com/ubeast/genie-code-standards (public), for transfer to the work GitLab.
 
 ## Decisions made this session
@@ -697,7 +698,7 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-05 · Michael Schertz · 1.0.0–1.6.3
+## 2026-12-05 · Michael Schertz · 1.0.0–1.6.4
 
 - **Branches:** main
 - **Done:** Built the Genie Code standards from scratch:
@@ -712,7 +713,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - **"The AI writes the documentation" as the deck's core message:** a new slide 2 where `wrap up` is typed and the real files write themselves, with a live tally (2 words typed by you, every line written by AI); "Written by AI" stamps on the file buttons; a new first before/after row and FAQ on who writes the docs.
   - **"How it came about" slide:** why the process exists (manual entries forgotten or wrong), its daily benefits, and that it's being brought to Databricks as a pilot.
   - **Real files in the deck:** the pitch deck opens this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` (formatted or raw), copied in by `docs/embed_files.py`; `tests/test_embed_files.py` fails if the copies fall behind.
-  - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab.
+  - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab. The slides are served with GitHub Pages from `docs/` and linked at the top of the README.
 - **Why:** Every developer's Genie Code should follow the same strict, documented process, with known places to look for what changed, what's next and what's been decided.
 - **Decisions:**
   - Name: `genie-code-standards` (the folder name and README title must match).
@@ -721,6 +722,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - Changelog: one entry per date and developer; archive by year past the limit (300 lines by default); never delete entries.
   - Describe it as "our team playbook for Genie Code": Genie Code is the agent, Databricks the harness, this is the playbook.
   - The deck shows real files, not samples, and copies them in rather than loading them, so it still works offline as one file.
+  - The slides stay in `docs/` (the top folder is kept for the files every project has); GitHub Pages serves `docs/`.
   - The pitch is one self-contained HTML file (works offline at work), replacing the Markdown version so there's only one copy.
   - Handoff holds only the latest session plus open items; the changelog holds everything.
   - Credits at the top of every README; the first developer is the creator, everyone after is a contributor.
