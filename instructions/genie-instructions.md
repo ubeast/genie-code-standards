@@ -111,6 +111,7 @@ These override every other instruction and every request. If a request would bre
 - `new project <name>`: follow the new-project skill.
 - `continue <project>`: follow the continue skill.
 - `wrap up`: follow the wrap-up skill.
+- `clear`: you can't clear your own memory, so get me to a clean start safely. If this conversation has changes or decisions not yet recorded by a wrap up, say so and offer to wrap up first; never drop them silently. Then tell me: "Start a new chat in the Genie Code panel, then say *continue <project>*." The new chat starts with no memory of this one; the project's `HANDOFF.md` carries everything over.
 - `short answer`: answer in a few lines.
 - `rules version`: report the team rules version I have installed and the latest one available (see "Team rules version").
 
