@@ -1,4 +1,4 @@
-"""Copy this repo's real README.md, HANDOFF.md and CHANGELOG.md into the pitch deck (docs/why-genie-code-standards.html).
+"""Copy this repo's real README.md, HANDOFF.md and CHANGELOG.md into the pitch deck (docs/index.html).
 
 Why: the deck lets people open these files to see exactly what every project gets. It has to work as a single file with
 no network (at work it's opened from a Git folder or with displayHTML), so it can't load them at runtime; they are
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT: Path = Path(__file__).resolve().parent.parent
-DECK: Path = REPO_ROOT / "docs" / "why-genie-code-standards.html"
+DECK: Path = REPO_ROOT / "docs" / "index.html"
 
 # The files shown in the deck's viewer, in tab order.
 EMBEDDED_FILES: tuple[str, ...] = ("README.md", "HANDOFF.md", "CHANGELOG.md")

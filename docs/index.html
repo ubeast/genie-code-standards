@@ -4,11 +4,1000 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- GitHub Pages serves docs/; this sends the site's main address to the slides. -->
-<meta http-equiv="refresh" content="0; url=why-genie-code-standards.html">
-<title>Genie Code Standards</title>
+<title>Why Genie Code Standards</title>
+<!-- Self-contained on purpose: it must work inside a network with no internet access. If Google Fonts can't load, the
+     system fonts named after them are used instead. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a pitch to colleagues, confident and concrete, no hype
+   IDEA a transit line: every project rides the same route; the deck is ridden one station (slide) at a time
+   PICTURE the route new project → build → wrap up → continue, clickable; later a real handoff note
+   COLOUR deep green and white slides alternating, lime-white, coral for what goes wrong today
+   TYPE Inter Tight 800 for titles, Inter for text
+   LAYOUT one slide per screen, sized to fit; a fixed bar at the bottom with Back, dots, counter and Next */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#14201d,#e8eeec);--soft:light-dark(#4b5b57,#a9b8b4);--line:light-dark(#d9e2df,#2a3632);--panel:light-dark(#f2f7f5,#16201d);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--teal:light-dark(#00695a,#7fd1bf);--bar:64px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+/* Databricks displayHTML can give the page no fixed height; this keeps the deck visible there. */
+body{min-height:584px}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,2.1vh,17px)/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,7vh,60px);font-weight:800}
+h2{font-size:clamp(26px,5vh,42px);font-weight:800;margin-bottom:clamp(10px,2vh,18px)}
+h3{font-size:clamp(16px,2.4vh,19px);font-weight:700;margin-bottom:4px}
+p{margin:0 0 10px;max-width:68ch}
+code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+/* Deck: a native sideways scroller, one slide per screen */
+.deck{height:calc(100% - var(--bar));min-height:520px;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,4vh,48px) max(5vw,16px)}
+.in{max-width:1180px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+.in.two{display:grid}
+.g{background:var(--green);color:#fff}
+.g p{color:var(--lime)}
+.g code{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.alt{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center;align-content:center}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.sub{font-size:clamp(17px,2.8vh,22px);color:var(--soft)}
+/* Bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);display:flex;align-items:center;gap:12px;padding:0 max(3vw,12px);background:var(--bg);border-top:1px solid var(--line);z-index:2}
+.bar button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar #next{background:var(--green);border-color:var(--green);color:#fff}
+.bar button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;flex:1}
+.dots button{min-height:0;width:12px;height:12px;padding:0;border-radius:50%;background:var(--line);border:0}
+.dots button[aria-current=true]{background:var(--coral);width:28px;border-radius:6px}
+.count{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:640px){.dots{display:none}.count{flex:1;text-align:center}#nextlabel{display:none}}
+/* Slide 1 */
+.is{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(16px,3vh,28px)}
+.is div{border:1px solid rgba(230,245,200,.35);border-radius:10px;padding:12px 14px}
+.is div.me{background:#fff;color:var(--green);border-color:#fff}
+.is b{display:block;font:800 clamp(16px,2.4vh,19px) "Inter Tight",Inter,sans-serif}
+.is span{font-size:14px;color:var(--lime)}
+.is div.me span{color:var(--green)}
+@media(max-width:700px){.is{grid-template-columns:1fr}}
+.hint{margin-top:clamp(14px,3vh,26px);font-size:14px;color:var(--lime)}
+.hint kbd{font:600 13px ui-monospace,Menlo,monospace;border:1px solid rgba(230,245,200,.5);border-radius:4px;padding:0 6px}
+.kit{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.kit li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid rgba(230,245,200,.3);border-radius:8px;color:var(--lime)}
+.kit b{color:#fff}
+/* Route */
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6px}
+.route::before{content:"";position:absolute;left:3%;right:3%;top:17px;height:8px;border-radius:4px;background:var(--lime)}
+.stop{position:relative;padding:50px 6px 6px 0;background:none;border:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:10px}
+.stop::before{content:"";position:absolute;top:7px;left:0;width:28px;height:28px;border-radius:50%;background:var(--green);border:6px solid #fff}
+.stop[aria-expanded=true]::before{background:var(--coral)}
+.stop .say{display:inline-block;font:700 14px ui-monospace,Menlo,Consolas,monospace;background:#fff;color:var(--green);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.stop h3{color:#fff}
+.stop:hover h3,.stop[aria-expanded=true] h3{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:5px}
+.stop:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+.detail{margin-top:clamp(12px,2.5vh,22px);background:rgba(0,0,0,.22);border:1px solid rgba(230,245,200,.35);border-radius:12px;padding:clamp(12px,2.2vh,20px) 20px;display:grid}
+.pane{grid-area:1/1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:6px 32px;align-content:start}
+.pane[aria-hidden=true]{visibility:hidden}
+.detail h3{color:#fff;grid-column:1/-1}
+.detail ul{margin:0;padding-left:20px;color:#fff}
+.detail li{margin-bottom:4px}
+.detail .why{color:var(--lime);align-self:center;font-size:clamp(16px,2.4vh,19px)}
+@media(max-width:760px){.route{grid-template-columns:1fr 1fr}.route::before{display:none}.pane{grid-template-columns:1fr}}
+/* Shared pieces */
+.qs{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.qs li{font:700 clamp(17px,2.6vh,21px)/1.3 "Inter Tight",Inter,sans-serif;padding:10px 14px;border-left:5px solid var(--coral);background:var(--panel);border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:clamp(6px,1.3vh,11px) 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td:first-child{font-weight:600}
+.phr td:first-child{white-space:nowrap}
+.bad{color:light-dark(#b23a28,#ff8f7d)}
+.good{color:var(--teal);font-weight:600}
+.gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vh,28px) 32px}
+.gains p{color:var(--soft);margin:0}
+@media(max-width:900px){.gains{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gains{grid-template-columns:1fr}}
+.file{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.file .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 13px ui-monospace,Menlo,Consolas,monospace;padding:8px 14px;background:var(--green);color:#fff}
+.file .body{padding:12px 16px;font-size:14.5px}
+.file h4{font:700 14px "Inter Tight",Inter,sans-serif;margin:8px 0 2px;color:var(--teal)}
+.file h4:first-child{margin-top:0}
+.file ul{margin:0;padding-left:20px}
+.reply{margin-top:12px;background:var(--green);color:#fff;border-radius:14px 14px 14px 4px;padding:12px 16px;font-size:15px}
+.reply b{color:var(--lime)}
+.note{font-size:13px;color:var(--soft);margin:6px 0 0}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.rules li{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.rules b{color:var(--teal)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:12px;align-self:flex-start}
+.seg button{font:600 15px Inter,system-ui,sans-serif;min-height:40px;padding:0 14px;border:0;border-radius:7px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#cmp.only-today th:nth-child(3),#cmp.only-today td:nth-child(3),#cmp.only-after th:nth-child(2),#cmp.only-after td:nth-child(2){display:none}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font:800 16px "Inter Tight",sans-serif}
+.g .steps li::before{background:#fff;color:var(--green)}
+.g .steps li{color:#fff}
+.faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vh,26px) 32px}
+.faq p{color:var(--soft);margin:0}
+@media(max-width:900px){.faq{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.faq{grid-template-columns:1fr}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-weight:600}}
+.stop .card{display:block;border:1.5px solid rgba(230,245,200,.55);background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;transition:background .15s,border-color .15s}
+.stop:hover .card{background:rgba(255,255,255,.14);border-color:#fff}
+.stop[aria-expanded=true] .card{background:#fff;border-color:#fff}
+.stop[aria-expanded=true] .card h3,.stop[aria-expanded=true] .more{color:var(--green)}
+.stop[aria-expanded=true] .say{background:var(--green);color:#fff}
+.stop:hover h3,.stop[aria-expanded=true] h3{text-decoration:none}
+.more{display:block;margin-top:6px;font-size:14px;font-weight:600;color:var(--lime)}
+.stop:not(.seen)::before{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,245,200,.7)}50%{box-shadow:0 0 0 10px rgba(230,245,200,0)}}
+@media(prefers-reduced-motion:reduce){.stop:not(.seen)::before{animation:none}.stop .card{transition:none}}
+.edge{position:fixed;top:calc(50% - var(--bar) / 2);transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink);font:700 26px/1 Inter,system-ui,sans-serif;cursor:pointer;z-index:3;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.edge:hover{background:var(--bg)}
+.edge:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.edge[hidden]{display:none}
+#eprev{left:max(1vw,6px)}#enext{right:max(1vw,6px)}
+@media(max-width:640px){.edge{width:40px;height:40px;font-size:22px}}
+.ask{margin:12px 0 0 auto;width:fit-content;max-width:90%;background:var(--bg);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:8px 14px;font-size:14.5px}
+.x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(230,245,200,.4);background:transparent;color:#fff;font:600 16px/1 Inter,sans-serif;cursor:pointer}
+.x:hover{background:rgba(255,255,255,.12)}
+.x:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.detail{position:relative}
+.pane.empty{align-content:center}
+.pane.empty p{color:var(--lime);margin:0}
+.peek{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.peek span{grid-column:1/-1;font-size:16px;font-weight:800}
+.peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.peek button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--coral);background:var(--lime);color:#00463c;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--coral) 70%,#000);animation:nudge 2.4s ease-in-out infinite}
+.peek button b{font:800 15px ui-monospace,Menlo,Consolas,monospace}
+.peek button small{font-size:13px;color:#2b4a43}
+.peek button i{font-style:normal;font-weight:800;color:#b23a28;margin-top:4px}
+.peek.seen button{animation:none}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.peek button{animation:none}}
+@media(max-width:560px){.peek{grid-template-columns:1fr}}
+.peek button:hover{background:#fff}
+.peek button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+dialog#viewer{width:min(880px,94vw);height:min(86vh,900px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#viewer[open]{display:flex;flex-direction:column}
+dialog#viewer::backdrop{background:rgba(0,0,0,.55)}
+.vh{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.vh .tab{font:600 14px ui-monospace,Menlo,Consolas,monospace;min-height:40px;padding:0 12px;border-radius:7px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.vh .tab[aria-selected=true]{background:var(--green);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.vh .mode{margin-left:auto;font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.vh .mode[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.md pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.md pre code{background:none;border:0;padding:0;white-space:pre}
+pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.vh .close{font:600 15px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.vh button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.vnote{font-size:13px;color:var(--soft);padding:6px 20px 0}
+.vb{overflow:auto;padding:8px 28px 28px;flex:1}
+.md h1{font-size:30px;margin:14px 0 10px}
+.md h2{font-size:21px;margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.md p,.md li{font-size:15px;max-width:none}
+.md ul,.md ol{padding-left:22px;margin:4px 0 10px}
+.md table{font-size:14.5px;margin:6px 0}
+.md em{color:var(--soft)}
+.md .meta{font-size:14.5px}
+.fl{font:inherit;color:#fff;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
+.fl::after{content:" ↗";font-size:.85em;color:var(--lime)}
+.fl:hover{color:var(--lime)}
+.fl:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.auto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(16px,3vw,36px);align-items:stretch}
+@media(max-width:820px){.auto{grid-template-columns:1fr}}
+.typed{display:inline-block;font:800 clamp(28px,5vh,44px) ui-monospace,Menlo,Consolas,monospace;background:#fff;color:var(--green);border-radius:16px 16px 4px 16px;padding:10px 20px;box-shadow:0 6px 0 var(--coral)}
+.you p{margin-top:14px}
+.tally{display:grid;gap:10px;margin:14px 0}
+.tally div{border:1px solid rgba(230,245,200,.35);border-radius:10px;padding:8px 12px}
+.tally b{display:block;font:800 clamp(30px,6vh,52px)/1 "Inter Tight",Inter,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.tally div:last-child b{color:var(--coral)}
+.tally span{font-size:14px;color:var(--lime)}
+.replay{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid rgba(230,245,200,.5);background:transparent;color:#fff;cursor:pointer}
+.replay:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.docs{grid-template-columns:1fr}}
+.doc{display:flex;flex-direction:column;background:#0b2a24;border:1px solid rgba(230,245,200,.3);border-radius:10px;overflow:hidden;height:clamp(200px,44vh,440px)}
+@media(max-width:1000px){.doc{height:clamp(120px,18vh,200px)}}
+.doc .dh{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;background:rgba(255,255,255,.08);font:700 13px ui-monospace,Menlo,Consolas,monospace;color:#fff}
+.doc .st{font:600 12px Inter,sans-serif;color:var(--coral)}
+.doc .st.done{color:var(--lime)}
+.doc pre{margin:0;padding:10px 12px;flex:1;overflow:hidden;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#d8eadf;white-space:pre-wrap;overflow-wrap:anywhere}
+.doc pre::after{content:"▍";color:var(--coral);animation:blink 1s steps(1) infinite}
+.doc.finished pre::after{content:""}
+@keyframes blink{50%{opacity:0}}
+.proof{margin-top:clamp(10px,2vh,18px);font-size:14.5px;max-width:none}
+.stamp{display:inline-block;margin-top:6px;font:800 11px Inter,sans-serif;letter-spacing:.02em;color:#fff;background:var(--coral);border-radius:4px;padding:2px 6px;transform:rotate(-2deg)}
+.wins{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.wins li{padding:8px 12px 8px 36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);position:relative}
+.wins li::before{content:"✓";position:absolute;left:12px;top:8px;font-weight:800;color:var(--teal)}
+.wins b{color:var(--ink)}
+.next-step{margin-top:14px;padding:12px 16px;border-left:5px solid var(--coral);background:var(--panel);border-radius:0 8px 8px 0;font-weight:600}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<p><a href="why-genie-code-standards.html">Open the Genie Code Standards slides</a></p>
+
+<main class="deck" id="deck" tabindex="-1">
+
+<section class="slide g" id="what-it-is" data-t="What it is">
+<div class="in two">
+<div>
+<h1>Genie Code Standards</h1>
+<p class="sub" style="color:#fff;margin-top:10px"><b>Our team playbook for Genie Code.</b></p>
+<p style="font-size:clamp(16px,2.6vh,20px)">A playbook of rules, skills and templates that makes our AI assistant follow the team's development process: documented, tested and handed over the same way every time.</p>
+<p style="font-size:clamp(18px,3vh,24px);color:#fff;font-weight:800;margin-top:6px">And the AI writes all the documentation. You don't.</p>
+<div class="is" aria-label="Where it fits">
+<div><b>Genie Code</b><span>The agent: the AI that does the work. Made by Databricks.</span></div>
+<div><b>Databricks</b><span>The harness: runs the agent and gives it its tools.</span></div>
+<div class="me"><b>This playbook</b><span>What we built: how our agent should work.</span></div>
+</div>
+<p class="hint">Go through the slides with the <b>›</b> arrow on the right, <b>Next</b> at the bottom, or the <kbd>→</kbd> key.</p>
+</div>
+<div>
+<h3 style="color:#fff;margin-bottom:10px">What's in the playbook</h3>
+<ul class="kit">
+<li><b>Rules</b><span>13 hard rules plus coding standards, loaded into every developer's Genie Code.</span></li>
+<li><b>Skills</b><span>Step-by-step routines Genie Code runs on a phrase: new project, wrap up, continue, create package.</span></li>
+<li><b>Templates</b><span>The standard files every project starts with: README, handoff, changelog, tests, pipeline.</span></li>
+<li><b>Installer</b><span>One notebook, run once per developer: about five minutes, never repeated daily.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="slide" id="how-it-came-about" data-t="How it came about">
+<div class="in two">
+<div>
+<h2>How it came about</h2>
+<p>Too much of my work depended on manual entries: handoff notes, changelogs, credits, commit messages. They were easy to forget, easy to get wrong, and different every time.</p>
+<p>So I standardized it. I built this process on my own machine with an AI coding assistant doing the writing, and I've used it every day since. It has saved me many hours, and it uses far fewer AI tokens, because each session starts from a short handoff instead of re-reading everything or re-explaining the project.</p>
+<p class="next-step">Now I want the same productivity in Databricks, so I'm bringing the process over to Genie Code. The pilot is how we find out how well it carries over.</p>
+</div>
+<div>
+<h3>What it does for me every day</h3>
+<ul class="wins">
+<li><b>No manual entries to forget.</b> Handoff, changelog and credits are written at every wrap up.</li>
+<li><b>No entries done wrong.</b> Same structure every time, written from what actually happened.</li>
+<li><b>Instant restarts.</b> A new session reads the handoff and knows where I stopped, what's decided and what's next.</li>
+<li><b>Far fewer tokens.</b> The AI reads one short handoff and the newest changelog entry, not the whole history.</li>
+<li><b>Nothing lost.</b> Every session ends committed and pushed.</li>
+<li><b>Decisions on record.</b> Every decision and its reason, findable months later.</li>
+<li><b>Tested by default.</b> Tests are written and run before anything is merged.</li>
+<li><b>Clean repos.</b> Work on branches, merged branches cleaned up.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="slide g" id="who-writes-it" data-t="Who writes it">
+<div class="in">
+<h2>You type two words.<br>Genie Code writes the rest.</h2>
+<div class="auto">
+<div class="you">
+<div class="typed">wrap up</div>
+<p>That's all you type at the end of a session.</p>
+<div class="tally"><div><b>2</b><span>words typed by you</span></div><div><b id="t-ai">0</b><span>lines written by AI</span></div></div>
+<button class="replay" id="replay">↻ Replay</button>
+</div>
+<div class="docs" id="docs"></div>
+</div>
+<p class="proof">These are this repo's real files, playing back. Every line of them was written by an AI assistant following this playbook. A person reviewed them; nobody typed them.</p>
+</div>
+</section>
+
+<section class="slide" id="problem" data-t="The problem">
+<div class="in two">
+<div>
+<h2>Every handover today starts with guesswork</h2>
+<p>We've all opened someone else's notebook, or our own from three months ago, and had to work out what's going on. At the end of a long session nobody wants to write documentation, so it doesn't get written.</p>
+<p>A "please document your work" rule doesn't fix this: people forget, people are busy, and everyone does it differently. The playbook moves the job to the assistant we already use.</p>
+</div>
+<ul class="qs" aria-label="Questions we ask today">
+<li>Who wrote this, and who do I ask?</li>
+<li>Is it finished? Is it safe to run?</li>
+<li>Why was it done this way?</li>
+<li>What was the next step meant to be?</li>
+<li>Which version is the right one?</li>
+</ul>
+</div>
+</section>
+
+<section class="slide g" id="how-it-works" data-t="How it works">
+<div class="in">
+<h2>Every project rides the same route</h2>
+<p><b style="color:#fff">Click each station below</b> to see exactly what Genie Code does there.</p>
+<div class="route">
+<button class="stop" data-k="new" aria-expanded="false"><span class="card"><span class="say">new project</span><h3>Start right</h3><span class="more">See what happens ›</span></span></button>
+<button class="stop" data-k="build" aria-expanded="false"><span class="card"><span class="say">just work</span><h3>Build safely</h3><span class="more">See what happens ›</span></span></button>
+<button class="stop" data-k="wrap" aria-expanded="false"><span class="card"><span class="say">wrap up</span><h3>Recorded and saved</h3><span class="more">See what happens ›</span></span></button>
+<button class="stop" data-k="cont" aria-expanded="false"><span class="card"><span class="say">continue</span><h3>Pick up instantly</h3><span class="more">See what happens ›</span></span></button>
+</div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="slide alt" id="phrases" data-t="Five phrases">
+<div class="in">
+<h2>Five phrases. That's the whole process.</h2>
+<p>Setup loads the playbook automatically, so nobody has to ask Genie Code to read it.</p>
+<table class="phr stack">
+<thead><tr><th>You say</th><th>Genie Code does</th></tr></thead>
+<tbody>
+<tr><td><code>new project &lt;name&gt;</code></td><td>Creates the project with every standard file: README with Credits, handoff, changelog, tests and Git settings.</td></tr>
+<tr><td><code>continue &lt;project&gt;</code></td><td>Reads where the last person stopped: what was done, which decisions are waiting on you, and the next step.</td></tr>
+<tr><td><code>wrap up</code></td><td>Writes missing tests and runs them, records the session, adds you to Credits, saves to Git, then <b>asks</b> before merging. Afterwards, <code>clear</code> and <code>exit</code> start you fresh.</td></tr>
+<tr><td><code>brief:</code> or <code>interview me</code></td><td>Turns your idea into a clear plan before any code is written.</td></tr>
+<tr><td><code>rules version</code></td><td>Tells you whether your playbook is up to date.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="slide" id="gains" data-t="What you get">
+<div class="in">
+<h2>What changes for you</h2>
+<div class="gains">
+<div><h3>Documentation writes itself</h3><p>At <code>wrap up</code>, Genie Code writes the handoff, changelog and README updates from what actually happened. You review instead of writing.</p></div>
+<div><h3>Nothing is lost between developers</h3><p>Holidays and reassignments stop being a risk. The next person starts in minutes and never guesses why.</p></div>
+<div><h3>Standards met without policing</h3><p>Hard rules are built in and backed by GitLab. Reviews focus on logic, not missing docs and tests.</p></div>
+<div><h3>Your work is always safe</h3><p>Every <code>wrap up</code> commits and pushes. A closed browser can't take a day's work with it.</p></div>
+<div><h3>Every project looks the same</h3><p>Who to ask, where it stands, what changed, whether it works: always in the same place.</p></div>
+<div><h3>No branch swamp</h3><p>Branches are cleaned up as soon as they're merged, without anyone having to do it.</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide alt" id="handover" data-t="Handovers">
+<div class="in two">
+<div>
+<h2>What the next developer actually gets</h2>
+<p>At every <code>wrap up</code>, Genie Code leaves a note with the same five parts: the latest session plus everything still open. The full history goes in <code>CHANGELOG.md</code>, one entry per developer per day, newest at the top.</p>
+<p>When the next person says <code>continue</code>, Genie Code reads it and briefs them, decisions first. Old changelog entries are archived automatically, so it stays fast.</p>
+<div class="peek"><span>See the real files, all written by AI. Click to open:</span><button data-f="README.md"><b>README.md</b><small>Who to ask, how to run</small><span class="stamp">Written by AI</span><i>Open ›</i></button><button data-f="HANDOFF.md"><b>HANDOFF.md</b><small>Where it stands, what's next</small><span class="stamp">Written by AI</span><i>Open ›</i></button><button data-f="CHANGELOG.md"><b>CHANGELOG.md</b><small>Everything that changed</small><span class="stamp">Written by AI</span><i>Open ›</i></button></div>
+</div>
+<div>
+<div class="file">
+<div class="top"><span>HANDOFF.md · written by Genie Code</span><span>Last updated 3 Dec by Dana Reyes</span></div>
+<div class="body">
+<h4>Done this session</h4>
+<ul><li>Added the weekly churn table and its data checks</li><li>Tests for <code>score_customers</code>: 6 passed</li></ul>
+<h4>Decisions made</h4>
+<ul><li>Count trial accounts as customers</li></ul>
+<h4>Still to do</h4>
+<ul><li>Schedule the job for Mondays 06:00</li></ul>
+<h4>Decisions needed</h4>
+<ul><li>Keep 2 years of history, or 5?</li></ul>
+</div>
+</div>
+<div class="ask">Sam, in the Genie Code chat panel: <code>continue churn-report</code></div>
+<div class="reply"><b>Genie Code replies:</b> Hi Sam. Dana last worked on this on 3 Dec. One decision needs you first: keep 2 or 5 years of history? Then the next step is scheduling the Monday job.</div>
+<p class="note">Sam's Genie Code read Dana's handoff to write this reply. Example with made-up names and project.</p>
+</div>
+</div>
+</section>
+
+<section class="slide" id="standards" data-t="Standards">
+<div class="in two">
+<div>
+<h2>Standards that hold, even on a busy day</h2>
+<p>Thirteen hard rules override everything else Genie Code is asked to do. If a request would break one, it names the rule and asks instead.</p>
+<p>GitLab backs them up: <code>main</code> is protected, merge requests need a review, and a pipeline checks every one for secrets, failing tests, missing type hints, saved notebook outputs and a missing changelog entry.</p>
+</div>
+<ul class="rules">
+<li><b>No secrets</b> in code or output, ever.</li>
+<li><b>Nothing deleted</b>, dropped or overwritten without asking.</li>
+<li><b>New work on its own branch</b>; main is never overwritten.</li>
+<li><b>Tests for every shared function</b>, made-up data only.</li>
+<li><b>No merge</b> unless tests pass, and never without asking.</li>
+<li><b>No notebook outputs</b> in Git; they can contain real data.</li>
+<li><b>Type hints</b> everywhere, <b>no hardcoded values</b>.</li>
+<li><b>Handoff, changelog and Credits</b> current every session.</li>
+</ul>
+</div>
+</section>
+
+<section class="slide alt" id="compare" data-t="Before and after">
+<div class="in">
+<h2>Before and after</h2>
+<div class="seg" role="group" aria-label="Show"><button id="v-today" aria-pressed="true">Today</button><button id="v-after" aria-pressed="false">With the standards</button><button id="v-both" aria-pressed="false">Side by side</button></div>
+<table class="stack only-today" id="cmp">
+<thead><tr><th></th><th>Today</th><th>With Genie Code Standards</th></tr></thead>
+<tbody>
+<tr><td>Who writes the docs</td><td class="bad">You, if there's time left</td><td class="good">Genie Code, automatically, every session</td></tr>
+<tr><td>Documentation</td><td class="bad">When someone remembers</td><td class="good">Written at every wrap up, same format</td></tr>
+<tr><td>Handover</td><td class="bad">A meeting, a chat thread, or nothing</td><td class="good"><code>HANDOFF.md</code>, always current</td></tr>
+<tr><td>Who to ask</td><td class="bad">Dig through Git history</td><td class="good">Credits at the top of the README</td></tr>
+<tr><td>Testing</td><td class="bad">Sometimes</td><td class="good">Required for shared code, run before merging</td></tr>
+<tr><td>Saving work</td><td class="bad">Up to each person</td><td class="good">Committed and pushed at every wrap up</td></tr>
+<tr><td>Merging</td><td class="bad">Varies by person</td><td class="good">Always asks; only when checks pass</td></tr>
+<tr><td>Old branches</td><td class="bad">Pile up</td><td class="good">Cleaned up automatically</td></tr>
+<tr><td>Project layout</td><td class="bad">Different every time</td><td class="good">Identical everywhere</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="slide" id="rollout" data-t="Cost and rollout">
+<div class="in two">
+<div>
+<h2>Low cost, low risk, easy to undo</h2>
+<h3>What it costs you</h3>
+<p><b>Setup is once, ever: about five minutes, the first time only.</b> There is no daily setup. After that, the only extra step is saying <code>wrap up</code> at the end of a session, which replaces the documentation you would otherwise write yourself. When a new version is published, Genie Code tells you, and updating is a pull of your Git folder.</p>
+<h3>How to back out</h3>
+<p>Setup only touches a marked team section in your personal Genie Code instructions. Remove it and Genie Code behaves exactly as before. Your own notes are never touched.</p>
+</div>
+<div>
+<h3>How we'll roll it out</h3>
+<ol class="steps">
+<li><div><b>Demo.</b> A live run: new project, a small change, <code>wrap up</code>, then <code>continue</code> in a fresh conversation.</div></li>
+<li><div><b>Pilot, two weeks.</b> Two or three volunteers use it on real work. We fix what's rough.</div></li>
+<li><div><b>Team rollout.</b> Everyone installs it; GitLab settings switched on for new projects.</div></li>
+<li><div><b>Measure.</b> Time to pick up someone else's project, projects with a current handoff, and problems caught by tests before merging.</div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="slide alt" id="faq" data-t="Questions">
+<div class="in">
+<h2>Questions people ask</h2>
+<div class="faq">
+<div><h3>Do I have to write the handoff, changelog or README?</h3><p>No. Genie Code writes them every session. You read them and correct anything that's wrong.</p></div>
+<div><h3>Did you build an AI agent?</h3><p>No. Genie Code is the agent. We built the playbook that tells it how our team works.</p></div>
+<div><h3>Will it merge my work without asking?</h3><p>No. It always asks, and only merges when tests pass. Otherwise it opens a merge request and tells you.</p></div>
+<div><h3>Does it slow Genie Code down?</h3><p>No. It reads only the handoff and the newest changelog entry, never the whole history.</p></div>
+<div><h3>Can I still work my own way?</h3><p>Yes, within the hard rules. Your personal instructions are kept; setup manages only the team section.</p></div>
+<div><h3>Not in a Git folder?</h3><p>Everything except the Git steps still works: documentation, tests and the handoff.</p></div>
+<div><h3>What if Genie Code gets it wrong?</h3><p>You review before anything is merged, and nothing is deleted without your yes.</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide g" id="start" data-t="Get started">
+<div class="in two">
+<div>
+<h2>Get started: a one-time, five-minute setup</h2>
+<p>Full instructions are in the <code>genie-code-standards</code> README. Questions go to the maintainer named in its Credits.</p>
+</div>
+<ol class="steps">
+<li><div>Clone <code>genie-code-standards</code> into your Databricks user folder as a Git folder.</div></li>
+<li><div>Open <code>setup/install_standards</code> and click <b>Run all</b>.</div></li>
+<li><div>Open Genie Code in Agent mode and say <code>new project &lt;name&gt;</code> or <code>continue &lt;project&gt;</code>.</div></li>
+</ol>
+</div>
+</section>
+
+</main>
+
+<dialog id="viewer" aria-label="Example project files">
+<div class="vh"><div role="tablist" class="tabs"><button class="tab" role="tab" data-f="README.md">README.md</button><button class="tab" role="tab" data-f="HANDOFF.md">HANDOFF.md</button><button class="tab" role="tab" data-f="CHANGELOG.md">CHANGELOG.md</button></div><button class="mode" id="vmode" aria-pressed="false">Show raw file</button><button class="close" id="vclose">✕ Close</button></div>
+<p class="vnote"><b>Nobody typed this file.</b> It's the real file from the <code>genie-code-standards</code> repo, written line by line by an AI assistant following this playbook, then reviewed by a person. Every project gets the same files, written the same way.</p>
+<div class="vb md" id="vbody"></div>
+</dialog>
+<!-- embedded-files:start (generated by docs/embed_files.py; don't edit by hand) -->
+<template data-file="README.md"># Genie Code Standards
+
+**Our team playbook for Genie Code.** A playbook of rules, skills and templates that makes our AI assistant follow the team's development process: documented, tested and handed over the same way every time.
+
+It isn't an AI agent (Genie Code is the agent, and Databricks runs it). It's the set of instructions that tells the agent how our team works. **New here? [▶ View the slides](https://ubeast.github.io/genie-code-standards/)**: what it is, why we use it, and the real files it writes. (Offline or at work, open `docs/index.html` in a browser, or show it in a Databricks notebook with `displayHTML`.)
+
+## Credits
+
+_Questions about these rules? Contact the people below._
+
+- **Created by:** Michael Schertz (2026-12-05)
+- **Contributors:**
+  - _none yet_
+
+## Quick start (once per developer, about 5 minutes; no daily setup)
+
+1. **Get the files** into your own user folder in Databricks, either way:
+   - **Git folder (recommended):** Workspace → your user folder → Create → Git folder, with this repo's URL. Updating is then a pull, and Genie Code tells you when a newer version is out.
+   - **Regular folder (no Git):** download this repo as a ZIP from GitHub, unzip it, and import the files into a folder named `genie-code-standards`. Everything works the same; to update, replace the files with the new version. The automatic "newer version available" check needs Git, so check the `VERSION` file on GitHub now and then.
+2. **Install:** open `setup/install_standards` and click **Run all**.
+   - It writes a short pointer block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
+   - Nothing is copied, so after a new version you only update that folder (a pull, if it's a Git folder).
+   - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
+   - To preview first, set the `dry_run` widget to `true`.
+   - **Save the start command it prints**: `genie read the development instructions: /Workspace/Users/&lt;you&gt;/genie-code-standards/START_HERE.md`. Saying it to Genie Code loads the rules and repairs the pointer block, so it fixes things if your `.assistant` folder was changed. It also works instead of running the notebook.
+3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `brief:`, `go`, `wrap up` and the others.
+4. **Start projects with Genie Code:** say `new project &lt;name&gt;`. It confirms the folder, then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
+
+## Every day
+
+You don't need to tell Genie Code to read the standards. The pointer block in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, tells it to read them from your genie-code-standards folder. Use Agent mode. Just start with what you want to do:
+
+| You want to… | Say |
+|---|---|
+| Start a new project | `new project &lt;name&gt;` |
+| Work on an existing project | `continue &lt;project&gt;` |
+| Build something | `brief:` + the template, or `interview me` |
+| Finish for now, or start fresh | `wrap up`, then Genie Code's own `clear`, then `exit`. Always wrap up first: `clear` erases the conversation, and only what's in the project's files carries over. |
+| Check your rules version | `rules version` |
+| Rules not loading (Genie Code doesn't know `wrap up`, or your `.assistant` folder changed) | Your start command: `genie read the development instructions: &lt;path to START_HERE.md&gt;` |
+
+## Versions and staying up to date
+
+The rules have a version number in the `VERSION` file, for example `1.4.0`. The **maintainer** sets it. A new version is **published** when the maintainer merges a rules change into `main`, with `VERSION` raised in the same merge request. The top entry of `CHANGELOG.md` says what changed, and which versions were published that day.
+
+**Do I have the latest version?** Any of these works, none of them pulls or changes your files:
+
+| Way | How |
+|---|---|
+| Ask Genie Code | Say `rules version`. It reports what you have installed and the latest in GitLab. |
+| Automatic | At the start of each session, Genie Code checks and tells you if a newer version is out. |
+| Setup notebook | Open `setup/install_standards`, set `mode` to **check**, and Run all. It shows installed, this folder, and latest. |
+| GitLab | Open this project in GitLab and look at the `VERSION` file. Compare with what the setup notebook or Genie Code says you have. |
+
+The first three need the Git CLI (see `docs/gitlab-setup.md`, step 5). They use `git fetch`, which looks at GitLab without changing your files, unlike `git pull`.
+
+**When a new version is out, every developer must update:** pull your genie-code-standards Git folder (or, without Git, replace its files with the new version). That's all for the rules and skills, which are read from the folder. If Genie Code then says your rules block is out of date (the hard rules or the block itself changed), say your start command or run the setup notebook in **install** mode.
+
+## Is my project copy current?
+
+Projects don't have version numbers; "current" means your copy matches GitLab. At the start of every session (`continue &lt;project&gt;`), Genie Code runs `git fetch` (which changes no files) and tells you whether you're **up to date** or **behind by N commits**, and who made the latest change. If your work branch has fallen behind `main`, it offers to bring it up to date. The project's `HANDOFF.md` header also shows who last worked on it, and when.
+
+## Project folder
+
+Genie Code always confirms which folder it's working in before changing any file ("Working in `&lt;path&gt;`. OK?"), and never creates project files in your home folder, the Workspace root or this rules repo. Reviewing code and making decisions needs no folder. When you then point Genie Code at a project, those decisions are recorded in that project's handoff and changelog at wrap up.
+
+## Where to look in every project
+
+Every project keeps the same files in its top folder, so you always know where to look:
+
+| To find… | Look in |
+|---|---|
+| Who to contact | `README.md`, **Credits** at the top |
+| What was done last session, decisions made, what's next, and decisions waiting to be made | `HANDOFF.md` |
+| The full history of every session's changes and decisions, newest first | `CHANGELOG.md`, with older entries in `changelog-archive/` |
+| Project details, settings and project-only rules for Genie Code | `AGENTS.md` |
+
+**`HANDOFF.md`** is rewritten at every wrap up and always has the same sections:
+
+- **Header:** last updated, by whom, branch, merge status.
+- **Done this session** and **Decisions made this session:** the latest session only.
+- **Still to do (in order)** and **Decisions needed:** carried forward until finished or decided.
+- **How to run and test.**
+
+**`CHANGELOG.md`** has **one entry per date and developer** (branches, done, why, decisions, files). A second session on the same day extends that day's entry instead of adding another. The newest entry is at the top and the oldest at the bottom, and entries from other days or developers are never edited.
+
+**Keeping the changelog fast:** Genie Code reads only the newest entry, never the whole file. When the file passes the **changelog limit** (300 lines by default, set in each project's `AGENTS.md`), the oldest entries move to `changelog-archive/CHANGELOG-&lt;year&gt;.md`. Nothing is deleted.
+
+**`.gitignore`** keeps data files, secrets and caches out of Git. Genie Code creates the team standard at wrap up if a project doesn't have one; the template is `templates/gitignore.template`.
+
+## What's in this repo
+
+| Path | What it is | Where it ends up |
+|---|---|---|
+| `instructions/genie-instructions.md` | The team's hard rules, coding rules, way of working and phrases: the one home for every team rule | Read from your genie-code-standards folder in every conversation |
+| `instructions/pointer-block.md` | The block setup (or the start command) writes into your personal instructions: where to read the rules, your name, the version and the hard rules | Your personal instructions, filled in |
+| `START_HERE.md` | What Genie Code does when you say the start command: load the rules and repair the pointer block | Stays here |
+| `skills/wrap-up/` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. | Read from your genie-code-standards folder when needed (not copied) |
+| `skills/continue/` | Resume a project from its `HANDOFF.md` | Read from your genie-code-standards folder when needed (not copied) |
+| `skills/new-project/` | Set up a new project with all the standard files | Read from your genie-code-standards folder when needed (not copied) |
+| `skills/create-package/` | Turn notebook code into an installable Python package | Read from your genie-code-standards folder when needed (not copied) |
+| `templates/AGENTS.template.md` | Project details, settings and project-only rules | Copied into each new project as `AGENTS.md` by Genie Code |
+| `templates/README.template.md` | Starting README, Credits at the top | Copied into each new project as `README.md` by Genie Code |
+| `templates/gitlab-ci.template.yml` | Pipeline that checks every merge request | Copied into each new project as `.gitlab-ci.yml` by Genie Code |
+| `templates/gitignore.template` | Keeps data, secrets and caches out of Git | Copied into each new project as `.gitignore` by Genie Code (also added at wrap up if missing) |
+| `templates/tests/` | `conftest.py` (the `spark` fixture) and the `run_tests` notebook | Copied into each new project's `tests/` folder by Genie Code |
+| `VERSION` | The current rules version | Stays here; recorded in your instructions at install |
+| [`docs/index.html`](https://ubeast.github.io/genie-code-standards/) (opens the slides; GitHub's own file view shows only the source) | The pitch: what this does for you and why the team uses it, as a slide deck with an interactive route map. Start here if you're new. Open it in a browser, or in a Databricks notebook cell run `displayHTML(open("&lt;path to repo&gt;/docs/index.html").read())`. | Stays here |
+| `docs/.nojekyll` | Makes GitHub Pages serve `docs/` as plain files, so the slides show at the site's main address | Stays here |
+| `docs/embed_files.py` | Copies this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` into the pitch deck, so people can open them there. Run it after changing those files; a test fails if you forget. | Stays here |
+| `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
+| `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
+| `setup/standards_setup.py` | The installer's logic, kept in a module so it can be tested | Stays here |
+| `tests/` | Tests for the installer's logic, the deck's copied files, the one-home rule and that every reference in the rules points at something real. Run with `pytest tests`; no Spark needed. `tests/genie-behaviour-checks.md` lists the by-hand checks of Genie Code itself | Stays here |
+| `requirements-dev.txt` | Pinned versions of the tools that check this repo (pytest, ruff) | Stays here |
+| `.github/workflows/checks.yml` | Runs the lint and tests on every push and pull request on GitHub | Stays here |
+| `LICENSE` | MIT licence | Stays here; keep it with any copy |
+| `AGENTS.md` | Rules for Genie Code when editing this repo | Stays here |
+| `HANDOFF.md` | Where this repo stands, what's next, decisions needed | Stays here |
+| `CHANGELOG.md` | History of rule changes, newest first | Stays here |
+
+**Don't edit anything in this repo directly**, templates included. Copy a template into your project and edit the copy there. Changes to the rules or templates themselves go through the maintainer as a merge request, and are published as a new version.
+
+## How we work (short version)
+
+- Start a project with `new project &lt;name&gt;`. Start a session with `continue &lt;project&gt;`. End it with `wrap up`, then `clear` and `exit`.
+- One project per conversation.
+- Start new work with `brief:` (Build / For / Input / Output / Must / Not / Done when) or `interview me`.
+- `plan first` for anything big; `go` to proceed; `fixes:` plus a list to apply several fixes at once.
+- Genie Code asks before deleting anything, destructive table operations, costly jobs, or merging.
+- Genie Code calls you by your first name.
+- **Credits:** the first developer to work on a project is recorded as **Created by**; everyone after that is added to **Contributors**. Genie Code keeps it up to date at the top of the README; nobody is ever removed.
+
+## Testing
+
+- **Logic lives in functions** in the project's `.py` modules; notebooks stay thin (parameters, function calls, data checks, writes). Logic left inside a notebook can't be tested.
+- **Every function in a shared module has pytest tests**, added or updated in the same change: the normal case, at least one edge case, and the error case. The only exceptions are thin wrappers with no logic (for example, only reading or writing a table); Genie Code says which it skipped.
+- **Test data is small and made up**, built inside each test. Never real or production data.
+- **Data checks:** notebooks check their result before writing a table (expected columns, no nulls in key columns, rows above zero, plus any project checks in `AGENTS.md`) and stop with a clear error if it's wrong.
+- **Where tests run:** the `tests/run_tests` notebook runs them on the cluster; Genie Code runs it at wrap up, and its result decides whether merging is allowed. The GitLab pipeline runs them again on every merge request. Tests that need `dbutils` or Unity Catalog are marked `@pytest.mark.databricks` and run on the cluster only.
+- **A failing test is never deleted or weakened** to get a pass.
+
+## Git workflow (Git folders only)
+
+If a project isn't in a Git folder, none of this applies.
+
+1. **Start:** Genie Code pulls the latest code and cleans up merged branches. If you're on `main`, it creates a work branch before changing anything, named `&lt;type&gt;/&lt;short-description&gt;`, such as `feature/customer-churn-report` or `fix/null-dates`. Types: `feature`, `fix`, `docs`, `refactor`, `chore`.
+2. **Checks:** at wrap up it runs the tests and the changed notebooks. If a check fails, it says which one and won't merge. If checks can't run, it says so and why, and merges only if you confirm.
+3. **Merge?** It always asks.
+4. **Commit and push:** it commits and pushes all changes to the branch, without asking, so nothing is lost. Notebook outputs are cleared first (they can contain real data).
+5. **Merge (if you said yes):** it opens a GitLab merge request and tries to merge it.
+   - **Merge allowed:** it merges, and GitLab marks the merge request merged and deletes the branch.
+   - **Conflicts only in `CHANGELOG.md` or `HANDOFF.md`:** it resolves them itself, keeping every changelog entry in date order and combining same-day entries by the same developer.
+   - **Merge blocked** (protected `main`, approvals needed, or conflicts in code): it leaves the merge request open, gives you the link, and tells you to **merge it manually in GitLab**.
+6. **Cleanup:** it deletes local and remote branches that are fully merged into `main`, so old branches don't pile up. It never deletes `main`, the branch you're on, protected branches, or unmerged work.
+7. It never commits to `main` directly and never force-pushes.
+8. Each developer clones projects into **their own user folder**. A Git folder can only be on one branch at a time, so a shared folder would change files under everyone using it.
+
+**Requirements:** Genie Code can only run Git commands if a workspace admin has turned on **Git CLI for Git folders** (a preview feature), and on serverless compute environment version 5 or later, or Databricks Runtime 17.0 or later. Without it, Genie Code tells you the steps to do in the Git folder's Git dialog instead.
+
+## Making the rules stick
+
+Genie Code treats the **HARD RULES** at the top of the instructions as overriding everything else, and refuses requests that would break them. But it's an AI following written instructions, so it can still slip. GitLab settings back the rules up and block mistakes whatever Genie Code does. **Follow `docs/gitlab-setup.md`** for each project:
+
+- **Protect `main`:** no direct pushes; merge only through a merge request.
+- **Merge request settings:** require approval, delete the source branch on merge, and use merge commits rather than squash, so branch cleanup works.
+- **Pipeline** (`templates/gitlab-ci.template.yml`): secret detection, tests, type hints, real errors, no notebook outputs, and a changelog entry on every merge request.
+- **Protect this rules repo** so only the maintainer can change the rules.
+
+## Changing the rules
+
+- Work on a branch and open a merge request; the maintainer reviews it. The checks (lint and `pytest tests`, with tools from `requirements-dev.txt`) must pass before merging.
+- Keep rules short and plain-English: fewer, clearer rules are followed more reliably.
+- One rule, one home: change a team rule only in `instructions/genie-instructions.md`. Skills and templates point to it rather than repeating it, so there is nothing to keep in step.
+- Raise `VERSION`: MAJOR (`2.0.0`) when developers must change how they work, MINOR (`1.1.0`) for new rules or skills, PATCH (`1.0.1`) for wording fixes.
+- Record it in `CHANGELOG.md`: one entry per date and person, listing the versions published that day. A second change on the same day extends that entry.
+- Optional: tag the merge commit in GitLab (`v1.1.0`) so it shows under the project's tags.
+- Never add credentials, real table names, workspace URLs or personal details.
+
+## Good to know
+
+- **Use Agent mode.** Genie Code reads the rules and skills from your genie-code-standards folder, which needs Agent mode.
+- **Git or no Git.** The standards folder and your projects can each be a Git folder or a regular folder. Without Git, everything works except the Git steps (branches, commits, merges, version checks), which Genie Code skips and says so.
+- **Team rules need the pointer block.** A project's `AGENTS.md` holds only project details. Each developer gets the team rules once they run setup or say the start command; no admin is needed. The pipeline still checks every merge request either way.
+- **Admin option:** a workspace admin could install the instructions and skills workspace-wide, so nobody needs to run setup. This repo is ready for that.
+- **Not yet tested:** file locations follow the Databricks Genie Code docs as of December 2026. If Genie Code doesn't pick something up, check those docs first. Whether Genie Code reads the rules file in every conversation (including one-line questions) must be confirmed in the pilot; `tests/genie-behaviour-checks.md` lists the checks.
+- **Credits and handoffs rely on Genie Code following instructions.** Check them during merge request review.
+
+## License
+
+MIT (see `LICENSE`). Anyone may use, change and share this, including inside their own Databricks workspace, as long as the licence and copyright notice stay with every copy.
+</template>
+<template data-file="HANDOFF.md"># Handoff: Genie Code Standards
+
+**Last updated:** 2026-12-05 by Michael Schertz · **Branch:** main · **Merge:** not applicable (published directly to GitHub; there is no review process on the GitHub copy)
+
+## Done this session
+
+- Built the full standards (version 1.6.5): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
+- Built the slide deck `docs/index.html` that pitches it to the team. It's live on GitHub Pages: https://ubeast.github.io/genie-code-standards/
+- Final review: no secrets, emails or credentials in the repo; all 35 tests pass; lint (pipeline rules) and pipeline YAML pass. Fixed two things that would have broken at work: the setup notebook now reloads its module on re-run, and the deck keeps a minimum height inside Databricks `displayHTML`.
+- Published to GitHub: https://github.com/ubeast/genie-code-standards (public), for transfer to the work GitLab.
+
+## Decisions made this session
+
+- The deck shows this repo's real README, HANDOFF and CHANGELOG, copied in by `docs/embed_files.py`; run it after changing them (the tests fail until you do).
+- The deck stays in `docs/`, served by GitHub Pages; the README links to it at the top.
+- Describe it as "our team playbook for Genie Code"; labels say "written by AI" until Genie Code itself has produced real files.
+- The full list of the day's decisions is in the `CHANGELOG.md` entry for 2026-12-05.
+
+## Still to do (in order)
+
+1. Transfer the repo to the work GitLab as a project named `genie-code-standards`. Keep the folder structure and the hidden files (`.gitignore`, `docs/.nojekyll`).
+2. Work through `docs/gitlab-setup.md`: protect `main`, merge settings, approvals, and ask the workspace admin to enable the Git CLI for Git folders.
+3. In Databricks, clone it as a Git folder, run `setup/install_standards` in **check** mode, then **install** mode.
+4. Demo on a throwaway project: `new project test`, add one small shared function with a test, run `tests/run_tests`, `wrap up`, then `clear` and `exit`, then `continue test`. Check the branch, commit, merge request, handoff, changelog, credits and branch cleanup.
+5. Add the pipeline to the test project and confirm every job runs (the `tests` job needs Java and PySpark in the runner).
+6. Open the deck in Databricks with `displayHTML` and check it displays and navigates properly.
+7. Fix anything that didn't work, raise `VERSION`, run `docs/embed_files.py`, and transfer the update.
+8. Optional: replace the deck's copied files with real ones Genie Code produced in the pilot, then change the labels from "written by AI" to "written by Genie Code".
+
+## Decisions needed
+
+- **Pipeline for this repo itself:** add `.gitlab-ci.yml` here so `pytest tests` runs on every merge request to the standards? Recommended once the work GitLab has a runner. Maintainer decides.
+- **Master copy:** keep editing on GitHub and transfer to GitLab, or make GitLab the master once the team adopts it? Maintainer decides.
+- **Ownership and licence:** the repo has no licence file. Before it becomes a team tool, check with your manager whether bringing a personally built tool into work needs anything (licence, ownership). Maintainer decides.
+- **Tags v1.4.4 and v1.5.0** point at commits whose `VERSION` file was one step behind (fixed in the next commit). Leave them, or move them (needs a force-push)? Recommend leave. Maintainer decides.
+
+## How to run and test
+
+- **Tests (no Spark needed):** from this folder, `pytest tests`.
+- **Refresh the deck's copied files:** `python docs/embed_files.py`.
+- **Install for yourself (Databricks):** open `setup/install_standards`, set `mode`, and click Run all.
+- **Check the version:** `setup/install_standards` in check mode, or say `rules version` to Genie Code.
+</template>
+<template data-file="CHANGELOG.md"># Changelog
+
+Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
+
+## 2026-12-06 · Michael Schertz · 1.7.0–2.0.1
+
+- **Branches:** chore/single-source-and-repo-setup
+- **Done:**
+  - New coding rule: concise docstrings (one or two lines, no parameter or return lists, since type hints cover them).
+  - One rule, one home: team rules now live only in `instructions/genie-instructions.md`. `templates/AGENTS.template.md` keeps only project sections (About, Settings, Project-specific rules); the create-package skill points to the coding rules; the wrap-up skill copies `templates/gitignore.template` instead of keeping its own list.
+  - `tests/test_single_source.py` fails if the template gains team-rule sections or a skill copies the `.gitignore` list.
+  - 1.7.1: MIT `LICENSE`; `requirements-dev.txt` pins pytest and ruff; `.github/workflows/checks.yml` runs lint and tests on every push and pull request. This repo now works on branches with pull requests, like every project.
+  - 2.0.0: **Pointer instead of copies.** Setup no longer copies the rules and skills. It writes a short block (`instructions/pointer-block.md`) telling Genie Code to read them from the developer's Git folder in every conversation, with the hard rules copied in so they always apply. Updating is now a pull. Old skill copies are removed.
+  - 2.0.0: **Start command** `genie read the development instructions: &lt;path&gt;/START_HERE.md` loads the rules and repairs the block, for when the `.assistant` folder changes; it also works instead of running setup. Setup prints it with the developer's path.
+  - 2.0.0: the README says the standards can live in a regular folder as well as a Git folder (import the files; update by replacing them). Projects already worked in both.
+  - 2.0.0: `tests/test_rules_consistency.py` checks every named skill, template, file and hard rule exists, skill front matter, the changelog lists the current version, YAML and template code parse, and no personal data or secrets. `tests/genie-behaviour-checks.md` lists by-hand checks of Genie Code itself.
+  - 2.0.1: GitHub shows HTML files as source code, so the README's links to them now open the rendered pages on GitHub Pages, and the deck starts with a note giving its page address. The deck is now `docs/index.html`, so it opens at the site's main address and the separate forwarding page is gone (the old long link no longer works).
+  - GitHub: `main` protected (pull request and passing checks required, no force-push or deletion), merge commits only, merged branches deleted automatically, Wiki off, topics and homepage set.
+- **Why:** The same rules were written in three places, so a change to one left the others out of date with nothing to catch it. Copying into each developer's `.assistant` folder had the same problem, and the folder can change between sessions.
+- **Decisions:**
+  - MIT licence: free for anyone to use in their own Databricks, keeping the notice.
+  - MAJOR (2.0.0) because developers update differently: pull only, plus the start command when the block needs refreshing.
+  - The hard rules stay copied into the block (generated from the one file, never edited by hand), so they apply even if Genie Code skips reading the rules file.
+  - A project's `AGENTS.md` no longer carries team rules, so developers get them only by running setup (or a workspace-wide install). No projects exist yet, so nothing needs migrating.
+- **Files:** `instructions/genie-instructions.md`, `templates/AGENTS.template.md`, `skills/create-package/SKILL.md`, `skills/new-project/SKILL.md`, `skills/wrap-up/SKILL.md`, `tests/test_single_source.py`, `AGENTS.md`, `README.md`, `VERSION`, `CHANGELOG.md`, `docs/index.html`, `LICENSE`, `requirements-dev.txt`, `.github/workflows/checks.yml`, `START_HERE.md`, `instructions/pointer-block.md`, `setup/standards_setup.py`, `setup/install_standards.py`, `tests/test_standards_setup.py`, `tests/test_rules_consistency.py`, `tests/genie-behaviour-checks.md`
+
+## 2026-12-05 · Michael Schertz · 1.0.0–1.6.5
+
+- **Branches:** main
+- **Done:** Built the Genie Code standards from scratch:
+  - **Instructions:** 13 hard rules that override everything else; coding rules for Databricks (type hints, no hardcoded values, secret scopes, Unity Catalog names, notebook layout); testing; Git; project folder; credits; phrases (`brief:`, `interview me`, `go`, `plan first`, `fixes:`, `new project`, `continue`, `wrap up`, `short answer`, `rules version`). To start fresh, developers use Genie Code's own `clear` then `exit`, always after `wrap up`; Genie Code reminds them if work isn't recorded yet.
+  - **Skills:** `wrap-up` (handoff, changelog, credits, tests, commit, merge, branch cleanup), `continue`, `new-project`, `create-package`.
+  - **Project standard:** every project keeps `README.md` (Credits at the top, title matching the folder name), `AGENTS.md`, `HANDOFF.md` (latest session plus open items), `CHANGELOG.md` (one entry per date and developer, newest first, archived to `changelog-archive/` past a limit), `.gitignore` and `tests/`.
+  - **Git (Git folders only):** work on `&lt;type&gt;/&lt;short-description&gt;` branches; commit and push everything at wrap up; merge only after asking and only when checks pass, otherwise open a merge request and tell the developer to merge it in GitLab; delete merged branches; never commit notebook outputs.
+  - **Testing:** logic in module functions, tests for every shared-module function, made-up test data only, data checks before writing tables; `templates/tests/` (a `spark` fixture and the `run_tests` notebook); a GitLab pipeline that also runs tests, secret detection, type-hint checks, a notebook-output check and a changelog check.
+  - **Setup:** `setup/install_standards` installs the instructions and skills for each developer, records their name (from their email) and the installed version, and has a check mode that compares versions without pulling. Its logic lives in `setup/standards_setup.py`, with tests in `tests/` (35 passing).
+  - **Docs:** `docs/gitlab-setup.md` (protect `main`, merge commits, approvals, pipeline, protecting this repo, Databricks Git CLI, linking GitLab).
+  - **Pitch:** `docs/why-genie-code-standards.html`, a self-contained interactive slide deck (Back/Next, dots, arrow keys, one slide per screen) for convincing the team, opening with what it is (a playbook, not an agent): a clickable route map of the process, the five phrases, the benefits, an example handoff, the hard rules, a before-and-after switch, cost, rollout plan, how to back out, and common questions.
+  - **"The AI writes the documentation" as the deck's core message:** a new slide 2 where `wrap up` is typed and the real files write themselves, with a live tally (2 words typed by you, every line written by AI); "Written by AI" stamps on the file buttons; a new first before/after row and FAQ on who writes the docs.
+  - **"How it came about" slide:** why the process exists (manual entries forgotten or wrong), its daily benefits, and that it's being brought to Databricks as a pilot.
+  - **Real files in the deck:** the pitch deck opens this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` (formatted or raw), copied in by `docs/embed_files.py`; `tests/test_embed_files.py` fails if the copies fall behind.
+  - **Final review:** no secrets or personal data; tests, lint and pipeline YAML pass. Fixed: the setup notebook reloads its module on re-run (otherwise an update could run old logic), and the deck keeps a minimum height inside Databricks `displayHTML`.
+  - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab. The slides are served with GitHub Pages from `docs/` and linked at the top of the README.
+- **Why:** Every developer's Genie Code should follow the same strict, documented process, with known places to look for what changed, what's next and what's been decided.
+- **Decisions:**
+  - Name: `genie-code-standards` (the folder name and README title must match).
+  - Merge commits, not squash, so merged branches can be found and cleaned up.
+  - No notebook outputs in Git, because they can contain real data.
+  - Changelog: one entry per date and developer; archive by year past the limit (300 lines by default); never delete entries.
+  - Describe it as "our team playbook for Genie Code": Genie Code is the agent, Databricks the harness, this is the playbook.
+  - The deck shows real files, not samples, and copies them in rather than loading them, so it still works offline as one file.
+  - The slides stay in `docs/` (the top folder is kept for the files every project has); GitHub Pages serves `docs/`.
+  - The pitch is one self-contained HTML file (works offline at work), replacing the Markdown version so there's only one copy.
+  - Handoff holds only the latest session plus open items; the changelog holds everything.
+  - Credits at the top of every README; the first developer is the creator, everyone after is a contributor.
+  - Versions follow MAJOR.MINOR.PATCH and are set only by the maintainer; publishing means merging into `main`.
+  - Projects don't get version numbers; "current" means matching GitLab.
+  - Tests are required for every shared-module function except thin wrappers, and run both in Databricks and in the GitLab pipeline.
+  - No separate notes file; the handoff and changelog cover it.
+  - Genie Code sets up new projects; developers never edit the templates directly.
+  - Dev and prod are separate Databricks accounts, so no extra dev/prod rules are needed.
+- **Files:** all.
+</template>
+<!-- embedded-files:end -->
+<button class="edge" id="eprev" aria-label="Previous slide">‹</button>
+<button class="edge" id="enext" aria-label="Next slide">›</button>
+<nav class="bar" aria-label="Slides">
+<button id="prev" aria-label="Previous slide">← Back</button>
+<div class="dots" id="dots"></div>
+<span class="count" id="count" aria-live="polite"></span>
+<button id="next"><span id="nextlabel"></span> →</button>
+</nav>
+
+<script>
+{
+  const steps = {
+    new: ["new project <name>: start right",
+      ["Confirms the folder with you before writing anything", "Creates README (Credits at the top), AGENTS.md, HANDOFF.md, CHANGELOG.md, .gitignore, the pipeline and tests/", "Names everything to match the project folder", "Makes the first commit in Git"],
+      "Every project starts identical, so nobody has to learn a new layout."],
+    build: ["Just work: build safely",
+      ["Starts a labelled branch, such as feature/weekly-churn", "Follows the coding rules: type hints, no hardcoded values, secrets only from secret scopes", "Writes pytest tests for every shared function it adds or changes", "Asks before deleting, dropping or overwriting anything"],
+      "Good habits happen by default instead of by memory."],
+    wrap: ["wrap up: recorded and saved",
+      ["Writes any missing tests, then runs them and the changed notebooks", "Asks whether to merge, with the test result and a recommendation", "Rewrites HANDOFF.md, adds today's CHANGELOG.md entry and updates the README Credits", "Clears notebook outputs, commits and pushes, merges if you said yes, and cleans up merged branches"],
+      "The documentation nobody wants to write gets written, from what really happened."],
+    cont: ["continue <project>: pick up instantly",
+      ["Gets the latest changes from GitLab", "Reads the handoff, the project rules and the newest changelog entry", "Tells you who worked on it last, which decisions are waiting on you, and the next step", "Adds you to the Credits before your first change"],
+      "A handover takes minutes, not a meeting."]
+  };
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  // Turn file names into buttons that open the example file in the viewer.
+  const fileLinks = s => s.replace(/\b(README|HANDOFF\.md|CHANGELOG\.md)\b/g, (m, f) =>
+    `<button class="fl" data-f="${f === "README" ? "README.md" : f}" title="Open the real ${f}">${f}</button>`);
+  const panel = document.getElementById("detail");
+  const stops = [...document.querySelectorAll(".stop")];
+  panel.innerHTML = Object.entries(steps).map(([k, [title, items, why]]) =>
+    `<div class="pane" data-k="${k}"><button class="x" aria-label="Close details">✕</button><h3>${esc(title)}</h3><ul>${items.map(i => `<li>${fileLinks(esc(i))}</li>`).join("")}</ul><p class="why">${esc(why)}</p></div>`).join("") + `<div class="pane empty" data-k=""><p>Click a station above to see what happens there.</p></div>`;
+  const panes = [...panel.children];
+  panel.addEventListener("click", e => { if (e.target.closest(".x")) show(""); });
+  const show = k => {
+    stops.forEach(b => b.setAttribute("aria-expanded", String(b.dataset.k === k)));
+    panes.forEach(d => d.setAttribute("aria-hidden", String(d.dataset.k !== k)));
+  };
+  stops.forEach(b => b.addEventListener("click", () => { b.classList.add("seen"); show(b.dataset.k); }));
+  show("");
+
+  const cmp = document.getElementById("cmp");
+  const views = {"v-today": "only-today", "v-after": "only-after", "v-both": ""};
+  const setView = id => {
+    cmp.className = "stack " + views[id];
+    Object.keys(views).forEach(o => document.getElementById(o).setAttribute("aria-pressed", String(o === id)));
+  };
+  Object.keys(views).forEach(id => document.getElementById(id).addEventListener("click", () => setView(id)));
+
+  // Example-file viewer: a modal with tabs; closes with its button, Esc, or a click on the backdrop.
+  const viewer = document.getElementById("viewer"), vbody = document.getElementById("vbody");
+  const tabs = [...viewer.querySelectorAll(".tab")];
+  // A small Markdown renderer, enough for these files: headings, lists, tables, code, bold, italics, links.
+  const inline = s => esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[\s(])[*_]([^*_]+)[*_](?=[\s).,:;]|$)/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1");
+  const isItem = l => /^\s*([-*]|\d+\.)\s/.test(l);
+  const list = items => {
+    const tag = items[0].o ? "ol" : "ul";
+    let h = `<${tag}>`, inner = false;
+    items.forEach((it, k) => {
+      if (it.d === 0) { h += inner ? "</ul></li>" : (k ? "</li>" : ""); inner = false; h += `<li>${inline(it.t)}`; }
+      else { if (!inner) { h += "<ul>"; inner = true; } h += `<li>${inline(it.t)}</li>`; }
+    });
+    return h + (inner ? "</ul></li>" : "</li>") + `</${tag}>`;
+  };
+  const md = src => {
+    const L = src.replace(/<!--[\s\S]*?-->/g, "").split("\n");
+    let out = "", i = 0;
+    while (i < L.length) {
+      const l = L[i];
+      if (/^```/.test(l)) {
+        const b = []; i++;
+        while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]);
+        i++; out += `<pre><code>${esc(b.join("\n"))}</code></pre>`; continue;
+      }
+      const h = l.match(/^(#{1,4})\s+(.*)/);
+      if (h) { out += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`; i++; continue; }
+      if (/^\|/.test(l)) {
+        const rows = [];
+        while (i < L.length && /^\|/.test(L[i])) rows.push(L[i++]);
+        const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+        const body = rows.filter(r => !/^[\s|:-]+$/.test(r));
+        out += `<div class="scroll"><table><thead><tr>${cells(body[0]).map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.slice(1).map(r => `<tr>${cells(r).map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        continue;
+      }
+      if (isItem(l)) {
+        const items = [];
+        while (i < L.length && (isItem(L[i]) || (items.length && /^\s{2,}\S/.test(L[i])))) {
+          const m = L[i].match(/^(\s*)([-*]|\d+\.)\s+(.*)/);
+          if (m) items.push({d: m[1].length >= 2 ? 1 : 0, o: /\d/.test(m[2]), t: m[3]});
+          else items[items.length - 1].t += " " + L[i].trim();
+          i++;
+        }
+        out += list(items); continue;
+      }
+      if (!l.trim()) { i++; continue; }
+      const para = [];
+      while (i < L.length && L[i].trim() && !/^(#{1,4}\s|\||```)/.test(L[i]) && !isItem(L[i])) para.push(L[i++]);
+      if (!para.length) para.push(L[i++]);
+      out += `<p>${inline(para.join(" "))}</p>`;
+    }
+    return out;
+  };
+  const vmode = document.getElementById("vmode");
+  let curFile = "README.md", raw = false;
+  const render = () => {
+    const tpl = document.querySelector(`template[data-file="${curFile}"]`);
+    const text = tpl ? tpl.content.textContent : "This file wasn't copied into the page. Run: python docs/embed_files.py";
+    vbody.innerHTML = raw ? `<pre class="raw">${esc(text)}</pre>` : md(text);
+    vbody.scrollTop = 0;
+    vmode.setAttribute("aria-pressed", String(raw));
+    vmode.textContent = raw ? "Show formatted" : "Show raw file";
+  };
+  const openFile = f => {
+    curFile = f; render();
+    tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.f === f)));
+    document.querySelector(".peek")?.classList.add("seen");
+    if (!viewer.open) { viewer.showModal ? viewer.showModal() : viewer.setAttribute("open", ""); }
+  };
+  vmode.addEventListener("click", () => { raw = !raw; render(); });
+  const closeViewer = () => { viewer.close ? viewer.close() : viewer.removeAttribute("open"); };
+  document.addEventListener("click", e => { const b = e.target.closest(".peek button, .fl"); if (b) openFile(b.dataset.f); });
+  tabs.forEach(b => b.addEventListener("click", () => openFile(b.dataset.f)));
+  document.getElementById("vclose").addEventListener("click", closeViewer);
+  viewer.addEventListener("click", e => { if (e.target === viewer) closeViewer(); });
+
+  // "Who writes it" slide: the real files type themselves out when the slide is shown.
+  const docsBox = document.getElementById("docs"), tAi = document.getElementById("t-ai");
+  const realText = f => { const tp = document.querySelector(`template[data-file="${f}"]`); return tp ? tp.content.textContent.replace(/<!--[\s\S]*?-->\n?/g, "") : ""; };
+  const typeFiles = ["HANDOFF.md", "CHANGELOG.md", "README.md"];
+  const totalLines = typeFiles.reduce((n, f) => n + realText(f).split("\n").filter(l => l.trim()).length, 0);
+  docsBox.innerHTML = typeFiles.map(f => `<div class="doc"><div class="dh"><span>${esc(f)}</span><span class="st">writing…</span></div><pre></pre></div>`).join("");
+  const docEls = [...docsBox.children];
+  let timer = null;
+  const play = () => {
+    clearInterval(timer);
+    const texts = typeFiles.map(f => realText(f).slice(0, 1400));
+    const pos = texts.map(() => 0);
+    docEls.forEach(d => { d.classList.remove("finished"); d.querySelector("pre").textContent = ""; const s = d.querySelector(".st"); s.textContent = "writing…"; s.classList.remove("done"); });
+    tAi.textContent = "0";
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = () => {
+      let doneAll = true;
+      texts.forEach((txt, k) => {
+        if (pos[k] >= txt.length) return;
+        pos[k] = still ? txt.length : Math.min(txt.length, pos[k] + 9);
+        const pre = docEls[k].querySelector("pre");
+        pre.textContent = txt.slice(0, pos[k]);
+        pre.scrollTop = pre.scrollHeight;
+        if (pos[k] >= txt.length) { docEls[k].classList.add("finished"); const s = docEls[k].querySelector(".st"); s.textContent = "written ✓"; s.classList.add("done"); }
+        else doneAll = false;
+      });
+      const frac = texts.reduce((a, txt, k) => a + pos[k] / txt.length, 0) / texts.length;
+      tAi.textContent = String(Math.round(totalLines * frac));
+      if (doneAll) { clearInterval(timer); tAi.textContent = String(totalLines); }
+    };
+    timer = setInterval(step, 30);
+    step();
+  };
+  document.getElementById("replay").addEventListener("click", play);
+
+  // Slide navigation: Back/Next, dots, arrow keys, and #slide-name in the address so a slide can be linked to.
+  const deck = document.getElementById("deck");
+  const slides = [...deck.querySelectorAll(".slide")];
+  const prev = document.getElementById("prev"), next = document.getElementById("next");
+  const nextLabel = document.getElementById("nextlabel"), count = document.getElementById("count");
+  const dots = document.getElementById("dots");
+  dots.innerHTML = slides.map((s, i) => `<button aria-label="Slide ${i + 1}: ${esc(s.dataset.t)}" title="${esc(s.dataset.t)}"></button>`).join("");
+  const dotBtns = [...dots.children];
+  let cur = 0;
+  const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); deck.scrollTo({left: i * deck.clientWidth}); };
+  const resets = {
+    "how-it-works": () => { show(""); stops.forEach(b => b.classList.remove("seen")); },
+    "compare": () => setView("v-today"),
+    "who-writes-it": () => play(),
+    "handover": () => document.querySelector(".peek")?.classList.remove("seen")
+  };
+  let shown = -1;
+  const mark = i => {
+    if (i !== shown) { shown = i; resets[slides[i].id]?.(); }
+    cur = i;
+    dotBtns.forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
+    count.textContent = `${i + 1} / ${slides.length}`;
+    prev.disabled = i === 0;
+    eprev.hidden = i === 0;
+    enext.hidden = i === slides.length - 1;
+    const last = i === slides.length - 1;
+    nextLabel.textContent = last ? "Back to start" : "Next: " + slides[i + 1].dataset.t;
+    next.setAttribute("aria-label", last ? "Back to the first slide" : "Next slide: " + slides[i + 1].dataset.t);
+    try { if (location.hash !== "#" + slides[i].id) history.replaceState(null, "", "#" + slides[i].id); } catch (e) {}
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(slides.indexOf(e.target)); }), {root: deck, threshold: 0.6});
+  slides.forEach(s => io.observe(s));
+  const eprev = document.getElementById("eprev"), enext = document.getElementById("enext");
+  eprev.addEventListener("click", () => go(cur - 1));
+  enext.addEventListener("click", () => go(cur + 1));
+  prev.addEventListener("click", () => go(cur - 1));
+  next.addEventListener("click", () => go(cur === slides.length - 1 ? 0 : cur + 1));
+  dotBtns.forEach((d, i) => d.addEventListener("click", () => go(i)));
+  document.addEventListener("keydown", e => {
+    if (viewer.open) return;
+    if (["ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    if (e.key === "Home") { e.preventDefault(); go(0); }
+    if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+  });
+  // Keep the current slide in place when the window is resized.
+  const ro = new ResizeObserver(() => { deck.scrollLeft = cur * deck.clientWidth; });
+  ro.observe(deck);
+  const fromHash = () => { const i = slides.findIndex(s => "#" + s.id === location.hash); if (i >= 0 && i !== cur) go(i); };
+  window.addEventListener("hashchange", fromHash);
+  mark(0);
+  fromHash();
+}
+</script>
 </body>
 </html>

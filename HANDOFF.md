@@ -5,7 +5,7 @@
 ## Done this session
 
 - Built the full standards (version 1.6.5): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
-- Built the slide deck `docs/why-genie-code-standards.html` that pitches it to the team. It's live on GitHub Pages: https://ubeast.github.io/genie-code-standards/why-genie-code-standards.html
+- Built the slide deck `docs/index.html` that pitches it to the team. It's live on GitHub Pages: https://ubeast.github.io/genie-code-standards/
 - Final review: no secrets, emails or credentials in the repo; all 35 tests pass; lint (pipeline rules) and pipeline YAML pass. Fixed two things that would have broken at work: the setup notebook now reloads its module on re-run, and the deck keeps a minimum height inside Databricks `displayHTML`.
 - Published to GitHub: https://github.com/ubeast/genie-code-standards (public), for transfer to the work GitLab.
 

@@ -2,7 +2,7 @@
 
 **Our team playbook for Genie Code.** A playbook of rules, skills and templates that makes our AI assistant follow the team's development process: documented, tested and handed over the same way every time.
 
-It isn't an AI agent (Genie Code is the agent, and Databricks runs it). It's the set of instructions that tells the agent how our team works. **New here? [▶ View the slides](https://ubeast.github.io/genie-code-standards/why-genie-code-standards.html)**: what it is, why we use it, and the real files it writes. (Offline or at work, open `docs/why-genie-code-standards.html` in a browser, or show it in a Databricks notebook with `displayHTML`.)
+It isn't an AI agent (Genie Code is the agent, and Databricks runs it). It's the set of instructions that tells the agent how our team works. **New here? [▶ View the slides](https://ubeast.github.io/genie-code-standards/)**: what it is, why we use it, and the real files it writes. (Offline or at work, open `docs/index.html` in a browser, or show it in a Databricks notebook with `displayHTML`.)
 
 ## Credits
 
@@ -105,8 +105,8 @@ Every project keeps the same files in its top folder, so you always know where t
 | `templates/gitignore.template` | Keeps data, secrets and caches out of Git | Copied into each new project as `.gitignore` by Genie Code (also added at wrap up if missing) |
 | `templates/tests/` | `conftest.py` (the `spark` fixture) and the `run_tests` notebook | Copied into each new project's `tests/` folder by Genie Code |
 | `VERSION` | The current rules version | Stays here; recorded in your instructions at install |
-| [`docs/why-genie-code-standards.html`](https://ubeast.github.io/genie-code-standards/why-genie-code-standards.html) (opens the slides; GitHub's own file view shows only the source) | The pitch: what this does for you and why the team uses it, as a slide deck with an interactive route map. Start here if you're new. Open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/why-genie-code-standards.html").read())`. | Stays here |
-| [`docs/index.html`](https://ubeast.github.io/genie-code-standards/), `docs/.nojekyll` | Make GitHub Pages open the slides at the site's main address and serve `docs/` as plain files | Stays here |
+| [`docs/index.html`](https://ubeast.github.io/genie-code-standards/) (opens the slides; GitHub's own file view shows only the source) | The pitch: what this does for you and why the team uses it, as a slide deck with an interactive route map. Start here if you're new. Open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/index.html").read())`. | Stays here |
+| `docs/.nojekyll` | Makes GitHub Pages serve `docs/` as plain files, so the slides show at the site's main address | Stays here |
 | `docs/embed_files.py` | Copies this repo's real `README.md`, `HANDOFF.md` and `CHANGELOG.md` into the pitch deck, so people can open them there. Run it after changing those files; a test fails if you forget. | Stays here |
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
 | `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
