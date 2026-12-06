@@ -4,9 +4,9 @@
 
 ## Done this session
 
-- Built the full standards (version 1.6.0): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
+- Built the full standards (version 1.6.1): instructions with 13 hard rules, four skills, project templates, the setup notebook with its logic in a tested module, the GitLab setup guide and the pipeline template. Details are in `CHANGELOG.md`.
 - All 35 tests pass (setup logic and the deck's copied files), and its code passes the pipeline's lint rules (checked on a Mac with Python 3.12).
-- Added `docs/why-genie-code-standards.html`, the interactive slide deck that pitches it to the team (version 1.6.0).
+- Added `docs/why-genie-code-standards.html`, the interactive slide deck that pitches it to the team (version 1.6.1).
 - Published to GitHub: https://github.com/ubeast/genie-code-standards (public), for transfer to the work GitLab.
 
 ## Decisions made this session
