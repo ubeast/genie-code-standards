@@ -1,6 +1,8 @@
 # Genie Code Standards
 
-Shared rules and skills so everyone's Databricks Genie Code writes code the same way and follows the same strict, documented process: briefs, plans, handoffs, changelogs, `wrap up` and `continue`.
+**Our team playbook for Genie Code.** A playbook of rules, skills and templates that makes our AI assistant follow the team's development process: documented, tested and handed over the same way every time.
+
+It isn't an AI agent (Genie Code is the agent, and Databricks runs it). It's the set of instructions that tells the agent how our team works. New here? Start with the slides in `docs/why-genie-code-standards.html`.
 
 ## Credits
 
@@ -10,7 +12,7 @@ _Questions about these rules? Contact the people below._
 - **Contributors:**
   - _none yet_
 
-## Quick start (about 5 minutes, once)
+## Quick start (once per developer, about 5 minutes; no daily setup)
 
 1. **Clone** this repo into your Databricks workspace as a Git folder, in your own user folder (Workspace → your user folder → Create → Git folder).
 2. **Install:** open `setup/install_standards` and click **Run all**.
@@ -97,7 +99,7 @@ Every project keeps the same files in its top folder, so you always know where t
 | `templates/gitignore.template` | Keeps data, secrets and caches out of Git | Copied into each new project as `.gitignore` by Genie Code (also added at wrap up if missing) |
 | `templates/tests/` | `conftest.py` (the `spark` fixture) and the `run_tests` notebook | Copied into each new project's `tests/` folder by Genie Code |
 | `VERSION` | The current rules version | Stays here; recorded in your instructions at install |
-| `docs/why-genie-code-standards.html` | The pitch: what this does for you and why the team uses it, with an interactive route map. Start here if you're new. Open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/why-genie-code-standards.html").read())`. | Stays here |
+| `docs/why-genie-code-standards.html` | The pitch: what this does for you and why the team uses it, as a slide deck with an interactive route map. Start here if you're new. Open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/why-genie-code-standards.html").read())`. | Stays here |
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules | Stays here |
 | `setup/install_standards` | The installer notebook (thin: widgets and calls) | Stays here |
 | `setup/standards_setup.py` | The installer's logic, kept in a module so it can be tested | Stays here |

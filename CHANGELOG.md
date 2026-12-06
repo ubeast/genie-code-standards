@@ -2,7 +2,7 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-05 · Michael Schertz · 1.0.0–1.4.2
+## 2026-12-05 · Michael Schertz · 1.0.0–1.4.3
 
 - **Branches:** main
 - **Done:** Built the Genie Code standards from scratch:
@@ -13,7 +13,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - **Testing:** logic in module functions, tests for every shared-module function, made-up test data only, data checks before writing tables; `templates/tests/` (a `spark` fixture and the `run_tests` notebook); a GitLab pipeline that also runs tests, secret detection, type-hint checks, a notebook-output check and a changelog check.
   - **Setup:** `setup/install_standards` installs the instructions and skills for each developer, records their name (from their email) and the installed version, and has a check mode that compares versions without pulling. Its logic lives in `setup/standards_setup.py`, with 29 passing tests in `tests/test_standards_setup.py`.
   - **Docs:** `docs/gitlab-setup.md` (protect `main`, merge commits, approvals, pipeline, protecting this repo, Databricks Git CLI, linking GitLab).
-  - **Pitch:** `docs/why-genie-code-standards.html`, a self-contained interactive page for convincing the team: a clickable route map of the process, the five phrases, the benefits, an example handoff, the hard rules, a before-and-after switch, cost, rollout plan, how to back out, and common questions.
+  - **Pitch:** `docs/why-genie-code-standards.html`, a self-contained interactive slide deck (Back/Next, dots, arrow keys, one slide per screen) for convincing the team, opening with what it is (a playbook, not an agent): a clickable route map of the process, the five phrases, the benefits, an example handoff, the hard rules, a before-and-after switch, cost, rollout plan, how to back out, and common questions.
   - Published to GitHub (`ubeast/genie-code-standards`, public) for transfer to the work GitLab.
 - **Why:** Every developer's Genie Code should follow the same strict, documented process, with known places to look for what changed, what's next and what's been decided.
 - **Decisions:**
@@ -21,6 +21,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - Merge commits, not squash, so merged branches can be found and cleaned up.
   - No notebook outputs in Git, because they can contain real data.
   - Changelog: one entry per date and developer; archive by year past the limit (300 lines by default); never delete entries.
+  - Describe it as "our team playbook for Genie Code": Genie Code is the agent, Databricks the harness, this is the playbook.
   - The pitch is one self-contained HTML file (works offline at work), replacing the Markdown version so there's only one copy.
   - Handoff holds only the latest session plus open items; the changelog holds everything.
   - Credits at the top of every README; the first developer is the creator, everyone after is a contributor.
