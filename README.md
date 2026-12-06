@@ -14,10 +14,12 @@ _Questions about these rules? Contact the people below._
 
 ## Quick start (once per developer, about 5 minutes; no daily setup)
 
-1. **Clone** this repo into your Databricks workspace as a Git folder, in your own user folder (Workspace → your user folder → Create → Git folder).
+1. **Get the files** into your own user folder in Databricks, either way:
+   - **Git folder (recommended):** Workspace → your user folder → Create → Git folder, with this repo's URL. Updating is then a pull, and Genie Code tells you when a newer version is out.
+   - **Regular folder (no Git):** download this repo as a ZIP from GitHub, unzip it, and import the files into a folder named `genie-code-standards`. Everything works the same; to update, replace the files with the new version. The automatic "newer version available" check needs Git, so check the `VERSION` file on GitHub now and then.
 2. **Install:** open `setup/install_standards` and click **Run all**.
-   - It writes a short pointer block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your Git folder in every conversation, and holds a copy of the hard rules so they always apply.
-   - Nothing is copied, so after a new version you only pull your Git folder.
+   - It writes a short pointer block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
+   - Nothing is copied, so after a new version you only update that folder (a pull, if it's a Git folder).
    - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
    - To preview first, set the `dry_run` widget to `true`.
    - **Save the start command it prints**: `genie read the development instructions: /Workspace/Users/<you>/genie-code-standards/START_HERE.md`. Saying it to Genie Code loads the rules and repairs the pointer block, so it fixes things if your `.assistant` folder was changed. It also works instead of running the notebook.
@@ -26,7 +28,7 @@ _Questions about these rules? Contact the people below._
 
 ## Every day
 
-You don't need to tell Genie Code to read the standards. The pointer block in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, tells it to read them from your Git folder. Use Agent mode. Just start with what you want to do:
+You don't need to tell Genie Code to read the standards. The pointer block in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, tells it to read them from your genie-code-standards folder. Use Agent mode. Just start with what you want to do:
 
 | You want to… | Say |
 |---|---|
@@ -52,7 +54,7 @@ The rules have a version number in the `VERSION` file, for example `1.4.0`. The 
 
 The first three need the Git CLI (see `docs/gitlab-setup.md`, step 5). They use `git fetch`, which looks at GitLab without changing your files, unlike `git pull`.
 
-**When a new version is out, every developer must update:** pull your genie-code-standards Git folder. That's all for the rules and skills, which are read from the folder. If Genie Code then says your rules block is out of date (the hard rules or the block itself changed), say your start command or run the setup notebook in **install** mode.
+**When a new version is out, every developer must update:** pull your genie-code-standards Git folder (or, without Git, replace its files with the new version). That's all for the rules and skills, which are read from the folder. If Genie Code then says your rules block is out of date (the hard rules or the block itself changed), say your start command or run the setup notebook in **install** mode.
 
 ## Is my project copy current?
 
@@ -90,13 +92,13 @@ Every project keeps the same files in its top folder, so you always know where t
 
 | Path | What it is | Where it ends up |
 |---|---|---|
-| `instructions/genie-instructions.md` | The team's hard rules, coding rules, way of working and phrases: the one home for every team rule | Read from your Git folder in every conversation |
+| `instructions/genie-instructions.md` | The team's hard rules, coding rules, way of working and phrases: the one home for every team rule | Read from your genie-code-standards folder in every conversation |
 | `instructions/pointer-block.md` | The block setup (or the start command) writes into your personal instructions: where to read the rules, your name, the version and the hard rules | Your personal instructions, filled in |
 | `START_HERE.md` | What Genie Code does when you say the start command: load the rules and repair the pointer block | Stays here |
-| `skills/wrap-up/` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. | Read from your Git folder when needed (not copied) |
-| `skills/continue/` | Resume a project from its `HANDOFF.md` | Read from your Git folder when needed (not copied) |
-| `skills/new-project/` | Set up a new project with all the standard files | Read from your Git folder when needed (not copied) |
-| `skills/create-package/` | Turn notebook code into an installable Python package | Read from your Git folder when needed (not copied) |
+| `skills/wrap-up/` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. | Read from your genie-code-standards folder when needed (not copied) |
+| `skills/continue/` | Resume a project from its `HANDOFF.md` | Read from your genie-code-standards folder when needed (not copied) |
+| `skills/new-project/` | Set up a new project with all the standard files | Read from your genie-code-standards folder when needed (not copied) |
+| `skills/create-package/` | Turn notebook code into an installable Python package | Read from your genie-code-standards folder when needed (not copied) |
 | `templates/AGENTS.template.md` | Project details, settings and project-only rules | Copied into each new project as `AGENTS.md` by Genie Code |
 | `templates/README.template.md` | Starting README, Credits at the top | Copied into each new project as `README.md` by Genie Code |
 | `templates/gitlab-ci.template.yml` | Pipeline that checks every merge request | Copied into each new project as `.gitlab-ci.yml` by Genie Code |
@@ -177,7 +179,8 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 ## Good to know
 
-- **Use Agent mode.** Genie Code reads the rules and skills from your Git folder, which needs Agent mode.
+- **Use Agent mode.** Genie Code reads the rules and skills from your genie-code-standards folder, which needs Agent mode.
+- **Git or no Git.** The standards folder and your projects can each be a Git folder or a regular folder. Without Git, everything works except the Git steps (branches, commits, merges, version checks), which Genie Code skips and says so.
 - **Team rules need the pointer block.** A project's `AGENTS.md` holds only project details. Each developer gets the team rules once they run setup or say the start command; no admin is needed. The pipeline still checks every merge request either way.
 - **Admin option:** a workspace admin could install the instructions and skills workspace-wide, so nobody needs to run setup. This repo is ready for that.
 - **Not yet tested:** file locations follow the Databricks Genie Code docs as of December 2026. If Genie Code doesn't pick something up, check those docs first. Whether Genie Code reads the rules file in every conversation (including one-line questions) must be confirmed in the pilot; `tests/genie-behaviour-checks.md` lists the checks.
