@@ -2,6 +2,14 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
+## 2026-12-07 · Michael Schertz · 2.2.1
+
+- **Branches:** fix/genie-runs-setup
+- **Done:** The start command now has Genie Code run `setup/install_standards`, and the README makes it the install step. Clicking **Run all** is the fallback. The install command needs no email, nothing asks to confirm a name, and the name now comes from the Databricks account (email as fallback).
+- **Why:** Developers could make mistakes running setup, and `START_HERE.md` described in words what the setup code already does, so the two could drift.
+- **Decisions:** Setup logic lives only in code. Not yet tried in Databricks.
+- **Files:** `START_HERE.md`, `README.md`, `setup/`, `instructions/genie-instructions.md`, `tests/`, `VERSION`
+
 ## 2026-12-06 · Michael Schertz · 1.7.0–2.2.0
 
 - **Branches:** chore/single-source-and-repo-setup, feat/social-preview, docs/handoff-after-merge, chore/remove-create-package

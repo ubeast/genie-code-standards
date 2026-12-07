@@ -14,8 +14,8 @@
 # MAGIC   1. Tells Genie Code to read the full rules and skills from this Git folder in every conversation, so after a
 # MAGIC      new version you only pull this folder.
 # MAGIC   2. Holds a copy of the hard rules, so they apply even if Genie Code skips reading the file.
-# MAGIC   3. Has a "Developer" section with your name, worked out from your Databricks email (for example
-# MAGIC      `jane.doe@company.com` → Jane Doe). If it comes out wrong, type the right one in the name widgets and run again.
+# MAGIC   3. Has a "Developer" section with your name, taken from your Databricks account (or worked out
+# MAGIC      from your email if the account has none). If it comes out wrong, type the right one in the name widgets and run again.
 # MAGIC   4. Records the installed version, so Genie Code can tell you when the block is out of date.
 # MAGIC
 # MAGIC   It also removes skill copies left in `/Workspace/Users/<you>/.assistant/skills/` by older versions (only ones
@@ -37,8 +37,8 @@
 dbutils.widgets.dropdown("mode", "install", ["install", "check"], "Mode")
 dbutils.widgets.dropdown("dry_run", "false", ["true", "false"], "Dry run (install mode: show changes only)")
 dbutils.widgets.dropdown("remove_old_skills", "true", ["true", "false"], "Remove old skill copies")
-dbutils.widgets.text("first_name", "", "First name (blank = from your email)")
-dbutils.widgets.text("full_name", "", "Full name (blank = from your email)")
+dbutils.widgets.text("first_name", "", "First name (blank = from your account)")
+dbutils.widgets.text("full_name", "", "Full name (blank = from your account)")
 
 MODE: str = dbutils.widgets.get("mode")
 DRY_RUN: bool = dbutils.widgets.get("dry_run") == "true"
@@ -79,7 +79,9 @@ print(f"Repo: {repo_root}\nUser: {home}\nMode: {MODE}\n")
 if MODE == "check":
     print(setup.version_status(setup.installed_version(home), here, setup.latest_version(repo_root, branch)))
 else:
-    first_name, full_name = setup.resolve_names(email, FIRST_NAME_OVERRIDE, FULL_NAME_OVERRIDE)
+    first_name, full_name = setup.resolve_names(
+        email, FIRST_NAME_OVERRIDE, FULL_NAME_OVERRIDE, setup.account_display_name()
+    )
     print(f'Name: "{full_name}" (first name "{first_name}"). If wrong, fix it in the name widgets and run again.')
     print(f"Installing version {here}. Dry run: {DRY_RUN}\n")
 

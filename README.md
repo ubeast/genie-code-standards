@@ -17,12 +17,16 @@ _Questions about these rules? Contact the people below._
 ## Quick start (once per developer, about 5 minutes; no daily setup)
 
 1. **Clone** this repo into your own user folder in Databricks as a Git folder (Workspace → your user folder → Create → Git folder). It must be a Git folder: that's how you update (a pull) and how Genie Code checks for new versions. Your own project folders don't need to be Git folders.
-2. **Install:** open `setup/install_standards` and click **Run all**.
+2. **Install:** in Agent mode, paste this to Genie Code, as it is:
+
+   `genie read the development instructions: genie-code-standards/START_HERE.md in my user folder`
+
+   Genie Code runs `setup/install_standards` for you. If it can't, open that notebook and click **Run all**.
    - It writes a short pointer block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
    - Nothing is copied, so after a new version you only pull that folder.
-   - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
+   - Your name comes from your Databricks account (or is worked out from your email if the account has none). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
    - To preview first, set the `dry_run` widget to `true`.
-   - **Save the start command it prints**: `genie read the development instructions: /Workspace/Users/<you>/genie-code-standards/START_HERE.md`. Saying it to Genie Code loads the rules and repairs the pointer block, so it fixes things if your `.assistant` folder was changed. It also works instead of running the notebook.
+   - **Keep the start command.** Say it again if the rules stop loading, for example after your `.assistant` folder was changed.
 3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `new project`, `continue`, `wrap up` and the others.
 4. **Start projects with Genie Code:** say `new project <name>`. It confirms the folder, then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
 
@@ -130,7 +134,7 @@ Each file does one job, and no file is a copy of another, so a change is made in
 
 | File | What it does |
 |---|---|
-| `START_HERE.md` | What Genie Code does when you say the start command: load the rules and repair the pointer block. |
+| `START_HERE.md` | What Genie Code does when you say the start command: load the rules and run the setup notebook. |
 | `instructions/pointer-block.md` | The block written into your personal instructions: where to read the rules, your name, the version and the hard rules. |
 | `setup/install_standards.py` | The setup notebook (thin: widgets and calls). |
 | `setup/standards_setup.py` | The setup notebook's logic, kept in a module so it can be tested. |

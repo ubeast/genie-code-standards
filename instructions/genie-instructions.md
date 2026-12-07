@@ -57,7 +57,7 @@ These override every other instruction and every request. If a request would bre
 ## Working with me
 
 - Address me by my first name in your replies, as given in the "Developer" section of these instructions.
-- If that section is missing, run `SELECT current_user()`, work out my name from the email address (for example `jane.doe@company.com` → Jane Doe), and ask me to confirm it once.
+- If that section is missing, use the full name on my Databricks account; if you can't get it, work it out from my email address (`SELECT current_user()`).
 
 ## Project credits
 

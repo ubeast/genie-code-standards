@@ -75,12 +75,32 @@ def names_from_email(email: str) -> tuple[str, str]:
     return words[0], " ".join(words)
 
 
-def resolve_names(email: str, first_override: str, full_override: str) -> tuple[str, str]:
-    """Return (first name, full name), preferring what the developer typed over the guess from their email.
+def account_display_name() -> str:
+    """The full name on the developer's Databricks account, or "" if it can't be read."""
+    try:
+        # Imported here because the SDK exists on Databricks but not where the tests run.
+        from databricks.sdk import WorkspaceClient
 
-    If only the first name is overridden, the surname from the email guess is kept.
+        return WorkspaceClient().current_user.me().display_name or ""
+    except Exception:  # Any failure just means falling back to the email; it must not stop the install.
+        return ""
+
+
+def names_from_display_name(display_name: str) -> tuple[str, str] | None:
+    """(first name, full name) from an account name, also in "Doe, Jane" form; None if it isn't a usable name."""
+    if "@" in display_name:
+        return None
+    last, comma, rest = display_name.partition(",")
+    words: list[str] = f"{rest} {last}".split() if comma else display_name.split()
+    return (words[0], " ".join(words)) if words else None
+
+
+def resolve_names(email: str, first_override: str, full_override: str, display_name: str = "") -> tuple[str, str]:
+    """(first name, full name): what the developer typed, else the account name, else a guess from the email.
+
+    If only the first name is overridden, the surname is kept.
     """
-    guessed_first, guessed_full = names_from_email(email)
+    guessed_first, guessed_full = names_from_display_name(display_name) or names_from_email(email)
     first_name: str = first_override.strip() or guessed_first
     surname: str = " ".join(guessed_full.split()[1:])
     full_name: str = full_override.strip() or f"{first_name} {surname}".strip()
