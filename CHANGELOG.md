@@ -2,9 +2,9 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-06 · Michael Schertz · 1.7.0–2.1.1
+## 2026-12-06 · Michael Schertz · 1.7.0–2.2.0
 
-- **Branches:** chore/single-source-and-repo-setup, feat/social-preview, docs/handoff-after-merge
+- **Branches:** chore/single-source-and-repo-setup, feat/social-preview, docs/handoff-after-merge, chore/remove-create-package
 - **Done:**
   - New coding rule: concise docstrings (one or two lines, no parameter or return lists, since type hints cover them).
   - One rule, one home: team rules now live only in `instructions/genie-instructions.md`. `templates/AGENTS.template.md` keeps only project sections (About, Settings, Project-specific rules); the create-package skill points to the coding rules; the wrap-up skill copies `templates/gitignore.template` instead of keeping its own list.
@@ -22,6 +22,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - 2.1.0: new rule **Images in a README**: Genie Code never creates an image and adds one only when the developer explicitly asks; it never removes, moves or changes an image link, and reports a broken one instead of fixing it. Wrap up checks README image links. By-hand check 15. In this repo, a test fails if the README loses its image or an image link breaks; `AGENTS.md` says only the maintainer replaces it.
   - 2.1.1: `HANDOFF.md` on `main` still said the 2.1.0 pull request was waiting for approval. Fixed, and `AGENTS.md` now says to write the handoff as the state after the merge.
   - 2.1.1: merged `tests/test_single_source.py` into `tests/test_rules_consistency.py` (same checks, 32 files → 31). No more tags: removed the tagging step from `AGENTS.md` and deleted the 24 old tags; `VERSION` and this changelog are the record. Decided: GitHub is always the master; no rules version in project changelog entries.
+  - 2.2.0: features the maintainer hasn't used yet are no longer offered: the create-package skill and the phrases `brief:`, `interview me`, `plan first`, `go` and `fixes:`. They're listed in a new README section, "Planned, not yet included". README: 11 files do the work (31 files → 30). The deck shows four phrases.
   - GitHub: `main` protected (pull request and passing checks required, no force-push or deletion), merge commits only, merged branches deleted automatically, Wiki off, topics and homepage set.
 - **Why:** The same rules were written in three places, so a change to one left the others out of date with nothing to catch it. Copying into each developer's `.assistant` folder had the same problem, and the folder can change between sessions.
 - **Decisions:**
@@ -30,7 +31,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - MAJOR (2.0.0) because developers update differently: pull only, plus the start command when the block needs refreshing.
   - The hard rules stay copied into the block (generated from the one file, never edited by hand), so they apply even if Genie Code skips reading the rules file.
   - A project's `AGENTS.md` no longer carries team rules, so developers get them only by running setup (or a workspace-wide install). No projects exist yet, so nothing needs migrating.
-- **Files:** `instructions/genie-instructions.md`, `templates/AGENTS.template.md`, `skills/create-package/SKILL.md`, `skills/new-project/SKILL.md`, `skills/wrap-up/SKILL.md`, `tests/test_single_source.py`, `AGENTS.md`, `README.md`, `VERSION`, `CHANGELOG.md`, `docs/index.html`, `LICENSE`, `requirements-dev.txt`, `.github/workflows/checks.yml`, `START_HERE.md`, `instructions/pointer-block.md`, `setup/standards_setup.py`, `setup/install_standards.py`, `tests/test_standards_setup.py`, `tests/test_rules_consistency.py`, `tests/genie-behaviour-checks.md`
+- **Files:** `instructions/genie-instructions.md`, `templates/AGENTS.template.md`, `skills/create-package/SKILL.md` (removed), `skills/new-project/SKILL.md`, `skills/wrap-up/SKILL.md`, `tests/test_single_source.py`, `AGENTS.md`, `README.md`, `VERSION`, `CHANGELOG.md`, `docs/index.html`, `LICENSE`, `requirements-dev.txt`, `.github/workflows/checks.yml`, `START_HERE.md`, `instructions/pointer-block.md`, `setup/standards_setup.py`, `setup/install_standards.py`, `tests/test_standards_setup.py`, `tests/test_rules_consistency.py`, `tests/genie-behaviour-checks.md`
 
 ## 2026-12-05 · Michael Schertz · 1.0.0–1.6.5
 

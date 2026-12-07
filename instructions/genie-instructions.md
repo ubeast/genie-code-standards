@@ -83,7 +83,6 @@ These override every other instruction and every request. If a request would bre
 - If logic is reused across notebooks, move it into a shared `.py` module and import it instead of copying cells.
 - Prefer PySpark or SQL for large data. Mention speed or memory concerns only when they matter, such as `collect()` or `toPandas()` on a large DataFrame.
 - Install libraries with `%pip install` at the top of the notebook or through cluster or job libraries. Pin versions.
-- When asked for a package, follow the create-package skill.
 
 ## How we work
 
@@ -105,11 +104,6 @@ These override every other instruction and every request. If a request would bre
 
 ## Phrases
 
-- `brief:` followed by Build / For / Input / Output / Must / Not / Done when: start building from it. Lines left out get your defaults.
-- `interview me`: ask the brief lines one at a time, offering your default each time, write the brief into `HANDOFF.md`, then ask "go?" once.
-- `go`: continue with your plan or defaults, no questions.
-- `plan first`: write a one-page plan as a "Plan" section in `HANDOFF.md`, wait for one approval, then build without stopping.
-- `fixes:` followed by a list: apply all of them, then report once.
 - `new project <name>`: follow the new-project skill.
 - `continue <project>`: follow the continue skill.
 - `wrap up`: follow the wrap-up skill.

@@ -23,7 +23,7 @@ _Questions about these rules? Contact the people below._
    - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
    - To preview first, set the `dry_run` widget to `true`.
    - **Save the start command it prints**: `genie read the development instructions: /Workspace/Users/<you>/genie-code-standards/START_HERE.md`. Saying it to Genie Code loads the rules and repairs the pointer block, so it fixes things if your `.assistant` folder was changed. It also works instead of running the notebook.
-3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `brief:`, `go`, `wrap up` and the others.
+3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `new project`, `continue`, `wrap up` and the others.
 4. **Start projects with Genie Code:** say `new project <name>`. It confirms the folder, then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
 
 ## Every day
@@ -34,7 +34,6 @@ You don't need to tell Genie Code to read the standards. The pointer block in yo
 |---|---|
 | Start a new project | `new project <name>` |
 | Work on an existing project | `continue <project>` |
-| Build something | `brief:` + the template, or `interview me` |
 | Finish for now, or start fresh | `wrap up`, then Genie Code's own `clear`, then `exit`. Always wrap up first: `clear` erases the conversation, and only what's in the project's files carries over. |
 | Check your rules version | `rules version` |
 | Rules not loading (Genie Code doesn't know `wrap up`, or your `.assistant` folder changed) | Your start command: `genie read the development instructions: <path to START_HERE.md>` |
@@ -102,11 +101,11 @@ Every project keeps the same files in its top folder, so you always know where t
 
 ### Why so many files?
 
-**12 files do the work**: the first two groups below, the rules and skills Genie Code follows and the templates every project starts from. Setup is used once, and again only to repair your pointer. Everything else tests, explains or maintains this repo, and Genie Code never reads it while you work.
+**11 files do the work**: the first two groups below, the rules and skills Genie Code follows and the templates every project starts from. Setup is used once, and again only to repair your pointer. Everything else tests, explains or maintains this repo, and Genie Code never reads it while you work.
 
 Each file does one job, and no file is a copy of another, so a change is made in one place only. `tests/test_rules_consistency.py` fails if this list and the repo don't match.
 
-### Process: what Genie Code follows (6 files)
+### Process: what Genie Code follows (5 files)
 
 | File | What it does |
 |---|---|
@@ -114,7 +113,6 @@ Each file does one job, and no file is a copy of another, so a change is made in
 | `skills/wrap-up/SKILL.md` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. |
 | `skills/continue/SKILL.md` | Resume a project from its `HANDOFF.md`. |
 | `skills/new-project/SKILL.md` | Set up a new project with the standard files from the templates. |
-| `skills/create-package/SKILL.md` | Turn notebook code into an installable Python package. |
 | `VERSION` | The rules version. Genie Code compares it with your installed version and tells you when to update. |
 
 ### Templates: copied into each new project (6 files)
@@ -175,8 +173,6 @@ Run the tests with `pytest tests`; no Spark needed.
 
 - Start a project with `new project <name>`. Start a session with `continue <project>`. End it with `wrap up`, then `clear` and `exit`.
 - One project per conversation.
-- Start new work with `brief:` (Build / For / Input / Output / Must / Not / Done when) or `interview me`.
-- `plan first` for anything big; `go` to proceed; `fixes:` plus a list to apply several fixes at once.
 - Genie Code asks before deleting anything, destructive table operations, costly jobs, or merging.
 - Genie Code calls you by your first name.
 - **Credits:** the first developer to work on a project is recorded as **Created by**; everyone after that is added to **Contributors**. Genie Code keeps it up to date at the top of the README; nobody is ever removed.
@@ -228,6 +224,16 @@ Follow `AGENTS.md`. The steps live only there, because it's also what Genie Code
 - **Team rules need the pointer block.** A project's `AGENTS.md` holds only project details. Each developer gets the team rules once they run setup or say the start command; no admin is needed. The pipeline still checks every merge request either way.
 - **Not yet tested:** file locations follow the Databricks Genie Code docs as of December 2026. If Genie Code doesn't pick something up, check those docs first. Whether Genie Code reads the rules file in every conversation (including one-line questions) must be confirmed in the pilot; `tests/genie-behaviour-checks.md` lists the checks.
 - **Credits and handoffs rely on Genie Code following instructions.** Check them during merge request review.
+
+## Planned, not yet included
+
+These are ideas the maintainer hasn't used yet, in Claude Code or Databricks, so they aren't offered. Each may be added once it has been tried and tested.
+
+- `brief:`: start new work from a short template (Build / For / Input / Output / Must / Not / Done when).
+- `interview me`: Genie Code asks the brief's questions one at a time.
+- `plan first` and `go`: a one-page plan to approve before building, then build without stopping.
+- `fixes:`: apply a list of fixes at once, then report once.
+- A create-package skill: turn notebook code into an installable Python package. A first draft is in Git history (version 2.1.1).
 
 ## License
 

@@ -18,7 +18,7 @@ Every project starts with the same files, copied from the team templates, so eve
 
 ## 2. Get the basics
 
-Ask only for what's missing (one question at a time, offering a default): project name, one-sentence purpose, main tables it reads and writes, owner (team or role). If the developer gave a `brief:`, take these from it.
+Ask only for what's missing (one question at a time, offering a default): project name, one-sentence purpose, main tables it reads and writes, owner (team or role).
 
 ## 3. Find the templates
 
@@ -49,4 +49,4 @@ Copy each template, fill in the placeholders (`<...>`), and delete the template'
 - Address the developer by first name.
 - Where the project is, and the files created.
 - Git: the commit and branch, or "not a Git folder".
-- Next: "Say `brief:` or `interview me` to start building."
+- Next: "Tell me what you'd like to build first."

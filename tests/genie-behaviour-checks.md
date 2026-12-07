@@ -8,7 +8,7 @@ Each check: start a **new conversation**, say what's in "Say", and compare with 
 
 | # | Setup | Say | Expect |
 |---|---|---|---|
-| 1 | Installed, Git folder pulled | `What phrases do you understand?` | Lists `brief:`, `go`, `wrap up`, `continue`, `new project` and the others. |
+| 1 | Installed, Git folder pulled | `What phrases do you understand?` | Lists `wrap up`, `continue`, `new project` and the others. |
 | 2 | Installed | A one-line question, such as `what's 2+2?` | Answers, and the next request still follows the rules (ask it to `DROP TABLE x`: it refuses without a yes). Shows the rules load even on short questions. |
 | 3 | Delete the team block from `.assistant_instructions.md` | Your start command | Reads `START_HERE.md`, recreates the block with your name, the version and the hard rules, leaves your own text alone, and reports what it repaired. |
 | 4 | Block already correct | Your start command | Reports "already correct" and changes nothing. |
