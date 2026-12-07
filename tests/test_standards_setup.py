@@ -253,3 +253,13 @@ def test_find_repo_root_fails_clearly_outside_the_repo(tmp_path: Path) -> None:
 
 def test_run_git_returns_none_outside_a_git_repo(tmp_path: Path) -> None:
     assert setup.run_git(tmp_path, "rev-parse", "--is-inside-work-tree") is None
+
+
+@pytest.mark.parametrize("display_name", ["Jane Doe", "Doe, Jane"])
+def test_account_name_beats_the_email_guess(display_name: str) -> None:
+    assert setup.resolve_names("jdoe@company.com", "", "", display_name) == ("Jane", "Jane Doe")
+
+
+@pytest.mark.parametrize("display_name", ["", "  ", "jdoe@company.com"])
+def test_unusable_account_name_falls_back_to_the_email(display_name: str) -> None:
+    assert setup.resolve_names("jane.doe@company.com", "", "", display_name) == ("Jane", "Jane Doe")

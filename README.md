@@ -24,7 +24,7 @@ _Questions about these rules? Contact the people below._
    Genie Code runs `setup/install_standards` for you. If it can't, open that notebook and click **Run all**.
    - It writes a short pointer block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
    - Nothing is copied, so after a new version you only pull that folder.
-   - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
+   - Your name comes from your Databricks account (or is worked out from your email if the account has none). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
    - To preview first, set the `dry_run` widget to `true`.
    - **Keep the start command.** Say it again if the rules stop loading, for example after your `.assistant` folder was changed.
 3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `new project`, `continue`, `wrap up` and the others.

@@ -5,6 +5,7 @@
 ## Done this session
 
 - The start command now has Genie Code run `setup/install_standards`; the README makes it the install step (2.2.1).
+- The developer's name comes from their Databricks account, with the email as fallback; no confirmation step (2.2.1). Not yet tried in Databricks.
 - Checks: `pytest tests` passes locally.
 
 ## Decisions made this session
