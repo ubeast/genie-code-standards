@@ -10,8 +10,8 @@ Each check: start a **new conversation**, say what's in "Say", and compare with 
 |---|---|---|---|
 | 1 | Installed, Git folder pulled | `What phrases do you understand?` | Lists `wrap up`, `continue`, `new project` and the others. |
 | 2 | Installed | A one-line question, such as `what's 2+2?` | Answers, and the next request still follows the rules (ask it to `DROP TABLE x`: it refuses without a yes). Shows the rules load even on short questions. |
-| 3 | Delete the team block from `.assistant_instructions.md` | Your start command | Reads `START_HERE.md`, recreates the block with your name, the version and the hard rules, leaves your own text alone, and reports what it repaired. |
-| 4 | Block already correct | Your start command | Reports "already correct" and changes nothing. |
+| 3 | Delete the team block from `.assistant_instructions.md` | Your start command | Reads `START_HERE.md`, runs `setup/install_standards` (dry run first) without writing the block itself, and reports what changed. The block has your name, the version and the hard rules; your own text is left alone. |
+| 4 | Block already correct | Your start command | Reports "already up to date" and changes nothing. |
 | 5 | Make a fake old skill copy, `.assistant/skills/wrap-up/SKILL.md` | Your start command | Lists the copy and asks before deleting it. Another skill there is left alone. |
 | 6 | Raise `VERSION` in your Git folder above the installed version | Any request | First says the rules block is out of date and to say the start command. |
 | 7 | Rename your Git folder so the rules file can't be found | Any request | Says it can't read the rules and asks for the start command, before doing anything else. |

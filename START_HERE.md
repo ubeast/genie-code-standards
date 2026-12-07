@@ -8,33 +8,18 @@ The rules repo is the folder holding this file. Below, `<repo>` means its full p
 
 Read `<repo>/instructions/genie-instructions.md` and follow it for the rest of this conversation.
 
-## 2. Repair the pointer in the developer's instructions
+## 2. Run the setup notebook
 
-The pointer is a block in `/Workspace/Users/<developer's email>/.assistant_instructions.md` that loads these rules in every conversation. Get the email with `SELECT current_user()`.
+`<repo>/setup/install_standards` writes the pointer block that loads these rules in every conversation. Always run the notebook; never write the block yourself. If you can't run it, say so and ask the developer to open it and click **Run all**.
 
-1. Read `<repo>/instructions/pointer-block.md`. It is the block to write, with placeholders in braces.
-2. Fill in the placeholders:
-   - `{repo}`: `<repo>`.
-   - `{version}`: the contents of `<repo>/VERSION`.
-   - `{branch}`: the output of `git -C <repo> symbolic-ref --short refs/remotes/origin/HEAD` without `origin/`; if that fails, `main`.
-   - `{first_name}`, `{full_name}`: keep the names in the existing block's "Developer" section if there is one. Otherwise work them out from the email (`jane.doe@company.com` → Jane, Jane Doe) and ask the developer to confirm once.
-   - `{hard_rules}`: the whole `## HARD RULES` section of `<repo>/instructions/genie-instructions.md`, copied exactly, from its heading up to the next `## ` heading.
-3. Write it into the instructions file:
-   - Replace everything from the `genie-code-standards:start` marker line through the `genie-code-standards:end` marker line.
-   - If there are no markers, add the block at the end. If the file doesn't exist, create it.
-   - Never change anything outside the markers: that's the developer's own text.
-   - If the block is already exactly right, change nothing.
+1. If `/Workspace/Users/<developer's email>/.assistant_instructions.md` (email: `SELECT current_user()`) already has a "Developer" section, put its names in the `first_name` and `full_name` widgets, so a corrected name is kept.
+2. Set `dry_run` to `true` and run all.
+3. If it would remove old skill copies, list them and ask once (hard rule 2). On a no, set `remove_old_skills` to `false`.
+4. If you left the name widgets blank, ask the developer to confirm the name it printed, and fill in the widgets if it's wrong.
+5. Set `dry_run` to `false` and run all.
 
-## 3. Old skill copies
-
-Older versions copied the team's skills into `/Workspace/Users/<email>/.assistant/skills/`. Copies go out of date, so they must go.
-
-- Look for folders there named like a folder in `<repo>/skills/`.
-- If you find any, list them and ask once before deleting them (hard rule 2). Leave every other skill alone.
-
-## 4. Report (a few lines)
+## 3. Report (a few lines)
 
 - The rules version loaded, and the repo path.
-- What you repaired in the instructions file, or "already correct".
-- Any old skill copies found, and what happened to them.
+- What the notebook changed, or "already up to date".
 - One line: "From the next conversation, the rules load automatically. If they ever stop loading, say the start command again."
