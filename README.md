@@ -17,9 +17,9 @@ _Questions about these rules? Contact the people below._
 ## Quick start (once per developer, about 5 minutes; no daily setup)
 
 1. **Clone** this repo into your own user folder in Databricks as a Git folder (Workspace → your user folder → Create → Git folder). It must be a Git folder: that's how you update (a pull) and how Genie Code checks for new versions. Your own project folders don't need to be Git folders.
-2. **Install:** in Agent mode, paste this to Genie Code, changing only `<your email>`:
+2. **Install:** in Agent mode, paste this to Genie Code, as it is:
 
-   `genie read the development instructions: /Workspace/Users/<your email>/genie-code-standards/START_HERE.md`
+   `genie read the development instructions: genie-code-standards/START_HERE.md in my user folder`
 
    Genie Code runs `setup/install_standards` for you. If it can't, open that notebook and click **Run all**.
    - It writes a short pointer block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
