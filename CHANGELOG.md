@@ -2,6 +2,13 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
+## 2026-12-10 · Michael Schertz · 4.0.1
+
+- **Branches:** chore/remove-version-fallback
+- **Done:** The GitHub version check reads only `genie/VERSION` from the target branch; the temporary fallback to the old `VERSION` path is removed.
+- **Why:** The fallback was needed for one pull request, while `VERSION` moved into `genie/`. It is dead code now.
+- **Files:** `.github/workflows/checks.yml`, `genie/VERSION`
+
 ## 2026-12-10 · Michael Schertz · 4.0.0
 
 - **Branches:** feat/auto-update-no-start-command
