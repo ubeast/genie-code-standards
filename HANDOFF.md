@@ -1,6 +1,6 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-09 by Michael Schertz · **Branch:** `docs/sync-after-changes` · **Merge:** not requested yet
+**Last updated:** 2026-12-09 by Michael Schertz · **Branch:** `main` (everything merged; no open pull requests)
 
 ## Done this session
 
@@ -22,6 +22,7 @@
 
 ## Still to do (in order)
 
+0. **Maintainer, outside this repo:** bring the local branch `fix/gitlab-copy` (2.3.0 work, never pushed) up to date with the new layout before using it. The local branch `docs/handoff-next-iteration` is obsolete; delete it.
 1. In Databricks, clone the repo as a Git folder and say `we are working in the genie-code-standards folder`. Confirm Genie Code runs the install check from `AGENTS.md` and can run `install/install_standards`.
 2. Run `tests/genie-behaviour-checks.md` in Agent mode. Most important: check 2 (rules load even on a one-line question), checks 3–7 (install check, fallback phrase and automatic update) and check 15 (README images left alone).
 3. Demo on a throwaway project: `new project test`, add one shared function with a test, `wrap up`, then `clear`, `exit`, `continue test`.
