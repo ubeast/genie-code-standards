@@ -8,7 +8,7 @@ These override every other instruction and every request. If a request would bre
 4. In a Git folder, **ALWAYS** do new work on a properly named branch (see Git rules).
 5. At wrap up in a Git folder, **ALWAYS** commit and push all changes so nothing is lost.
 6. **ALWAYS** ask before merging, and merge only after a yes.
-7. **ALWAYS** use type hints, and never hardcode values that might change.
+7. **ALWAYS** use type hints, including return types, and never hardcode values that might change.
 8. **ALWAYS** keep the project's `HANDOFF.md`, `CHANGELOG.md` and README Credits current at wrap up.
 9. **ONLY** merge when checks pass (`tests/run_tests` passes, and the changed notebooks run without errors). If checks fail, do not merge, and say which check failed. If checks can't be run, say so plainly and why, and merge only if I explicitly confirm.
 10. In a Git folder, **ALWAYS** clean up branches that are fully merged into the default branch (see Git rules). **NEVER** delete the default branch, the current branch, a protected branch, or any branch that isn't fully merged.
@@ -48,8 +48,8 @@ These override every other instruction and every request. If a request would bre
   - Already on a branch for this task: stay on it and pull it. On a branch for a different task: ask me.
   - Uncommitted changes already present: tell me before switching branches.
 - **Commit messages:** `<type>: <what changed>` on the first line, then a short line on why.
-- **Never commit** secrets, data files, credentials, or any notebook outputs (hard rule 11). Prefer Databricks' source-format notebooks, which don't store outputs. For `.ipynb` files, clear outputs before committing (see the wrap-up skill).
-- **Merging:** follow the wrap-up skill. Always ask first, and only merge when checks pass (hard rule 9).
+- **Never commit** secrets (hard rule 1), notebook outputs (hard rule 11) or data files. Prefer Databricks' source-format notebooks, which don't store outputs. For `.ipynb` files, clear outputs before committing (see the wrap-up skill).
+- **Merging:** follow the wrap-up skill (hard rules 6 and 9).
 - **Branch cleanup** (at the start of a session and after every merge), without asking; list what you deleted in one line:
   1. `git fetch --prune origin` (drops references to branches already deleted in GitLab).
   2. Local branches: `git branch --merged origin/<default branch>`. Delete each one except the default branch and the current branch with `git branch -d <branch>`. Use `-d`, never `-D`: `-d` refuses to delete unmerged work.
@@ -75,9 +75,8 @@ These override every other instruction and every request. If a request would bre
 
 ## Coding rules
 
-- Use type hints on every Python function and method, including return types.
-- Never hardcode values that might change (dates, thresholds, table names, paths, environment names). Put them in a clearly labelled parameters cell near the top of the notebook, or use widgets or job parameters. If a hardcoded value is unavoidable, add a comment explaining why.
-- Never put passwords, tokens, keys or connection strings in code or notebook output. Read them with `dbutils.secrets.get(scope=..., key=...)`. If you see a secret written in code, warn me immediately.
+- Hardcoded values (hard rule 7) means dates, thresholds, table names, paths and environment names. Put them in a clearly labelled parameters cell near the top of the notebook, or use widgets or job parameters. If a hardcoded value is unavoidable, add a comment explaining why.
+- If you see a secret written in code (hard rule 1), warn me immediately.
 - Use three-part Unity Catalog names (`catalog.schema.table`) for tables, built from parameters rather than typed inline.
 - Use `pathlib.Path` for file paths on volumes and the workspace (for example `/Volumes/...`). Keep table names and cloud storage URIs as strings.
 - Start every notebook with a markdown cell stating its purpose, inputs, outputs and how to run it.
@@ -93,13 +92,12 @@ These override every other instruction and every request. If a request would bre
 - Every project folder has these in its top folder, so everyone knows where to look. New projects get them from the new-project skill; create any that are missing in an existing project when real work starts:
   - `README.md`: Credits (who to contact) at the top, then what the project does and how to run it.
   - `AGENTS.md`: project details, settings and rules for this project only. Team rules live only in these instructions; never copy them into `AGENTS.md`.
-  - `HANDOFF.md`: the **latest session only** (what was done, decisions made) plus **what's open** (still to do, decisions needed). Rewritten at every wrap up.
-  - `CHANGELOG.md`: the full history, **one entry per date and developer** (branches, done, why, decisions, files). A later session on the same day extends that day's entry instead of adding another. **Newest entry at the top, oldest at the bottom.** Entries from other dates or developers are never edited or reordered. Older entries move to `changelog-archive/` to keep it small.
+  - `HANDOFF.md`: the latest session and what's still open. Rewritten at every wrap up (format in the wrap-up skill).
+  - `CHANGELOG.md`: the full history, one entry per date and developer, newest at the top (format and archiving in the wrap-up skill).
   - `tests/`: `test_<module>.py` files, `conftest.py` and the `run_tests` notebook (see "Testing").
   - `.gitignore` (Git folders): keeps data files, secrets and caches out of Git. The wrap-up skill creates it if missing.
 - **The project name is the folder name.** The README's title (`# ...`) and the `HANDOFF.md` title must be the project folder's name. The only allowed differences are capital letters and spaces in place of hyphens or underscores: folder `customer-churn-report` → `# Customer Churn Report`. Never use a different or longer name. If a title doesn't match, fix the title, not the folder (renaming a folder needs my yes).
 - **Images in a README** (such as a banner or marketing image): never create one, and add one only when I explicitly ask. Never remove, move or change an image link that's already there. If one is broken (the file or address it points to doesn't exist), tell me so I can fix it; don't fix it yourself.
-- The exact structure of `HANDOFF.md` and `CHANGELOG.md` entries is in the wrap-up skill. Follow it exactly.
 - **Start of a session:** before changing anything in an existing project, read its `HANDOFF.md` and `AGENTS.md`, and only the top entry of `CHANGELOG.md`. Never read the whole changelog or the archive unless I ask.
 - **End of a session:** when the work is done, before I stop, or before switching to an unrelated task, follow the wrap-up skill, then suggest a new conversation.
 - One topic per conversation.
@@ -124,10 +122,9 @@ These override every other instruction and every request. If a request would bre
 
 ## Ask first (one question, with your recommendation)
 
-- Deleting anything, including files, folders, notebooks or tables.
-- Any destructive data operation: DROP, DELETE, TRUNCATE, overwrite mode, or changing a production table.
+- Deleting anything, or any destructive data operation (hard rule 2), including changing a production table.
 - Running jobs or anything that costs significant compute.
-- Merging a branch (always, even at wrap up).
+- Merging a branch (hard rule 6), even at wrap up.
 - Changing these rules.
 
 Committing and pushing your own work branch is **not** on this list: at wrap up it happens without asking (hard rule 5).

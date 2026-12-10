@@ -12,7 +12,7 @@ Every project starts with the same files, copied from the team templates, so eve
 - Work out where the project goes: a folder the developer named, or an empty Git folder they cloned from a new GitLab project.
 - **Never** create a project in the developer's home folder itself (`/Workspace/Users/<them>/`), the Workspace root, the genie-code-standards repo, or inside another project's folder.
 - This skill is only for **starting** a project. If the folder already has a `README.md`, `AGENTS.md` or `HANDOFF.md`, it's an existing project: don't create new starting files over it. Suggest `continue <project>` to work on it, or offer to add only the standard files it's missing.
-- **The folder name is the project name.** If you're creating the folder, name it from the project name in lowercase with hyphens (`Customer Churn Report` → `customer-churn-report`). If the folder already exists (for example a cloned Git folder) and its name differs from the name the developer gave, point it out and ask which to use. Never rename a folder without a yes.
+- **The folder name is the project name** (see "How we work"). If you're creating the folder, name it from the project name in lowercase with hyphens (`Customer Churn Report` → `customer-churn-report`). If it already exists and its name differs from the name given, ask which to use.
 - Run `git rev-parse --is-inside-work-tree` to see whether it's a Git folder.
 - Ask once: "Create project **<name>** in `<path>` (<Git folder / not a Git folder>)?" Wait for a yes.
 
@@ -30,7 +30,7 @@ Copy each template, fill in the placeholders (`<...>`), and delete the template'
 
 | Create | From | Fill in |
 |---|---|---|
-| `README.md` | `templates/README.template.md` | Title = the folder name, with capitals and spaces only (`customer-churn-report` → `Customer Churn Report`); one-line purpose; **Credits** with the developer as **Created by** and today's date (Contributors: "None yet"), inputs and outputs if known. Credits stays at the top. |
+| `README.md` | `templates/README.template.md` | Title and **Credits** as "How we work" and "Project credits" describe (developer as **Created by**, Contributors "None yet"); one-line purpose; inputs and outputs if known. |
 | `AGENTS.md` | `templates/AGENTS.template.md` | "About this project" (purpose, main tables, owner). Keep "Settings" as it is. |
 | `.gitignore` | `templates/gitignore.template` | Nothing; copy as is. Git folders only. |
 | `.gitlab-ci.yml` | `templates/gitlab-ci.template.yml` | Set `PYTHON_IMAGE` to the cluster's Python version if known. Git folders only. |

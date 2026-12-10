@@ -413,8 +413,8 @@ pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
 <section class="slide alt" id="compare" data-t="Before and after">
 <div class="in">
 <h2>Before and after</h2>
-<div class="seg" role="group" aria-label="Show"><button id="v-today" aria-pressed="true">Today</button><button id="v-after" aria-pressed="false">With the standards</button><button id="v-both" aria-pressed="false">Side by side</button></div>
-<table class="stack only-today" id="cmp">
+<div class="seg" role="group" aria-label="Show"><button id="v-today" aria-pressed="false">Today</button><button id="v-after" aria-pressed="false">With the standards</button><button id="v-both" aria-pressed="true">Side by side</button></div>
+<table class="stack" id="cmp">
 <thead><tr><th></th><th>Today</th><th>With Genie Code Standards</th></tr></thead>
 <tbody>
 <tr><td>Who writes the docs</td><td class="bad">You, if there's time left</td><td class="good">Genie Code, automatically, every session</td></tr>
@@ -512,7 +512,6 @@ _Questions about these rules? Contact the people below._
    - It writes a short instructions block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
    - Nothing is copied, so after a new version you only update that folder (a pull, if it's a Git folder).
    - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
-   - To preview first, set the `dry_run` widget to `true`.
    - **If the rules ever stop loading** (for example after your `.assistant` folder was changed): pull a fresh copy of the folder and say `read this folder to get your instructions`.
 3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `brief:`, `go`, `wrap up` and the others.
 4. **Start projects with Genie Code:** say `new project &lt;name&gt;`. It confirms the folder, then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
@@ -1008,7 +1007,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); deck.scrollTo({left: i * deck.clientWidth}); };
   const resets = {
     "how-it-works": () => { show(""); stops.forEach(b => b.classList.remove("seen")); },
-    "compare": () => setView("v-today"),
+    "compare": () => setView("v-both"),
     "who-writes-it": () => play(),
     "handover": () => document.querySelector(".peek")?.classList.remove("seen")
   };

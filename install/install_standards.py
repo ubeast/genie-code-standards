@@ -20,16 +20,14 @@
 # MAGIC      from your email if the account has none). If it comes out wrong, type the right one in the name widgets and run again.
 # MAGIC   4. Records the installed version, so Genie Code can tell you when the block is out of date.
 # MAGIC
-# MAGIC   It also removes skill copies left in `/Workspace/Users/<you>/.assistant/skills/` by older versions (only ones
-# MAGIC   named like this repo's skills). If the rules ever stop loading, pull this folder and say
+# MAGIC   If the rules ever stop loading, pull this folder and say
 # MAGIC   `read this folder to get your instructions`; Genie Code then runs this notebook again and repairs the block.
 # MAGIC
 # MAGIC **Inputs:** this repo, cloned as a Git folder. **Outputs:** the files above. Nothing else is changed.
 # MAGIC
 # MAGIC **How to run:** open this notebook from inside the cloned repo, choose a mode and click **Run all**. After the
 # MAGIC maintainer publishes a new version, Genie Code pulls this Git folder and re-runs **install** for you at the
-# MAGIC start of a session; you can also pull and run **install** yourself. Set `dry_run` to `true` to see what install would
-# MAGIC change without writing anything.
+# MAGIC start of a session; you can also pull and run **install** yourself.
 # MAGIC
 # MAGIC The logic lives in `standards_lib.py` next to this notebook (tested in `tests/test_standards_lib.py`).
 
@@ -37,14 +35,10 @@
 
 # Parameters. Widgets rather than hardcoded values, so each person can choose without editing the code.
 dbutils.widgets.dropdown("mode", "install", ["install", "check"], "Mode")
-dbutils.widgets.dropdown("dry_run", "false", ["true", "false"], "Dry run (install mode: show changes only)")
-dbutils.widgets.dropdown("remove_old_skills", "true", ["true", "false"], "Remove old skill copies")
 dbutils.widgets.text("first_name", "", "First name (blank = from your account)")
 dbutils.widgets.text("full_name", "", "Full name (blank = from your account)")
 
 MODE: str = dbutils.widgets.get("mode")
-DRY_RUN: bool = dbutils.widgets.get("dry_run") == "true"
-REMOVE_OLD_SKILLS: bool = dbutils.widgets.get("remove_old_skills") == "true"
 FIRST_NAME_OVERRIDE: str = dbutils.widgets.get("first_name")
 FULL_NAME_OVERRIDE: str = dbutils.widgets.get("full_name")
 
@@ -85,15 +79,13 @@ else:
         email, FIRST_NAME_OVERRIDE, FULL_NAME_OVERRIDE, lib.account_display_name()
     )
     print(f'Name: "{full_name}" (first name "{first_name}"). If wrong, fix it in the name widgets and run again.')
-    print(f"Installing version {here}. Dry run: {DRY_RUN}\n")
+    print(f"Installing version {here}.\n")
 
     latest: str | None = lib.latest_version(repo_root, branch)
     if latest is not None and lib.is_newer(latest, here):
         print(f"Note: GitLab has a newer version ({latest}). Pull this Git folder first, then run again.\n")
 
     block: str = lib.render_instructions_block(repo_root, here, branch, first_name, full_name)
-    print(lib.install_instructions(home, block, DRY_RUN))
-    if REMOVE_OLD_SKILLS:
-        print("\n".join(lib.remove_copied_skills(repo_root, home, DRY_RUN)))
+    print(lib.install_instructions(home, block))
 
     print("\nDone. Start a new Genie Code conversation to pick up the changes (Agent mode).")

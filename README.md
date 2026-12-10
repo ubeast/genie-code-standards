@@ -21,7 +21,6 @@ _Questions about these rules? Contact the people below._
    - It writes a short instructions block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
    - Nothing is copied, so after a new version you only pull that folder.
    - Your name comes from your Databricks account (or is worked out from your email if the account has none). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
-   - To preview first, set the `dry_run` widget to `true`.
    - **If the rules ever stop loading** (for example after your `.assistant` folder was changed): pull a fresh copy of the folder and say `read this folder to get your instructions`.
 3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `new project`, `continue`, `wrap up` and the others.
 4. **Start projects with Genie Code:** say `new project <name>`. It confirms the folder, then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
@@ -147,7 +146,7 @@ Each file does one job, and no file is a copy of another, so a change is made in
 
 Run the tests with `pytest tests`; no Spark needed.
 
-### For people: read, never run (7 files)
+### For people: read, never run (8 files)
 
 | File | What it does |
 |---|---|
@@ -156,6 +155,7 @@ Run the tests with `pytest tests`; no Spark needed.
 | [`docs/index.html`](https://ubeast.github.io/genie-code-standards/) | The slide deck: what this does and why. Start here if you're new. It holds a fixed snapshot of this repo's README, HANDOFF and CHANGELOG as examples, so it works offline; the snapshot is never refreshed. GitHub's file view shows only its source; the link opens it. Offline, open it in a browser, or in a Databricks notebook cell run `displayHTML(open("<path to repo>/docs/index.html").read())`. |
 | `docs/social-preview.gif` | The picture at the top of this README and in link previews of the slides. The repo's own link preview is uploaded separately in GitHub Settings → Social preview. |
 | `docs/gitlab-setup.md` | Step-by-step GitLab and Databricks settings that enforce the rules. |
+| `docs/questions-and-answers.md` | Questions asked while building this playbook, with the answer or decision. |
 | `HANDOFF.md` | Where this repo stands, what's next, decisions needed. |
 | `CHANGELOG.md` | History of rule changes, newest first. |
 

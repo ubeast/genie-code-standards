@@ -7,11 +7,11 @@ description: Resume work on an existing project from its HANDOFF.md without the 
 
 ## 1. Find the project
 
-Use the project the developer named, or the folder of the open notebook. If it's unclear which project they mean, ask one question. Confirm the folder in one line before any change (hard rule 12): "Working in `<path>` (<Git folder on branch X / not a Git folder>). OK?"
+Use the project the developer named, or the folder of the open notebook. If it's unclear which project they mean, ask one question. Set the project folder as the "Project folder" section describes (hard rule 12).
 
 ## 2. Get the latest code (Git folders only)
 
-If `git rev-parse --is-inside-work-tree` succeeds: run `git status -sb` and `git fetch --prune origin`, and note whether the copy is **up to date or behind** (by how many commits, and who made the latest change). Do the "Branch cleanup" from the Git rules, then pull the current branch. If the work branch is behind the default branch, offer once to bring it up to date (see "Is my copy current?" in the Git rules). If you're on the default branch, create a properly named work branch before the first change. Skip this step if the folder isn't a Git folder.
+If it's a Git folder, follow the Git rules: "Is my copy current?" (tell the developer in one line), "Branch cleanup", then pull the current branch, and on the default branch create a work branch before the first change. Skip this step if the folder isn't a Git folder.
 
 ## 3. Read, then check
 
