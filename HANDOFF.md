@@ -1,9 +1,10 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-07 by Michael Schertz · **Branch:** `main` (everything merged; no open branches or pull requests)
+**Last updated:** 2026-12-09 by Michael Schertz · **Branch:** `refactor/assistant-instructions-template` · **Merge:** not requested yet
 
 ## Done this session
 
+- Moved `instructions/pointer-block.md` to `templates/assistant_instructions.template.md` and renamed "pointer block" to "instructions block" everywhere except old changelog entries (2.2.2). Tests and lint pass.
 - The start command now has Genie Code run `setup/install_standards`; the README makes it the install step (2.2.1).
 - The developer's name comes from their Databricks account, with the email as fallback; no confirmation step (2.2.1). Not yet tried in Databricks.
 - Checks: `pytest tests` passes locally.

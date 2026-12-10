@@ -2,6 +2,14 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
+## 2026-12-09 · Michael Schertz · 2.2.2
+
+- **Branches:** refactor/assistant-instructions-template
+- **Done:** Moved `instructions/pointer-block.md` to `templates/assistant_instructions.template.md` and renamed "pointer block" to "instructions block" in the code, tests and docs.
+- **Why:** Only the setup script reads this file, and it fills it in and copies it to each developer's `.assistant_instructions.md`. So it belongs with the other copied templates and is named after the file it makes. `instructions/` now holds only what Genie Code reads.
+- **Decisions:** Old changelog entries keep the old name, as history.
+- **Files:** `templates/assistant_instructions.template.md`, `setup/`, `tests/`, `README.md`, `START_HERE.md`, `AGENTS.md`, `docs/index.html`, `VERSION`
+
 ## 2026-12-07 · Michael Schertz · 2.2.1
 
 - **Branches:** fix/genie-runs-setup
