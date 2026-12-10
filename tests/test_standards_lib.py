@@ -65,6 +65,17 @@ def test_resolve_names_first_override_keeps_surname() -> None:
     assert lib.resolve_names("jane.doe@company.com", "Janet", "") == ("Janet", "Janet Doe")
 
 
+def test_resolve_names_never_returns_all_caps_names() -> None:
+    assert lib.resolve_names("x@company.com", "", "", "MICHAEL SCHERTZ") == ("Michael", "Michael Schertz")
+    assert lib.resolve_names("x@company.com", "MICHAEL", "MICHAEL SCHERTZ") == ("Michael", "Michael Schertz")
+    assert lib.resolve_names("x@company.com", "", "", "SCHERTZ, MICHAEL") == ("Michael", "Michael Schertz")
+
+
+def test_proper_case_leaves_mixed_case_and_handles_hyphens_and_apostrophes() -> None:
+    assert lib.proper_case("Jane McDonald") == "Jane McDonald"
+    assert lib.proper_case("ANNE-MARIE O'BRIEN") == "Anne-Marie O'Brien"
+
+
 def test_resolve_names_full_override_wins_and_is_trimmed() -> None:
     assert lib.resolve_names("jdoe@company.com", " Jane ", " Jane Doe ") == ("Jane", "Jane Doe")
 
@@ -157,9 +168,10 @@ def test_hard_rules_section_fails_clearly_when_missing() -> None:
         lib.hard_rules_section("# Rules\n\n## Testing\n")
 
 
-def test_real_instructions_have_thirteen_hard_rules() -> None:
+def test_real_instructions_number_their_hard_rules_without_gaps() -> None:
     rules: str = lib.hard_rules_section((REAL_REPO / lib.REPO_INSTRUCTIONS).read_text(encoding="utf-8"))
-    assert re.findall(r"^(\d+)\. ", rules, flags=re.M) == [str(n) for n in range(1, 14)]
+    numbers: list[str] = re.findall(r"^(\d+)\. ", rules, flags=re.M)
+    assert numbers == [str(n) for n in range(1, len(numbers) + 1)]
 
 
 def test_render_fills_every_placeholder(tmp_path: Path) -> None:

@@ -71,7 +71,7 @@ Projects don't have version numbers; "current" means your copy matches GitLab. A
 
 ## Project folder
 
-Genie Code always confirms which folder it's working in before changing any file ("Working in `<path>`. OK?"), and never creates project files in your home folder, the Workspace root or this rules repo. Reviewing code and making decisions needs no folder. When you then point Genie Code at a project, those decisions are recorded in that project's handoff and changelog at wrap up.
+Genie Code works in the folder you name ("we are working in `<folder>`") for the whole conversation, keeps every new file inside it, and never creates project files in your home folder or the Workspace root. It confirms the folder with you only when it had to guess. Reviewing code and making decisions needs no folder. When you then point Genie Code at a project, those decisions are recorded in that project's handoff and changelog at wrap up.
 
 ## Where to look in every project
 

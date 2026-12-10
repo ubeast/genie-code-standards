@@ -251,7 +251,7 @@ pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
 <div>
 <h3 style="color:#fff;margin-bottom:10px">What's in the playbook</h3>
 <ul class="kit">
-<li><b>Rules</b><span>13 hard rules plus coding standards, loaded into every developer's Genie Code.</span></li>
+<li><b>Rules</b><span>14 hard rules plus coding standards, loaded into every developer's Genie Code.</span></li>
 <li><b>Skills</b><span>Step-by-step routines Genie Code runs on a phrase: new project, wrap up, continue.</span></li>
 <li><b>Templates</b><span>The standard files every project starts with: README, handoff, changelog, tests, pipeline.</span></li>
 <li><b>Installer</b><span>Open the folder in a Genie Code chat and it installs itself, once per developer: about five minutes, never repeated daily.</span></li>
@@ -394,7 +394,7 @@ pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
 <div class="in two">
 <div>
 <h2>Standards that hold, even on a busy day</h2>
-<p>Thirteen hard rules override everything else Genie Code is asked to do. If a request would break one, it names the rule and asks instead.</p>
+<p>Fourteen hard rules override everything else Genie Code is asked to do. If a request would break one, it names the rule and asks instead.</p>
 <p>GitLab backs them up: <code>main</code> is protected, merge requests need a review, and a pipeline checks every one for secrets, failing tests, missing type hints, saved notebook outputs and a missing changelog entry.</p>
 </div>
 <ul class="rules">
@@ -553,7 +553,7 @@ Projects don't have version numbers; "current" means your copy matches GitLab. A
 
 ## Project folder
 
-Genie Code always confirms which folder it's working in before changing any file ("Working in `&lt;path&gt;`. OK?"), and never creates project files in your home folder, the Workspace root or this rules repo. Reviewing code and making decisions needs no folder. When you then point Genie Code at a project, those decisions are recorded in that project's handoff and changelog at wrap up.
+Genie Code works in the folder you name ("we are working in `&lt;folder&gt;`") for the whole conversation, keeps every new file inside it, and never creates project files in your home folder or the Workspace root. It confirms the folder with you only when it had to guess. Reviewing code and making decisions needs no folder. When you then point Genie Code at a project, those decisions are recorded in that project's handoff and changelog at wrap up.
 
 ## Where to look in every project
 

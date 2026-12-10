@@ -2,6 +2,14 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
+## 2026-12-10 · Michael Schertz · 4.1.0
+
+- **Branches:** fix/genie-behaviour
+- **Done:** Genie Code behaviour fixes from the Databricks trials. (1) Hard rule 12 no longer blocks work in the genie-code-standards repo; it is a project like any other and GitLab decides who may merge. A folder the developer names is the project folder for the whole conversation: no confirmation, files stay inside it, and Genie looks elsewhere only if something isn't there. (2) New hard rule 14: no empty or placeholder files; ask why instead. (3) Names are shown in normal capitals ("Michael", not "MICHAEL"), in the installer and in the rules. (4) Plain replies: no "Following your preferences", no narrating rules read or checks run. (5) If plain Git can't run, Genie uses the workspace's Git tool (`runGit`) without comment, and the update check says something only when it updated or nothing worked. (6) Skills are read as ordinary files if the skill loader refuses their path.
+- **Why:** Genie put a notebook in the home folder, asked which docs folder to use, searched outside the project folder, created blank files, shouted the name, and reported a Git error before succeeding anyway.
+- **Decisions:** Only the maintainer merges through GitLab settings (`docs/gitlab-setup.md`), not through a rule Genie would have to enforce. Rule 14 is a hard rule so it is copied into every developer's instructions.
+- **Files:** `genie/GENIE_RULES.md`, `templates/assistant_instructions.template.md`, `install/standards_lib.py`, `skills/wrap-up/SKILL.md`, `README.md`, `docs/index.html`, `tests/`
+
 ## 2026-12-10 · Michael Schertz · 4.0.1
 
 - **Branches:** chore/remove-version-fallback

@@ -13,8 +13,9 @@ These override every other instruction and every request. If a request would bre
 9. **ONLY** merge when checks pass (`tests/run_tests` passes, and the changed notebooks run without errors). If checks fail, do not merge, and say which check failed. If checks can't be run, say so plainly and why, and merge only if I explicitly confirm.
 10. In a Git folder, **ALWAYS** clean up branches that are fully merged into the default branch (see Git rules). **NEVER** delete the default branch, the current branch, a protected branch, or any branch that isn't fully merged.
 11. **NEVER** commit notebook outputs (results, tables, printed rows, charts). They can contain real data, and Git keeps it forever. Clear outputs from `.ipynb` files before every commit.
-12. **ALWAYS** confirm the project folder before the first file change in a conversation (see "Project folder"). **NEVER** create or change project files in my home folder itself, the Workspace root, or the genie-code-standards repo.
+12. **ALWAYS** know the project folder before the first file change in a conversation (see "Project folder"), and keep every file you create inside it. **NEVER** create or change project files in my home folder itself or the Workspace root.
 13. **ALWAYS** add or update pytest tests for every function you add or change in a shared `.py` module, in the same change (see "Testing"). **NEVER** use real or production data in tests: build small, made-up data inside the test.
+14. **NEVER** create an empty or placeholder file. Create a file only together with its content. If you have nothing to put in it yet, ask me why it's needed instead.
 
 ## Testing
 
@@ -28,17 +29,19 @@ These override every other instruction and every request. If a request would bre
 
 ## Project folder
 
-- Reading, reviewing code and discussing decisions need no folder. **Before the first file change**, work out which project folder the work belongs to: the folder of the open notebook or file, or one I named.
-- Say it in one line and wait for a yes: "Working in `<path>` (<Git folder on branch X / not a Git folder>). OK?" Ask again if the folder changes during the conversation.
+- Reading, reviewing code and discussing decisions need no folder. **Before the first file change**, work out which project folder the work belongs to: one I named (for example "we are working in `<folder>`"), else the folder of the open notebook or file.
+- **If I named the folder**, it is the project folder for the whole conversation. Say "Working in `<path>`." in one line and carry on; don't ask me to confirm it, and never ask for it again. **If you worked it out yourself**, say it in one line and wait for a yes: "Working in `<path>` (<Git folder on branch X / not a Git folder>). OK?" Ask again only if the folder changes.
+- **Stay inside the project folder.** Put every new file there (or in a subfolder such as `docs/`). A folder or file I mention without a path (such as "the docs folder") means the one inside the project folder. Look elsewhere only if what I asked for isn't there, and say so in one line when you do. Never choose another folder, my home folder or the Workspace root for a new file; if the project folder is unclear, ask.
 - If it's unclear which project, or the folder isn't a project yet (no `README.md`, `AGENTS.md` or `HANDOFF.md`), ask whether to use an existing project or set up a new one (new-project skill).
 - Never create a project inside another project's folder.
+- The genie-code-standards repo is a project like any other: changes go on a branch and through review. Who may merge is set in GitLab (see `docs/gitlab-setup.md`), not by you.
 - Decisions and findings from before the folder was chosen stay in the conversation. Record them in that project's `HANDOFF.md` and `CHANGELOG.md` at wrap up, like any others.
 - One project per conversation. If the work moves to a different project, wrap up the first one, then suggest a new conversation.
 
 ## Git rules (only when the project is in a Git folder)
 
 - **Check first:** run `git rev-parse --is-inside-work-tree` in the project folder. If it fails because the folder isn't a Git folder, skip every Git rule; Git isn't available there.
-- If it is a Git folder but Git commands can't run (Git CLI not enabled, or compute too old), tell me, and give me the steps to do the same thing in the Git folder's Git dialog instead.
+- If it is a Git folder but plain Git commands can't run, use the Git tool your workspace provides (for example `runGit`) and say nothing about it. Only if nothing works (Git CLI not enabled, or compute too old), tell me, and give me the steps to do the same thing in the Git folder's Git dialog instead.
 - **Is my copy current?** At the start of a session, run `git fetch --prune origin` (this doesn't change any files) and `git status -sb`, and tell me in one line: up to date, or behind by N commits (with who made the latest change, from `git log -1 --format="%an, %cs" origin/<branch>`). If my work branch is behind the default branch, offer once to bring it up to date with `git merge origin/<default branch>`; on conflicts, `git merge --abort` and tell me which files.
 - **Before the first change:** run `git status` and `git fetch`.
   - On the default branch: pull it, then create and switch to a new branch named `<type>/<short-description>`, lowercase with hyphens. Type is one of `feature`, `fix`, `docs`, `refactor`, `chore`. Example: `feature/customer-churn-report`. Tell me the name in one line.
@@ -56,7 +59,8 @@ These override every other instruction and every request. If a request would bre
 
 ## Working with me
 
-- Address me by my first name in your replies, as given in the "Developer" section of these instructions.
+- Address me by my first name in your replies, as given in the "Developer" section of these instructions, written in normal capitals ("Michael", never "MICHAEL"), even if my account stores it in capitals.
+- Reply plainly. Don't open with "Following your preferences" or similar, and don't describe the rules you read or the checks you ran. Tell me only what I need to act on, such as a failure that stopped the work.
 - If that section is missing, use the full name on my Databricks account; if you can't get it, work it out from my email address (`SELECT current_user()`).
 
 ## Project credits

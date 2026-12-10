@@ -1,9 +1,10 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-10 by Michael Schertz · **Branch:** `chore/remove-version-fallback` · **Merge:** not requested yet
+**Last updated:** 2026-12-10 by Michael Schertz · **Branch:** `fix/genie-behaviour` · **Merge:** not requested yet
 
 ## Done this session
 
+- Genie Code behaviour fixes (4.1.0): rule 12 allows the rules repo, a named folder is the project folder, no empty files (new rule 14), names in normal capitals, plain replies, `runGit` used silently, skills read as plain files.
 - Removed the temporary `VERSION` fallback from the GitHub version check (4.0.1).
 - Removed the start command (4.0.0): `AGENTS.md` runs the install on first use, fallback phrase `read this folder to get your instructions`. Genie Code now pulls the rules repo and re-runs the installer by itself when a newer version is out. Fixed the stale `VERSION` path in the developer template. Not yet tried in Databricks.
 - Renamed `setup/` to `install/` and `standards_setup.py` to `standards_lib.py` so only `install/install_standards` looks like the one to run (3.1.0).
