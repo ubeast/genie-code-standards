@@ -113,10 +113,28 @@ def test_python_templates_compile(tmp_path: Path) -> None:
         py_compile.compile(str(path), cfile=str(tmp_path / f"{path.stem}.pyc"), doraise=True)
 
 
-def test_start_command_is_the_same_everywhere() -> None:
-    phrase: str = "genie read the development instructions"
-    for name in ("genie/START_HERE.md", "templates/assistant_instructions.template.md", "README.md", "install/standards_lib.py"):
-        assert phrase in (REPO_ROOT / name).read_text(encoding="utf-8"), f"{name} doesn't use the start command"
+def test_fallback_phrase_is_the_same_everywhere() -> None:
+    """The one phrase a developer says when the rules stop loading must read the same wherever it is given."""
+    phrase: str = "read this folder to get your instructions"
+    for name in ("AGENTS.md", "genie/START_HERE.md", "templates/assistant_instructions.template.md", "README.md"):
+        assert phrase in (REPO_ROOT / name).read_text(encoding="utf-8"), f"{name} doesn't give the phrase '{phrase}'"
+
+
+def test_start_command_is_gone() -> None:
+    """The saved start command was replaced by the AGENTS.md install check; nothing should still ask for it."""
+    for path in tracked_text_files():
+        if path.name in ("CHANGELOG.md", "HANDOFF.md", "test_rules_consistency.py") or path.suffix == ".html":
+            continue  # history, this test itself, and the deck (it embeds the changelog)
+        assert "start command" not in path.read_text(encoding="utf-8").lower(), f"{path.name} still mentions the start command"
+
+
+def test_instructions_template_names_only_real_paths() -> None:
+    """Genie follows these paths literally, so a moved file must not leave a stale path behind."""
+    text: str = (REPO_ROOT / "templates" / "assistant_instructions.template.md").read_text(encoding="utf-8")
+    for relative in re.findall(r"\{repo\}/([\w./-]+)", text):
+        found: bool = (REPO_ROOT / relative).exists() or (REPO_ROOT / f"{relative}.py").exists()
+        assert found, f"The instructions template names a missing path: {relative}"
+    assert ":genie/VERSION" in text, "The update check must read genie/VERSION from the remote branch"
 
 
 def test_no_personal_data_or_secrets() -> None:
