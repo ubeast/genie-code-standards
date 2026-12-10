@@ -2,11 +2,11 @@
 
 A developer sent you here with the start command: `genie read the development instructions: <path to this file>`. That command is their yes to every step below. Do the steps in order, then report.
 
-The rules repo is the folder holding this file. Below, `<repo>` means its full path.
+The rules repo is the folder above the `genie/` folder that holds this file. Below, `<repo>` means its full path.
 
 ## 1. Load the rules
 
-Read `<repo>/instructions/genie-instructions.md` and follow it for the rest of this conversation.
+Read `<repo>/genie/GENIE_RULES.md` and follow it for the rest of this conversation.
 
 ## 2. Run the setup notebook
 

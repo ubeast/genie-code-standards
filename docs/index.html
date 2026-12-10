@@ -513,7 +513,7 @@ _Questions about these rules? Contact the people below._
    - Nothing is copied, so after a new version you only update that folder (a pull, if it's a Git folder).
    - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
    - To preview first, set the `dry_run` widget to `true`.
-   - **Save the start command it prints**: `genie read the development instructions: /Workspace/Users/&lt;you&gt;/genie-code-standards/START_HERE.md`. Saying it to Genie Code loads the rules and repairs the instructions block, so it fixes things if your `.assistant` folder was changed. It also works instead of running the notebook.
+   - **Save the start command it prints**: `genie read the development instructions: /Workspace/Users/&lt;you&gt;/genie-code-standards/genie/START_HERE.md`. Saying it to Genie Code loads the rules and repairs the instructions block, so it fixes things if your `.assistant` folder was changed. It also works instead of running the notebook.
 3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `brief:`, `go`, `wrap up` and the others.
 4. **Start projects with Genie Code:** say `new project &lt;name&gt;`. It confirms the folder, then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
 
@@ -591,12 +591,12 @@ Each file does one job, and no file is a copy of another, so a change is made in
 
 | File | What it does |
 |---|---|
-| `instructions/genie-instructions.md` | The hard rules, coding rules, way of working and phrases: the one home for every team rule. Read from your genie-code-standards folder in every conversation. |
+| `genie/GENIE_RULES.md` | The hard rules, coding rules, way of working and phrases: the one home for every team rule. Read from your genie-code-standards folder in every conversation. |
 | `skills/wrap-up/SKILL.md` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. |
 | `skills/continue/SKILL.md` | Resume a project from its `HANDOFF.md`. |
 | `skills/new-project/SKILL.md` | Set up a new project with the standard files from the templates. |
 | `skills/create-package/SKILL.md` | Turn notebook code into an installable Python package. |
-| `VERSION` | The rules version. Genie Code compares it with your installed version and tells you when to update. |
+| `genie/VERSION` | The rules version. Genie Code compares it with your installed version and tells you when to update. |
 
 ### Templates: copied into each new project (6 files)
 
@@ -613,7 +613,7 @@ Each file does one job, and no file is a copy of another, so a change is made in
 
 | File | What it does |
 |---|---|
-| `START_HERE.md` | What Genie Code does when you say the start command: load the rules and repair the instructions block. |
+| `genie/START_HERE.md` | What Genie Code does when you say the start command: load the rules and repair the instructions block. |
 | `templates/assistant_instructions.template.md` | The block written into your personal instructions: where to read the rules, your name, the version and the hard rules. |
 | `setup/install_standards.py` | The setup notebook (thin: widgets and calls). |
 | `setup/standards_setup.py` | The setup notebook's logic, kept in a module so it can be tested. |
@@ -704,7 +704,7 @@ Genie Code treats the **HARD RULES** at the top of the instructions as overridin
 
 - Work on a branch and open a merge request; the maintainer reviews it. The checks (lint and `pytest tests`, with tools from `requirements-dev.txt`) must pass before merging.
 - Keep rules short and plain-English: fewer, clearer rules are followed more reliably.
-- One rule, one home: change a team rule only in `instructions/genie-instructions.md`. Skills and templates point to it rather than repeating it, so there is nothing to keep in step.
+- One rule, one home: change a team rule only in `genie/GENIE_RULES.md`. Skills and templates point to it rather than repeating it, so there is nothing to keep in step.
 - Raise `VERSION`: MAJOR (`2.0.0`) when developers must change how they work, MINOR (`1.1.0`) for new rules or skills, PATCH (`1.0.1`) for wording fixes.
 - Record it in `CHANGELOG.md`: one entry per date and person, listing the versions published that day. A second change on the same day extends that entry.
 - Optional: tag the merge commit in GitLab (`v1.1.0`) so it shows under the project's tags.

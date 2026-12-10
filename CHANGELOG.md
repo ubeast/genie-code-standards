@@ -2,6 +2,14 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
+## 2026-12-10 · Michael Schertz · 3.0.0
+
+- **Branches:** refactor/genie-folder
+- **Done:** Moved `START_HERE.md`, `VERSION` and `instructions/genie-instructions.md` into a new `genie/` folder; the rules file is now `genie/GENIE_RULES.md`. The `instructions/` folder is gone.
+- **Why:** The root mixed files for Genie Code with files for people. `genie/` now holds what Genie Code reads first. `AGENTS.md` stays at the root because Databricks looks for it there.
+- **Decisions:** MAJOR version: the start command's path changed (`genie/START_HERE.md`), so developers run the new command or clone a fresh copy. Old changelog entries keep the old paths, as history. The CI version check falls back to the old `VERSION` path for this one pull request.
+- **Files:** `genie/`, `setup/`, `tests/`, `.github/workflows/checks.yml`, `README.md`, `AGENTS.md`, `docs/index.html`
+
 ## 2026-12-09 · Michael Schertz · 2.2.2
 
 - **Branches:** refactor/assistant-instructions-template

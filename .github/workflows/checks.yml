@@ -29,7 +29,7 @@ jobs:
       - name: VERSION raised
         if: github.event_name == 'pull_request'
         run: |
-          old=$(git show "origin/${{ github.base_ref }}:VERSION")
-          new=$(cat VERSION)
+          old=$(git show "origin/${{ github.base_ref }}:genie/VERSION" 2>/dev/null || git show "origin/${{ github.base_ref }}:VERSION")
+          new=$(cat genie/VERSION)
           python -c "import sys; v = lambda s: tuple(map(int, s.split('.'))); sys.exit(v('$new'.strip()) <= v('$old'.strip()))" \
             || { echo "VERSION is $new but must be above $old. Raise it and add it to the changelog."; exit 1; }

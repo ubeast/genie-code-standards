@@ -1,9 +1,10 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-09 by Michael Schertz · **Branch:** `refactor/assistant-instructions-template` · **Merge:** not requested yet
+**Last updated:** 2026-12-10 by Michael Schertz · **Branch:** `refactor/genie-folder` · **Merge:** not requested yet
 
 ## Done this session
 
+- Moved `START_HERE.md`, `VERSION` and the rules file into `genie/` (rules file is now `genie/GENIE_RULES.md`) and removed `instructions/` (3.0.0). Developers run the new start command or clone fresh. After this merges, remove the `VERSION` fallback in `.github/workflows/checks.yml`.
 - Moved `instructions/pointer-block.md` to `templates/assistant_instructions.template.md` and renamed "pointer block" to "instructions block" everywhere except old changelog entries (2.2.2). Tests and lint pass.
 - The start command now has Genie Code run `setup/install_standards`; the README makes it the install step (2.2.1).
 - The developer's name comes from their Databricks account, with the email as fallback; no confirmation step (2.2.1). Not yet tried in Databricks.

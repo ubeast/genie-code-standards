@@ -19,7 +19,7 @@ _Questions about these rules? Contact the people below._
 1. **Clone** this repo into your own user folder in Databricks as a Git folder (Workspace → your user folder → Create → Git folder). It must be a Git folder: that's how you update (a pull) and how Genie Code checks for new versions. Your own project folders don't need to be Git folders.
 2. **Install:** in Agent mode, paste this to Genie Code, as it is:
 
-   `genie read the development instructions: genie-code-standards/START_HERE.md in my user folder`
+   `genie read the development instructions: genie-code-standards/genie/START_HERE.md in my user folder`
 
    Genie Code runs `setup/install_standards` for you. If it can't, open that notebook and click **Run all**.
    - It writes a short instructions block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
@@ -113,11 +113,11 @@ Each file does one job, and no file is a copy of another, so a change is made in
 
 | File | What it does |
 |---|---|
-| `instructions/genie-instructions.md` | The hard rules, coding rules, way of working and phrases: the one home for every team rule. Read from your genie-code-standards folder in every conversation. |
+| `genie/GENIE_RULES.md` | The hard rules, coding rules, way of working and phrases: the one home for every team rule. Read from your genie-code-standards folder in every conversation. |
 | `skills/wrap-up/SKILL.md` | End a session: handoff, changelog, credits, commit, merge, cleanup. Defines the exact `HANDOFF.md` and changelog formats. |
 | `skills/continue/SKILL.md` | Resume a project from its `HANDOFF.md`. |
 | `skills/new-project/SKILL.md` | Set up a new project with the standard files from the templates. |
-| `VERSION` | The rules version. Genie Code compares it with your installed version and tells you when to update. |
+| `genie/VERSION` | The rules version. Genie Code compares it with your installed version and tells you when to update. |
 
 ### Templates: copied into each new project (6 files)
 
@@ -134,7 +134,7 @@ Each file does one job, and no file is a copy of another, so a change is made in
 
 | File | What it does |
 |---|---|
-| `START_HERE.md` | What Genie Code does when you say the start command: load the rules and run the setup notebook. |
+| `genie/START_HERE.md` | What Genie Code does when you say the start command: load the rules and run the setup notebook. |
 | `templates/assistant_instructions.template.md` | The block written into your personal instructions: where to read the rules, your name, the version and the hard rules. |
 | `setup/install_standards.py` | The setup notebook (thin: widgets and calls). |
 | `setup/standards_setup.py` | The setup notebook's logic, kept in a module so it can be tested. |
