@@ -7,7 +7,7 @@ description: Set up a new project folder with the team's standard files (README 
 
 Every project starts with the same files, copied from the team templates, so everyone knows where to look. Do the steps in order.
 
-## 1. Confirm the folder (hard rule 12)
+## 1. Set the project folder (hard rule 12)
 
 - Work out where the project goes: a folder the developer named, or an empty Git folder they cloned from a new GitLab project.
 - **Never** create a project in the developer's home folder itself (`/Workspace/Users/<them>/`), the Workspace root, the genie-code-standards repo, or inside another project's folder.

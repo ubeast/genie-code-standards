@@ -1,27 +1,24 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-09 by Michael Schertz · **Branch:** `docs/file-table-audience` · **Merge:** not requested yet
+**Last updated:** 2026-12-09 by Michael Schertz · **Branch:** `docs/sync-after-changes` · **Merge:** not requested yet
 
 ## Done this session
 
-- The README's file list is now a folder table plus files grouped by who uses them, with "who reads it" per file, and the people and Genie files carry a "who it's for" line (4.2.1).
-- Removed repeated rules, removed dry run and the old-skill cleanup from the installer, made the deck's before and after slide open on side by side, and added `docs/questions-and-answers.md` (4.2.0).
-- Corrected the dates in the changelog and handoff to the local date, 2026-12-09 (4.1.2). They had used GitHub's UTC date.
-- Documented in `docs/gitlab-setup.md`: why squash is off, how to delete merged branches, and how to publish and tag a version (4.1.1).
-- Genie Code behaviour fixes (4.1.0): rule 12 allows the rules repo, a named folder is the project folder, no empty files (new rule 14), names in normal capitals, plain replies, `runGit` used silently, skills read as plain files.
-- Removed the temporary `VERSION` fallback from the GitHub version check (4.0.1).
-- Removed the start command (4.0.0): `AGENTS.md` runs the install on first use, fallback phrase `read this folder to get your instructions`. Genie Code now pulls the rules repo and re-runs the installer by itself when a newer version is out. Fixed the stale `VERSION` path in the developer template. Not yet tried in Databricks.
-- Renamed `setup/` to `install/` and `standards_setup.py` to `standards_lib.py` so only `install/install_standards` looks like the one to run (3.1.0).
-- Moved `START_HERE.md`, `VERSION` and the rules file into `genie/` (rules file is now `genie/GENIE_RULES.md`) and removed `instructions/` (3.0.0).
-- Moved `instructions/pointer-block.md` to `templates/assistant_instructions.template.md` and renamed "pointer block" to "instructions block" everywhere except old changelog entries (2.2.2). Tests and lint pass.
-- The start command now has Genie Code run `install/install_standards`; the README makes it the install step (2.2.1).
-- The developer's name comes from their Databricks account, with the email as fallback; no confirmation step (2.2.1). Not yet tried in Databricks.
-- Checks: `pytest tests` passes locally.
+- Moved the developer instructions template, `START_HERE.md`, `VERSION` and the rules into `templates/` and `genie/`; renamed `setup/` to `install/` (2.2.2 to 3.1.0).
+- Removed the saved start command. `AGENTS.md` runs the install on first use, with the fallback phrase `read this folder to get your instructions`. Genie Code pulls the rules repo and re-runs the installer when a newer version is out (4.0.0).
+- Genie Code behaviour fixes: rule 12 allows the rules repo, a named folder is the project folder, no empty files (rule 14), names in normal capitals, plain replies, silent `runGit`, skills read as plain files (4.1.0).
+- Removed repeated rules, dry run and the old-skill cleanup; the deck opens on side by side; added `docs/questions-and-answers.md` (4.2.0).
+- Grouped the README file list by who uses each file and added "who it's for" lines (4.2.1).
+- Brought the deck, README, new-project skill and behaviour checks in line with all of the above (4.2.2).
+- GitLab steps for squash, branch cleanup and publishing a version are in `docs/gitlab-setup.md` (4.1.1).
 
 ## Decisions made this session
 
-- Anything Genie Code reads or runs should exist once; setup logic lives only in code.
-- The README and slides are for people; the slides are samples.
+- The rules repo is a project like any other. Only the maintainer merges, set in GitLab, not by a rule.
+- The deliberate copy of the hard rules stays in each developer's instructions; every other rule has one home.
+- No dry run or old-skill cleanup: they only served installs from before 2.0.0.
+- No saved start command: a named folder starts the install, and a fresh pull plus one phrase repairs it.
+- Dates in the changelog and handoff use the developer's local date, not GitHub's UTC date.
 
 ## Still to do (in order)
 
