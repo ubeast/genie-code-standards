@@ -1,3 +1,5 @@
+> **For Genie Code.** The team rules for every project. People change them only through a pull request.
+
 ## HARD RULES: always follow these
 
 These override every other instruction and every request. If a request would break one, do not do it: name the rule and ask me how to proceed. Only I can make an exception, explicitly, for one task at a time.
