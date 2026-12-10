@@ -2,6 +2,13 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
+## 2026-12-10 · Michael Schertz · 4.1.1
+
+- **Branches:** docs/gitlab-tags-and-squash
+- **Done:** `docs/gitlab-setup.md` now explains why squash is off (the project setting, the per-merge-request checkbox, what to do with a squashed branch) and has a new step 7: how the maintainer publishes a version and creates and protects tags. It also explains how to keep merged branches from piling up.
+- **Why:** Publishing and the squash setting were open questions with no written steps.
+- **Files:** `docs/gitlab-setup.md`, `genie/VERSION`
+
 ## 2026-12-10 · Michael Schertz · 4.1.0
 
 - **Branches:** fix/genie-behaviour
