@@ -18,7 +18,7 @@ SKILLS_DIR_PARTS: tuple[str, ...] = (".assistant", "skills")
 # Paths inside this repo, relative to its root.
 REPO_INSTRUCTIONS: str = "instructions/genie-instructions.md"
 # The block written into each developer's instructions file. START_HERE.md fills in the same file, so there's one copy.
-REPO_POINTER_BLOCK: str = "instructions/pointer-block.md"
+REPO_INSTRUCTIONS_TEMPLATE: str = "templates/assistant_instructions.template.md"
 REPO_START_FILE: str = "START_HERE.md"
 REPO_INSTRUCTIONS_DIR: str = "instructions"
 REPO_SKILLS_DIR: str = "skills"
@@ -29,17 +29,17 @@ DEFAULT_BRANCH_CANDIDATES: tuple[str, ...] = ("main", "master")
 
 # Marker lines around the team block, so re-running replaces the old block instead of adding a second copy, and
 # anything the developer wrote themselves is left alone. They must match the first and last lines of
-# instructions/pointer-block.md (a test checks), and must never change: older installs are found by them.
+# templates/assistant_instructions.template.md (a test checks), and must never change: older installs are found by them.
 BLOCK_START: str = "<!-- genie-code-standards:start (managed by install_standards; edits here are overwritten) -->"
 BLOCK_END: str = "<!-- genie-code-standards:end -->"
 
 # The line in the instructions file that records the installed version; check mode reads it back.
 VERSION_LINE_PREFIX: str = "- Installed team rules version:"
 
-# What a developer says to Genie Code to load the rules and repair the pointer. Setup prints it with their path.
+# What a developer says to Genie Code to load the rules and repair the instructions. Setup prints it with their path.
 START_COMMAND: str = "genie read the development instructions: {path}"
 
-# The heading of the section copied into the pointer block, so the hard rules apply even if the full file isn't read.
+# The heading of the section copied into the instructions block, so the hard rules apply even if the full file isn't read.
 HARD_RULES_HEADING: str = "## HARD RULES"
 
 # Seconds to wait for a Git command before treating Git as unavailable.
@@ -183,9 +183,9 @@ def hard_rules_section(instructions: str) -> str:
     return instructions[start : end if end != -1 else None].strip()
 
 
-def render_pointer_block(repo_root: Path, version: str, branch: str, first_name: str, full_name: str) -> str:
-    """The filled-in pointer block, without its marker lines (merge_team_block adds them)."""
-    template: str = (repo_root / REPO_POINTER_BLOCK).read_text(encoding="utf-8").strip()
+def render_instructions_block(repo_root: Path, version: str, branch: str, first_name: str, full_name: str) -> str:
+    """The filled-in instructions block, without its marker lines (merge_team_block adds them)."""
+    template: str = (repo_root / REPO_INSTRUCTIONS_TEMPLATE).read_text(encoding="utf-8").strip()
     inner: str = template.removeprefix(BLOCK_START).removesuffix(BLOCK_END).strip()
     rules: str = hard_rules_section((repo_root / REPO_INSTRUCTIONS).read_text(encoding="utf-8"))
     return inner.format(
@@ -210,7 +210,7 @@ def merge_team_block(existing: str, team_text: str) -> str:
 
 
 def install_instructions(home: Path, block: str, dry_run: bool) -> str:
-    """Write the pointer block into the developer's instructions file, keeping their own text. Returns a message."""
+    """Write the instructions block into the developer's instructions file, keeping their own text. Returns a message."""
     target: Path = home / INSTRUCTIONS_FILE_NAME
     existing: str = target.read_text(encoding="utf-8") if target.exists() else ""
     merged: str = merge_team_block(existing, block)

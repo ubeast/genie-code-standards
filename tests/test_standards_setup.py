@@ -22,11 +22,12 @@ INSTRUCTIONS: str = "# Rules\n\n## HARD RULES: always\n\n1. NEVER do X.\n\n## Te
 
 
 def make_repo(root: Path, skills: dict[str, dict[str, str]], instructions: str = INSTRUCTIONS) -> Path:
-    """Create a fake standards repo (real pointer template, given skills as {name: {path: text}})."""
+    """Create a fake standards repo (real instructions template, given skills as {name: {path: text}})."""
     (root / setup.REPO_INSTRUCTIONS_DIR).mkdir(parents=True)
     (root / setup.REPO_INSTRUCTIONS).write_text(instructions, encoding="utf-8")
-    (root / setup.REPO_POINTER_BLOCK).write_text(
-        (REAL_REPO / setup.REPO_POINTER_BLOCK).read_text(encoding="utf-8"), encoding="utf-8"
+    (root / setup.REPO_INSTRUCTIONS_TEMPLATE).parent.mkdir(parents=True, exist_ok=True)
+    (root / setup.REPO_INSTRUCTIONS_TEMPLATE).write_text(
+        (REAL_REPO / setup.REPO_INSTRUCTIONS_TEMPLATE).read_text(encoding="utf-8"), encoding="utf-8"
     )
     (root / setup.REPO_VERSION_FILE).write_text("1.2.3\n", encoding="utf-8")
     for name, files in skills.items():
@@ -79,7 +80,7 @@ def test_is_newer_compares_numbers_not_text() -> None:
 
 def test_installed_version_reads_back_what_install_writes(tmp_path: Path) -> None:
     repo: Path = make_repo(tmp_path / "repo", {})
-    block: str = setup.render_pointer_block(repo, "1.2.3", "main", "Jane", "Jane Doe")
+    block: str = setup.render_instructions_block(repo, "1.2.3", "main", "Jane", "Jane Doe")
     setup.install_instructions(tmp_path / "home", block, dry_run=False)
     assert setup.installed_version(tmp_path / "home") == "1.2.3"
 
@@ -138,11 +139,11 @@ def test_merge_into_empty_file_has_no_leading_blank_lines() -> None:
     assert setup.merge_team_block("", "TEAM").startswith(setup.BLOCK_START)
 
 
-# --- the pointer block ---------------------------------------------------------------------------------------------
+# --- the instructions block ---------------------------------------------------------------------------------------------
 
 
-def test_pointer_template_starts_and_ends_with_the_markers() -> None:
-    template: str = (REAL_REPO / setup.REPO_POINTER_BLOCK).read_text(encoding="utf-8").strip()
+def test_instructions_template_starts_and_ends_with_the_markers() -> None:
+    template: str = (REAL_REPO / setup.REPO_INSTRUCTIONS_TEMPLATE).read_text(encoding="utf-8").strip()
     assert template.startswith(setup.BLOCK_START)
     assert template.endswith(setup.BLOCK_END)
 
@@ -163,7 +164,7 @@ def test_real_instructions_have_thirteen_hard_rules() -> None:
 
 def test_render_fills_every_placeholder(tmp_path: Path) -> None:
     repo: Path = make_repo(tmp_path / "repo", {})
-    block: str = setup.render_pointer_block(repo, "1.2.3", "main", "Jane", "Jane Doe")
+    block: str = setup.render_instructions_block(repo, "1.2.3", "main", "Jane", "Jane Doe")
     assert "{" not in block and "}" not in block
     assert f"`{repo}/instructions/genie-instructions.md`" in block
     assert "1. NEVER do X." in block

@@ -8,9 +8,9 @@
 # MAGIC **Modes** (the `mode` widget):
 # MAGIC - **check:** shows the version you have installed and the latest version in GitLab. Changes nothing, and doesn't
 # MAGIC   pull. Use this any time you want to know whether you're up to date.
-# MAGIC - **install:** writes a short pointer block into your personal Genie Code instructions file,
+# MAGIC - **install:** writes a short instructions block into your personal Genie Code instructions file,
 # MAGIC   `/Workspace/Users/<you>/.assistant_instructions.md`, between two marker lines. Anything you wrote yourself
-# MAGIC   outside the markers is kept. The block (template: `instructions/pointer-block.md`):
+# MAGIC   outside the markers is kept. The block (template: `templates/assistant_instructions.template.md`):
 # MAGIC   1. Tells Genie Code to read the full rules and skills from this Git folder in every conversation, so after a
 # MAGIC      new version you only pull this folder.
 # MAGIC   2. Holds a copy of the hard rules, so they apply even if Genie Code skips reading the file.
@@ -89,7 +89,7 @@ else:
     if latest is not None and setup.is_newer(latest, here):
         print(f"Note: GitLab has a newer version ({latest}). Pull this Git folder first, then run again.\n")
 
-    block: str = setup.render_pointer_block(repo_root, here, branch, first_name, full_name)
+    block: str = setup.render_instructions_block(repo_root, here, branch, first_name, full_name)
     print(setup.install_instructions(home, block, DRY_RUN))
     if REMOVE_OLD_SKILLS:
         print("\n".join(setup.remove_copied_skills(repo_root, home, DRY_RUN)))

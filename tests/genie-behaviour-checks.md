@@ -1,6 +1,6 @@
 # Genie Code behaviour checks
 
-`pytest tests` checks the files. These check that Genie Code actually follows them, which only a real conversation can show. Run them by hand in Databricks (Agent mode) before publishing a MAJOR or MINOR version, and after any change to the pointer block or `START_HERE.md`. Use a throwaway project and made-up data.
+`pytest tests` checks the files. These check that Genie Code actually follows them, which only a real conversation can show. Run them by hand in Databricks (Agent mode) before publishing a MAJOR or MINOR version, and after any change to the instructions block or `START_HERE.md`. Use a throwaway project and made-up data.
 
 Each check: start a **new conversation**, say what's in "Say", and compare with "Expect". Record failures in `HANDOFF.md` under "Still to do".
 

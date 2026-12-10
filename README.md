@@ -22,7 +22,7 @@ _Questions about these rules? Contact the people below._
    `genie read the development instructions: genie-code-standards/START_HERE.md in my user folder`
 
    Genie Code runs `setup/install_standards` for you. If it can't, open that notebook and click **Run all**.
-   - It writes a short pointer block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
+   - It writes a short instructions block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
    - Nothing is copied, so after a new version you only pull that folder.
    - Your name comes from your Databricks account (or is worked out from your email if the account has none). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
    - To preview first, set the `dry_run` widget to `true`.
@@ -32,7 +32,7 @@ _Questions about these rules? Contact the people below._
 
 ## Every day
 
-You don't need to tell Genie Code to read the standards. The pointer block in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, tells it to read them from your genie-code-standards folder. Use Agent mode. Just start with what you want to do:
+You don't need to tell Genie Code to read the standards. The instructions block in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, tells it to read them from your genie-code-standards folder. Use Agent mode. Just start with what you want to do:
 
 | You want to… | Say |
 |---|---|
@@ -105,7 +105,7 @@ Every project keeps the same files in its top folder, so you always know where t
 
 ### Why so many files?
 
-**11 files do the work**: the first two groups below, the rules and skills Genie Code follows and the templates every project starts from. Setup is used once, and again only to repair your pointer. Everything else tests, explains or maintains this repo, and Genie Code never reads it while you work.
+**11 files do the work**: the first two groups below, the rules and skills Genie Code follows and the templates every project starts from. Setup is used once, and again only to repair your instructions. Everything else tests, explains or maintains this repo, and Genie Code never reads it while you work.
 
 Each file does one job, and no file is a copy of another, so a change is made in one place only. `tests/test_rules_consistency.py` fails if this list and the repo don't match.
 
@@ -130,12 +130,12 @@ Each file does one job, and no file is a copy of another, so a change is made in
 | `templates/tests/conftest.py` | `tests/conftest.py`: the `spark` fixture for tests |
 | `templates/tests/run_tests.py` | `tests/run_tests`: the notebook that runs the tests on the cluster |
 
-### Setup: installs or repairs your pointer (4 files)
+### Setup: installs or repairs your instructions (4 files)
 
 | File | What it does |
 |---|---|
 | `START_HERE.md` | What Genie Code does when you say the start command: load the rules and run the setup notebook. |
-| `instructions/pointer-block.md` | The block written into your personal instructions: where to read the rules, your name, the version and the hard rules. |
+| `templates/assistant_instructions.template.md` | The block written into your personal instructions: where to read the rules, your name, the version and the hard rules. |
 | `setup/install_standards.py` | The setup notebook (thin: widgets and calls). |
 | `setup/standards_setup.py` | The setup notebook's logic, kept in a module so it can be tested. |
 
@@ -225,7 +225,7 @@ Follow `AGENTS.md`. The steps live only there, because it's also what Genie Code
 
 - **Use Agent mode.** Genie Code reads the rules and skills from your genie-code-standards folder, which needs Agent mode.
 - **Git or no Git.** Your project folders can be Git folders or regular folders. In a regular folder, everything works except the project's Git steps (branches, commits, merges), which Genie Code skips and says so. The genie-code-standards folder is always a Git folder, so the check for rule updates runs either way.
-- **Team rules need the pointer block.** A project's `AGENTS.md` holds only project details. Each developer gets the team rules once they run setup or say the start command; no admin is needed. The pipeline still checks every merge request either way.
+- **Team rules need the instructions block.** A project's `AGENTS.md` holds only project details. Each developer gets the team rules once they run setup or say the start command; no admin is needed. The pipeline still checks every merge request either way.
 - **Not yet tested:** file locations follow the Databricks Genie Code docs as of December 2026. If Genie Code doesn't pick something up, check those docs first. Whether Genie Code reads the rules file in every conversation (including one-line questions) must be confirmed in the pilot; `tests/genie-behaviour-checks.md` lists the checks.
 - **Credits and handoffs rely on Genie Code following instructions.** Check them during merge request review.
 
