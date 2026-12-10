@@ -1,12 +1,13 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-10 by Michael Schertz · **Branch:** `feat/auto-update-no-start-command` · **Merge:** not requested yet
+**Last updated:** 2026-12-10 by Michael Schertz · **Branch:** `chore/remove-version-fallback` · **Merge:** not requested yet
 
 ## Done this session
 
+- Removed the temporary `VERSION` fallback from the GitHub version check (4.0.1).
 - Removed the start command (4.0.0): `AGENTS.md` runs the install on first use, fallback phrase `read this folder to get your instructions`. Genie Code now pulls the rules repo and re-runs the installer by itself when a newer version is out. Fixed the stale `VERSION` path in the developer template. Not yet tried in Databricks.
 - Renamed `setup/` to `install/` and `standards_setup.py` to `standards_lib.py` so only `install/install_standards` looks like the one to run (3.1.0).
-- Moved `START_HERE.md`, `VERSION` and the rules file into `genie/` (rules file is now `genie/GENIE_RULES.md`) and removed `instructions/` (3.0.0). After this merges, remove the `VERSION` fallback in `.github/workflows/checks.yml`.
+- Moved `START_HERE.md`, `VERSION` and the rules file into `genie/` (rules file is now `genie/GENIE_RULES.md`) and removed `instructions/` (3.0.0).
 - Moved `instructions/pointer-block.md` to `templates/assistant_instructions.template.md` and renamed "pointer block" to "instructions block" everywhere except old changelog entries (2.2.2). Tests and lint pass.
 - The start command now has Genie Code run `install/install_standards`; the README makes it the install step (2.2.1).
 - The developer's name comes from their Databricks account, with the email as fallback; no confirmation step (2.2.1). Not yet tried in Databricks.
