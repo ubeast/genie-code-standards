@@ -16,13 +16,13 @@ INSTRUCTIONS_FILE_NAME: str = ".assistant_instructions.md"
 SKILLS_DIR_PARTS: tuple[str, ...] = (".assistant", "skills")
 
 # Paths inside this repo, relative to its root.
-REPO_INSTRUCTIONS: str = "instructions/genie-instructions.md"
+REPO_INSTRUCTIONS: str = "genie/GENIE_RULES.md"
 # The block written into each developer's instructions file. START_HERE.md fills in the same file, so there's one copy.
 REPO_INSTRUCTIONS_TEMPLATE: str = "templates/assistant_instructions.template.md"
-REPO_START_FILE: str = "START_HERE.md"
-REPO_INSTRUCTIONS_DIR: str = "instructions"
+REPO_START_FILE: str = "genie/START_HERE.md"
+REPO_GENIE_DIR: str = "genie"
 REPO_SKILLS_DIR: str = "skills"
-REPO_VERSION_FILE: str = "VERSION"
+REPO_VERSION_FILE: str = "genie/VERSION"
 
 # Branches tried, in order, when Git can't tell us the remote's default branch.
 DEFAULT_BRANCH_CANDIDATES: tuple[str, ...] = ("main", "master")
@@ -47,13 +47,13 @@ GIT_TIMEOUT_SECONDS: int = 60
 
 
 def find_repo_root(start: Path) -> Path:
-    """Return the repo root: the nearest folder at or above `start` containing both `skills/` and `instructions/`.
+    """Return the repo root: the nearest folder at or above `start` containing both `skills/` and `genie/`.
 
     Notebooks in Git folders run with the notebook's own folder as the working directory, so we search upward
     from there instead of hardcoding where the repo was cloned.
     """
     for folder in (start, *start.parents):
-        if (folder / REPO_SKILLS_DIR).is_dir() and (folder / REPO_INSTRUCTIONS_DIR).is_dir():
+        if (folder / REPO_SKILLS_DIR).is_dir() and (folder / REPO_GENIE_DIR).is_dir():
             return folder
     raise FileNotFoundError(
         f"Couldn't find the repo root above {start}. Open the notebook from inside the cloned "

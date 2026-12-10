@@ -13,7 +13,7 @@ import pytest
 import yaml
 
 REPO_ROOT: Path = Path(__file__).resolve().parent.parent
-INSTRUCTIONS: Path = REPO_ROOT / "instructions" / "genie-instructions.md"
+INSTRUCTIONS: Path = REPO_ROOT / "genie" / "GENIE_RULES.md"
 SKILLS_DIR: Path = REPO_ROOT / "skills"
 AGENTS_TEMPLATE: Path = REPO_ROOT / "templates" / "AGENTS.template.md"
 GITIGNORE_TEMPLATE: Path = REPO_ROOT / "templates" / "gitignore.template"
@@ -24,10 +24,9 @@ PROJECT_SECTIONS: list[str] = ["About this project", "Settings", "Project-specif
 # The files Genie Code reads or copies, where a broken reference would mislead it.
 RULE_FILES: list[Path] = sorted(
     [
-        *REPO_ROOT.glob("instructions/*.md"),
+        *REPO_ROOT.glob("genie/*.md"),
         *SKILLS_DIR.glob("*/SKILL.md"),
         *REPO_ROOT.glob("templates/*.md"),
-        REPO_ROOT / "START_HERE.md",
         REPO_ROOT / "AGENTS.md",
         REPO_ROOT / "README.md",
     ]
@@ -99,7 +98,7 @@ def test_skills_have_matching_name_and_a_description() -> None:
 
 
 def test_top_changelog_entry_lists_the_current_version() -> None:
-    version: str = (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    version: str = (REPO_ROOT / "genie" / "VERSION").read_text(encoding="utf-8").strip()
     heading: str = next(line for line in (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8").splitlines() if line.startswith("## "))
     assert re.search(rf"(·|–)\s*{re.escape(version)}\s*$", heading), f"Top changelog entry doesn't list {version}: {heading}"
 
@@ -116,7 +115,7 @@ def test_python_templates_compile(tmp_path: Path) -> None:
 
 def test_start_command_is_the_same_everywhere() -> None:
     phrase: str = "genie read the development instructions"
-    for name in ("START_HERE.md", "templates/assistant_instructions.template.md", "README.md", "setup/standards_setup.py"):
+    for name in ("genie/START_HERE.md", "templates/assistant_instructions.template.md", "README.md", "setup/standards_setup.py"):
         assert phrase in (REPO_ROOT / name).read_text(encoding="utf-8"), f"{name} doesn't use the start command"
 
 
@@ -174,7 +173,7 @@ def test_agents_template_holds_only_project_sections() -> None:
     sections: list[str] = re.findall(r"^## (.+)$", AGENTS_TEMPLATE.read_text(encoding="utf-8"), flags=re.M)
     assert sections == PROJECT_SECTIONS, (
         "templates/AGENTS.template.md must hold only project-specific sections. "
-        "Put team rules in instructions/genie-instructions.md instead."
+        "Put team rules in genie/GENIE_RULES.md instead."
     )
 
 

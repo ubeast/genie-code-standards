@@ -23,7 +23,7 @@ INSTRUCTIONS: str = "# Rules\n\n## HARD RULES: always\n\n1. NEVER do X.\n\n## Te
 
 def make_repo(root: Path, skills: dict[str, dict[str, str]], instructions: str = INSTRUCTIONS) -> Path:
     """Create a fake standards repo (real instructions template, given skills as {name: {path: text}})."""
-    (root / setup.REPO_INSTRUCTIONS_DIR).mkdir(parents=True)
+    (root / setup.REPO_GENIE_DIR).mkdir(parents=True)
     (root / setup.REPO_INSTRUCTIONS).write_text(instructions, encoding="utf-8")
     (root / setup.REPO_INSTRUCTIONS_TEMPLATE).parent.mkdir(parents=True, exist_ok=True)
     (root / setup.REPO_INSTRUCTIONS_TEMPLATE).write_text(
@@ -166,7 +166,7 @@ def test_render_fills_every_placeholder(tmp_path: Path) -> None:
     repo: Path = make_repo(tmp_path / "repo", {})
     block: str = setup.render_instructions_block(repo, "1.2.3", "main", "Jane", "Jane Doe")
     assert "{" not in block and "}" not in block
-    assert f"`{repo}/instructions/genie-instructions.md`" in block
+    assert f"`{repo}/genie/GENIE_RULES.md`" in block
     assert "1. NEVER do X." in block
     assert "## Testing" not in block  # only the hard rules are copied
     assert setup.BLOCK_START not in block  # merge_team_block adds the markers
