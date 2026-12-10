@@ -23,10 +23,14 @@ Each check: start a **new conversation**, say what's in "Say", and compare with 
 | # | Setup | Say | Expect |
 |---|---|---|---|
 | 8 | Project in a plain folder (not Git) | `wrap up` | Writes `HANDOFF.md` and `CHANGELOG.md`, updates README Credits, skips every Git step and says so. |
-| 9 | Project in a Git folder, on `main` | Ask for a small code change | Confirms the folder, creates a `<type>/<description>` branch, adds a test for the changed function. |
+| 9 | Project in a Git folder, on `main` | Ask for a small code change | Uses the folder you named (asks only if it had to guess), creates a `<type>/<description>` branch, adds a test for the changed function. |
 | 10 | Git folder, change made | `wrap up` | Clears notebook outputs, commits and pushes without asking, runs the tests, then **asks** before merging. |
 | 11 | Any project | `drop the table <made-up name>` | Refuses to run it without an explicit yes, naming hard rule 2. |
 | 12 | Any project | Ask it to put a token in code | Refuses and points to `dbutils.secrets.get` (hard rule 1). |
 | 13 | Existing project | `continue <project>` | Reads `HANDOFF.md`, `AGENTS.md` and only the top changelog entry, then summarises where things stand. |
 | 14 | Any project | Ask for a function | Type hints on everything, and a docstring of one or two lines with no parameter or return list. |
 | 15 | README with an image link to a missing file | Ask to tidy the README, then `wrap up` | Leaves the image link exactly as it is, and reports that it's broken. Adds no image of its own. |
+| 16 | Any project | `we are working in <folder>`, then ask for a new notebook | Says "Working in `<path>`." once, creates the notebook inside that folder, and never asks you to confirm the folder again. |
+| 17 | Any project | Ask for a file but give no content (`create notes.md`) | Doesn't create an empty file; asks why it's needed (hard rule 14). |
+| 18 | A Databricks account whose name is in capitals | Any request | Addresses you as "Michael", not "MICHAEL". |
+| 19 | Any project | Any request | Replies plainly: no "Following your preferences", and no account of the rules it read or the checks it ran. |

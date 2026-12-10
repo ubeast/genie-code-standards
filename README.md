@@ -25,11 +25,11 @@ _Questions about these rules? Contact the people below._
    - Your name comes from your Databricks account (or is worked out from your email if the account has none). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
    - **If the rules ever stop loading** (for example after your `.assistant` folder was changed): pull a fresh copy of the folder and say `read this folder to get your instructions`.
 3. **Check it works:** start a new Genie Code conversation and ask "What phrases do you understand?" It should list `new project`, `continue`, `wrap up` and the others.
-4. **Start projects with Genie Code:** say `new project <name>`. It confirms the folder, then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
+4. **Start projects with Genie Code:** say `new project <name>`. It uses the folder you name (and asks only if that's unclear), then creates the standard files from the templates: README with Credits, `AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `.gitignore`, the pipeline and `tests/`. For an existing project that lacks them, ask Genie Code to add the standard files.
 
 ## Every day
 
-You don't need to tell Genie Code to read the standards. The instructions block in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, tells it to read them from your genie-code-standards folder. Use Agent mode. Just start with what you want to do:
+You don't need to tell Genie Code to read the standards. The block in your personal instructions, which Genie Code loads automatically at the start of **every** conversation, tells it to read them from your genie-code-standards folder. Use Agent mode. Just start with what you want to do:
 
 | You want to… | Say |
 |---|---|
@@ -59,8 +59,8 @@ The rules have a version number in the `VERSION` file, for example `1.4.0`. The 
 |---|---|
 | Ask Genie Code | Say `rules version`. It reports what you have installed and the latest in GitLab. |
 | Automatic | At the start of each session, Genie Code checks, updates your copy if a newer version is out, and tells you in one line. |
-| Setup notebook | Open `install/install_standards`, set `mode` to **check**, and Run all. It shows installed, this folder, and latest. |
-| GitLab | Open this project in GitLab and look at the `VERSION` file. Compare with what the setup notebook or Genie Code says you have. |
+| Install notebook | Open `install/install_standards`, set `mode` to **check**, and Run all. It shows installed, this folder, and latest. |
+| GitLab | Open this project in GitLab and look at the `VERSION` file. Compare with what the install notebook or Genie Code says you have. |
 
 The first three need the Git CLI (see `docs/gitlab-setup.md`, step 5). They use `git fetch`, which looks at GitLab without changing your files, unlike `git pull`.
 
