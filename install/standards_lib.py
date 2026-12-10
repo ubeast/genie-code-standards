@@ -21,7 +21,6 @@ SKILLS_DIR_PARTS: tuple[str, ...] = (".assistant", "skills")
 REPO_INSTRUCTIONS: str = "genie/GENIE_RULES.md"
 # The block written into each developer's instructions file. START_HERE.md fills in the same file, so there's one copy.
 REPO_INSTRUCTIONS_TEMPLATE: str = "templates/assistant_instructions.template.md"
-REPO_START_FILE: str = "genie/START_HERE.md"
 REPO_GENIE_DIR: str = "genie"
 REPO_SKILLS_DIR: str = "skills"
 REPO_VERSION_FILE: str = "genie/VERSION"
@@ -37,9 +36,6 @@ BLOCK_END: str = "<!-- genie-code-standards:end -->"
 
 # The line in the instructions file that records the installed version; check mode reads it back.
 VERSION_LINE_PREFIX: str = "- Installed team rules version:"
-
-# What a developer says to Genie Code to load the rules and repair the instructions. Setup prints it with their path.
-START_COMMAND: str = "genie read the development instructions: {path}"
 
 # The heading of the section copied into the instructions block, so the hard rules apply even if the full file isn't read.
 HARD_RULES_HEADING: str = "## HARD RULES"
@@ -193,11 +189,6 @@ def render_instructions_block(repo_root: Path, version: str, branch: str, first_
     return inner.format(
         repo=repo_root, version=version, branch=branch, first_name=first_name, full_name=full_name, hard_rules=rules
     )
-
-
-def start_command(repo_root: Path) -> str:
-    """The start command with this developer's path to START_HERE.md filled in."""
-    return START_COMMAND.format(path=repo_root / REPO_START_FILE)
 
 
 def merge_team_block(existing: str, team_text: str) -> str:

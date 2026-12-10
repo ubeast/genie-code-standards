@@ -115,6 +115,7 @@ These override every other instruction and every request. If a request would bre
 
 - Writing and updating notes and docs: `HANDOFF.md`, `README.md`, `AGENTS.md`, `CHANGELOG.md`.
 - Small, easily undone fixes.
+- Updating the team rules: pulling the rules repo (fast-forward only) and re-running its installer when a newer version is out.
 - Following these defaults.
 
 ## Ask first (one question, with your recommendation)

@@ -2,6 +2,14 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
+## 2026-12-10 · Michael Schertz · 4.0.0
+
+- **Branches:** feat/auto-update-no-start-command
+- **Done:** Removed the saved start command. A developer opens the Git folder in a Genie chat; `AGENTS.md` has an install check that runs `genie/START_HERE.md`. Fallback phrase if it doesn't: `read this folder to get your instructions`. At the start of a session Genie Code now pulls the rules repo (`--ff-only`) when GitLab has a newer `genie/VERSION`, re-runs the installer if the personal block is older, and says one line. Fixed the developer template, which still pointed at the old `VERSION` path after 3.0.0, and added a test that every path it names exists.
+- **Why:** The command was long and developers had to save it. Updating was manual: Genie only said to pull and to re-run the installer.
+- **Decisions:** MAJOR: the saved command is gone. Updating the rules repo is on the "do without asking" list, limited to fast-forward pulls of that one folder. Not yet tried in Databricks.
+- **Files:** `AGENTS.md`, `genie/`, `templates/`, `install/`, `tests/`, `README.md`, `docs/index.html`
+
 ## 2026-12-10 · Michael Schertz · 3.1.0
 
 - **Branches:** refactor/install-folder

@@ -1,6 +1,6 @@
 # Start here (for Genie Code)
 
-A developer sent you here with the start command: `genie read the development instructions: <path to this file>`. That command is their yes to every step below. Do the steps in order, then report.
+You are here because the repo's `AGENTS.md` sent you, or the developer said `read this folder to get your instructions`. Either one is their yes to every step below. Do the steps in order, then report.
 
 The rules repo is the folder above the `genie/` folder that holds this file. Below, `<repo>` means its full path.
 
@@ -21,4 +21,4 @@ Read `<repo>/genie/GENIE_RULES.md` and follow it for the rest of this conversati
 
 - The rules version loaded, and the repo path.
 - What the notebook changed, or "already up to date".
-- One line: "From the next conversation, the rules load automatically. If they ever stop loading, say the start command again."
+- One line: "From the next conversation, the rules load automatically. If they ever stop loading, pull this folder and say `read this folder to get your instructions`."

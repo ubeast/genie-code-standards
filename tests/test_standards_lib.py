@@ -172,12 +172,6 @@ def test_render_fills_every_placeholder(tmp_path: Path) -> None:
     assert lib.BLOCK_START not in block  # merge_team_block adds the markers
 
 
-def test_start_command_points_at_start_here(tmp_path: Path) -> None:
-    command: str = lib.start_command(tmp_path)
-    assert command.endswith(str(tmp_path / lib.REPO_START_FILE))
-    assert command.startswith("genie read the development instructions")
-
-
 # --- installing ---------------------------------------------------------------------------------------------------
 
 

@@ -1,6 +1,6 @@
 # Project instructions for Genie Code
 
-Team rules come from each developer's Genie Code instructions, set up from the genie-code-standards repo. If you don't know the phrases `wrap up` and `continue`, the team rules aren't loaded: tell the developer before changing anything, and ask them to say their start command (in the genie-code-standards README). This file holds only what is specific to this project. Rules here add to the team rules; they never replace them. Don't copy team rules into this file: copies go out of date.
+Team rules come from each developer's Genie Code instructions, set up from the genie-code-standards repo. If you don't know the phrases `wrap up` and `continue`, the team rules aren't loaded: tell the developer before changing anything, and ask them to open the genie-code-standards folder and say `read this folder to get your instructions`. This file holds only what is specific to this project. Rules here add to the team rules; they never replace them. Don't copy team rules into this file: copies go out of date.
 
 <!-- Team template: don't edit here. Genie Code copies it into new projects as AGENTS.md
      ("new project <name>"), fills in "About this project" and removes this comment.

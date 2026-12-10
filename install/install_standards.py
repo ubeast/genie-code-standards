@@ -21,14 +21,14 @@
 # MAGIC   4. Records the installed version, so Genie Code can tell you when the block is out of date.
 # MAGIC
 # MAGIC   It also removes skill copies left in `/Workspace/Users/<you>/.assistant/skills/` by older versions (only ones
-# MAGIC   named like this repo's skills), and prints your **start command**. Say it to Genie Code whenever the rules stop
-# MAGIC   loading, for example if your `.assistant` folder was changed; it reloads the rules and repairs the block.
+# MAGIC   named like this repo's skills). If the rules ever stop loading, pull this folder and say
+# MAGIC   `read this folder to get your instructions`; Genie Code then runs this notebook again and repairs the block.
 # MAGIC
 # MAGIC **Inputs:** this repo, cloned as a Git folder. **Outputs:** the files above. Nothing else is changed.
 # MAGIC
 # MAGIC **How to run:** open this notebook from inside the cloned repo, choose a mode and click **Run all**. After the
-# MAGIC maintainer publishes a new version: pull this Git folder. Genie Code tells you if the block also needs
-# MAGIC refreshing; then say the start command or run **install** again. Set `dry_run` to `true` to see what install would
+# MAGIC maintainer publishes a new version, Genie Code pulls this Git folder and re-runs **install** for you at the
+# MAGIC start of a session; you can also pull and run **install** yourself. Set `dry_run` to `true` to see what install would
 # MAGIC change without writing anything.
 # MAGIC
 # MAGIC The logic lives in `standards_lib.py` next to this notebook (tested in `tests/test_standards_lib.py`).
@@ -97,5 +97,3 @@ else:
         print("\n".join(lib.remove_copied_skills(repo_root, home, DRY_RUN)))
 
     print("\nDone. Start a new Genie Code conversation to pick up the changes (Agent mode).")
-    print("\nYour start command (save it). Say it whenever the rules stop loading:")
-    print(f"    {lib.start_command(repo_root)}")
