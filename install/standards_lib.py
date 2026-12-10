@@ -1,7 +1,9 @@
-"""Logic for installing and checking the Genie Code standards (used by the setup/install_standards notebook).
+"""NOT RUN DIRECTLY: imported by the install/install_standards notebook, which is the one to run.
+
+Logic for installing and checking the Genie Code standards.
 
 Kept in a module rather than in the notebook, as the standards require, so it can be tested
-(tests/test_standards_setup.py). Nothing here uses Spark or dbutils: the notebook passes in the current user's
+(tests/test_standards_lib.py). Nothing here uses Spark or dbutils: the notebook passes in the current user's
 email and home folder, and prints the messages these functions return.
 """
 

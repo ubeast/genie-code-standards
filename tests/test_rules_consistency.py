@@ -115,7 +115,7 @@ def test_python_templates_compile(tmp_path: Path) -> None:
 
 def test_start_command_is_the_same_everywhere() -> None:
     phrase: str = "genie read the development instructions"
-    for name in ("genie/START_HERE.md", "templates/assistant_instructions.template.md", "README.md", "setup/standards_setup.py"):
+    for name in ("genie/START_HERE.md", "templates/assistant_instructions.template.md", "README.md", "install/standards_lib.py"):
         assert phrase in (REPO_ROOT / name).read_text(encoding="utf-8"), f"{name} doesn't use the start command"
 
 
