@@ -1,9 +1,10 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-09 by Michael Schertz · **Branch:** `fix/dedupe-installer-slide-qa` · **Merge:** not requested yet
+**Last updated:** 2026-12-09 by Michael Schertz · **Branch:** `docs/file-table-audience` · **Merge:** not requested yet
 
 ## Done this session
 
+- The README's file list is now a folder table plus files grouped by who uses them, with "who reads it" per file, and the people and Genie files carry a "who it's for" line (4.2.1).
 - Removed repeated rules, removed dry run and the old-skill cleanup from the installer, made the deck's before and after slide open on side by side, and added `docs/questions-and-answers.md` (4.2.0).
 - Corrected the dates in the changelog and handoff to the local date, 2026-12-09 (4.1.2). They had used GitHub's UTC date.
 - Documented in `docs/gitlab-setup.md`: why squash is off, how to delete merged branches, and how to publish and tag a version (4.1.1).

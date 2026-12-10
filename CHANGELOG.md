@@ -2,9 +2,9 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
-## 2026-12-09 · Michael Schertz · 2.2.2–4.2.0
+## 2026-12-09 · Michael Schertz · 2.2.2–4.2.1
 
-- **Branches:** refactor/assistant-instructions-template, refactor/genie-folder, refactor/install-folder, feat/auto-update-no-start-command, chore/remove-version-fallback, fix/genie-behaviour, docs/gitlab-tags-and-squash, fix/changelog-dates, fix/dedupe-installer-slide-qa
+- **Branches:** refactor/assistant-instructions-template, refactor/genie-folder, refactor/install-folder, feat/auto-update-no-start-command, chore/remove-version-fallback, fix/genie-behaviour, docs/gitlab-tags-and-squash, fix/changelog-dates, fix/dedupe-installer-slide-qa, docs/file-table-audience
 - **Done:**
   - 2.2.2: Moved `instructions/pointer-block.md` to `templates/assistant_instructions.template.md` and renamed "pointer block" to "instructions block" in the code, tests and docs.
   - 3.0.0: Moved `START_HERE.md`, `VERSION` and `instructions/genie-instructions.md` into a new `genie/` folder; the rules file is now `genie/GENIE_RULES.md`. The `instructions/` folder is gone.
@@ -15,6 +15,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - 4.1.1: `docs/gitlab-setup.md` now explains why squash is off (the project setting, the per-merge-request checkbox, what to do with a squashed branch) and has a new step 7: how the maintainer publishes a version and creates and protects tags. It also explains how to keep merged branches from piling up.
   - 4.1.2: Corrected the dates in the changelog and handoff. Entries for 3.0.0 to 4.1.1 said 2026-12-10, the UTC date GitHub showed on the merges, instead of 2026-12-09, the developer's local date. They are now one entry for the day.
   - 4.2.0: (1) Removed repeated rules: the hard rules are stated once, and the coding, Git, ask-first and how-we-work sections point to them by number; the skills `continue`, `new-project` and `wrap-up` point to the rules for folder name, Credits and the Git copy check instead of restating them. The hard rules stay copied into each developer's instructions. (2) Removed dry run, `remove_old_skills` and the old-skill cleanup from the installer, its tests and the docs; they only served installs from before 2.0.0. (3) The deck's "Before and after" slide now opens on "Side by side". (4) New `docs/questions-and-answers.md`.
+  - 4.2.1: The README's "What's in this repo" now has a folder table and groups every file by who uses it (Genie Code 8, people 10, programs 13), each with a "who reads it" column. Added "who it's for" lines to the README, `genie/GENIE_RULES.md`, `docs/gitlab-setup.md` and `tests/genie-behaviour-checks.md`. The skills, templates, changelog and handoff need no label.
 - **Why:**
   - 2.2.2: Only the setup script reads this file, and it fills it in and copies it to each developer's `.assistant_instructions.md`. So it belongs with the other copied templates and is named after the file it makes. `instructions/` now holds only what Genie Code reads.
   - 3.0.0: The root mixed files for Genie Code with files for people. `genie/` now holds what Genie Code reads first. `AGENTS.md` stays at the root because Databricks looks for it there.
@@ -25,6 +26,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - 4.1.1: Publishing and the squash setting were open questions with no written steps.
   - 4.1.2: One entry per date and developer, in the developer's local time.
   - 4.2.0: Repeated rules can drift apart, and the installer carried code for installs that no longer exist.
+  - 4.2.1: It was hard to tell which files Genie Code needs and which are for readers.
 - **Decisions:**
   - 2.2.2: Old changelog entries keep the old name, as history.
   - 3.0.0: MAJOR version: the start command's path changed (`genie/START_HERE.md`), so developers run the new command or clone a fresh copy. Old changelog entries keep the old paths, as history. The CI version check falls back to the old `VERSION` path for this one pull request.
@@ -32,6 +34,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - 4.0.0: MAJOR: the saved command is gone. Updating the rules repo is on the "do without asking" list, limited to fast-forward pulls of that one folder. Not yet tried in Databricks.
   - 4.1.0: Only the maintainer merges through GitLab settings (`docs/gitlab-setup.md`), not through a rule Genie would have to enforce. Rule 14 is a hard rule so it is copied into every developer's instructions.
   - 4.2.0: Keep the deliberate copy of the hard rules in each developer's instructions. `check 5` in the behaviour checks now tests that skills are read as plain files.
+  - 4.2.1: The "N files do the work" claim was dropped from the README and its test; the per-group counts and the exact file match stay.
 - **Files:**
   - 2.2.2: `templates/assistant_instructions.template.md`, `setup/`, `tests/`, `README.md`, `START_HERE.md`, `AGENTS.md`, `docs/index.html`, `VERSION`
   - 3.0.0: `genie/`, `setup/`, `tests/`, `.github/workflows/checks.yml`, `README.md`, `AGENTS.md`, `docs/index.html`
@@ -42,6 +45,7 @@ Newest entry at the top, oldest at the bottom. One entry per date and person, li
   - 4.1.1: `docs/gitlab-setup.md`, `genie/VERSION`
   - 4.1.2: `CHANGELOG.md`, `HANDOFF.md`, `genie/VERSION`
   - 4.2.0: `genie/GENIE_RULES.md`, `genie/START_HERE.md`, `skills/`, `install/`, `tests/`, `README.md`, `docs/index.html`, `docs/questions-and-answers.md`
+  - 4.2.1: `README.md`, `genie/GENIE_RULES.md`, `docs/gitlab-setup.md`, `tests/genie-behaviour-checks.md`, `tests/test_rules_consistency.py`
 
 ## 2026-12-07 · Michael Schertz · 2.2.1
 

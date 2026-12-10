@@ -1,5 +1,7 @@
 # GitLab and Databricks setup
 
+> **For people.** Nothing in this file tells Genie Code what to do.
+
 One-time settings that turn the team rules into real guardrails. Genie Code follows the rules in its instructions, but these settings **block** mistakes whatever Genie Code does.
 
 Do steps 1–3 for **every project repo**, and steps 1–4 for **this rules repo**. Steps 5–6 are done once per workspace and once per developer. Step 7 is the maintainer's routine for each new version of this rules repo.
