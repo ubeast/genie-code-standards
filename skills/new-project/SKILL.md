@@ -22,7 +22,7 @@ Ask only for what's missing (one question at a time, offering a default): projec
 
 ## 3. Find the templates
 
-The rules repo's location is in the instructions, under "Team rules version" ("Rules repo: `<path>`"). The templates are in its `templates/` folder. If the folder or a template is missing, **stop** and tell the developer to pull their genie-code-standards Git folder and re-run `setup/install_standards`. Don't write these files from memory.
+The rules repo's location is in the instructions, under "Team rules version" ("Rules repo: `<path>`"). The templates are in its `templates/` folder. If the folder or a template is missing, **stop** and tell the developer to pull their genie-code-standards Git folder and re-run `install/install_standards`. Don't write these files from memory.
 
 ## 4. Create the files
 

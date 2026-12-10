@@ -21,7 +21,7 @@ _Questions about these rules? Contact the people below._
 
    `genie read the development instructions: genie-code-standards/genie/START_HERE.md in my user folder`
 
-   Genie Code runs `setup/install_standards` for you. If it can't, open that notebook and click **Run all**.
+   Genie Code runs `install/install_standards` for you. If it can't, open that notebook and click **Run all**.
    - It writes a short instructions block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
    - Nothing is copied, so after a new version you only pull that folder.
    - Your name comes from your Databricks account (or is worked out from your email if the account has none). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
@@ -62,7 +62,7 @@ The rules have a version number in the `VERSION` file, for example `1.4.0`. The 
 |---|---|
 | Ask Genie Code | Say `rules version`. It reports what you have installed and the latest in GitLab. |
 | Automatic | At the start of each session, Genie Code checks and tells you if a newer version is out. |
-| Setup notebook | Open `setup/install_standards`, set `mode` to **check**, and Run all. It shows installed, this folder, and latest. |
+| Setup notebook | Open `install/install_standards`, set `mode` to **check**, and Run all. It shows installed, this folder, and latest. |
 | GitLab | Open this project in GitLab and look at the `VERSION` file. Compare with what the setup notebook or Genie Code says you have. |
 
 The first three need the Git CLI (see `docs/gitlab-setup.md`, step 5). They use `git fetch`, which looks at GitLab without changing your files, unlike `git pull`.
@@ -130,20 +130,20 @@ Each file does one job, and no file is a copy of another, so a change is made in
 | `templates/tests/conftest.py` | `tests/conftest.py`: the `spark` fixture for tests |
 | `templates/tests/run_tests.py` | `tests/run_tests`: the notebook that runs the tests on the cluster |
 
-### Setup: installs or repairs your instructions (4 files)
+### Install: installs or repairs your instructions (4 files)
 
 | File | What it does |
 |---|---|
 | `genie/START_HERE.md` | What Genie Code does when you say the start command: load the rules and run the setup notebook. |
 | `templates/assistant_instructions.template.md` | The block written into your personal instructions: where to read the rules, your name, the version and the hard rules. |
-| `setup/install_standards.py` | The setup notebook (thin: widgets and calls). |
-| `setup/standards_setup.py` | The setup notebook's logic, kept in a module so it can be tested. |
+| `install/install_standards.py` | **The one you run.** The installer notebook (thin: widgets and calls). |
+| `install/standards_lib.py` | Not run directly: the installer's logic, imported by the notebook and kept in a module so it can be tested. |
 
 ### Testing: checks this repo (5 files)
 
 | File | What it does |
 |---|---|
-| `tests/test_standards_setup.py` | Tests the setup logic. |
+| `tests/test_standards_lib.py` | Tests the setup logic. |
 | `tests/test_rules_consistency.py` | Checks every skill, template, file and hard rule the rules name exists, that this list matches the repo, and that no template or skill copies a team rule. |
 | `tests/genie-behaviour-checks.md` | By-hand checks that Genie Code itself follows the rules, run in Databricks before a release. |
 | `requirements-dev.txt` | Pinned versions of the test tools (pytest, ruff, pyyaml), so results are the same everywhere. |

@@ -475,7 +475,7 @@ pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
 </div>
 <ol class="steps">
 <li><div>Clone <code>genie-code-standards</code> into your Databricks user folder as a Git folder.</div></li>
-<li><div>Open <code>setup/install_standards</code> and click <b>Run all</b>. Save the start command it prints: say it to Genie Code if the playbook ever stops loading.</div></li>
+<li><div>Open <code>install/install_standards</code> and click <b>Run all</b>. Save the start command it prints: say it to Genie Code if the playbook ever stops loading.</div></li>
 <li><div>Open Genie Code in Agent mode and say <code>new project &lt;name&gt;</code> or <code>continue &lt;project&gt;</code>.</div></li>
 </ol>
 </div>
@@ -508,7 +508,7 @@ _Questions about these rules? Contact the people below._
 1. **Get the files** into your own user folder in Databricks, either way:
    - **Git folder (recommended):** Workspace → your user folder → Create → Git folder, with this repo's URL. Updating is then a pull, and Genie Code tells you when a newer version is out.
    - **Regular folder (no Git):** download this repo as a ZIP from GitHub, unzip it, and import the files into a folder named `genie-code-standards`. Everything works the same; to update, replace the files with the new version. The automatic "newer version available" check needs Git, so check the `VERSION` file on GitHub now and then.
-2. **Install:** open `setup/install_standards` and click **Run all**.
+2. **Install:** open `install/install_standards` and click **Run all**.
    - It writes a short instructions block into your personal Genie Code instructions file, between two marker lines. Anything you wrote yourself is kept. The block tells Genie Code to read the full rules and skills from your genie-code-standards folder in every conversation, and holds a copy of the hard rules so they always apply.
    - Nothing is copied, so after a new version you only update that folder (a pull, if it's a Git folder).
    - Your name is worked out from your Databricks email (`jane.doe@company.com` → Jane Doe). Genie Code uses it to call you by your first name and to credit you in projects. If it comes out wrong, type your name in the `first_name` and `full_name` widgets and run again.
@@ -540,7 +540,7 @@ The rules have a version number in the `VERSION` file, for example `1.4.0`. The 
 |---|---|
 | Ask Genie Code | Say `rules version`. It reports what you have installed and the latest in GitLab. |
 | Automatic | At the start of each session, Genie Code checks and tells you if a newer version is out. |
-| Setup notebook | Open `setup/install_standards`, set `mode` to **check**, and Run all. It shows installed, this folder, and latest. |
+| Setup notebook | Open `install/install_standards`, set `mode` to **check**, and Run all. It shows installed, this folder, and latest. |
 | GitLab | Open this project in GitLab and look at the `VERSION` file. Compare with what the setup notebook or Genie Code says you have. |
 
 The first three need the Git CLI (see `docs/gitlab-setup.md`, step 5). They use `git fetch`, which looks at GitLab without changing your files, unlike `git pull`.
@@ -609,20 +609,20 @@ Each file does one job, and no file is a copy of another, so a change is made in
 | `templates/tests/conftest.py` | `tests/conftest.py`: the `spark` fixture for tests |
 | `templates/tests/run_tests.py` | `tests/run_tests`: the notebook that runs the tests on the cluster |
 
-### Setup: installs or repairs your instructions (4 files)
+### Install: installs or repairs your instructions (4 files)
 
 | File | What it does |
 |---|---|
 | `genie/START_HERE.md` | What Genie Code does when you say the start command: load the rules and repair the instructions block. |
 | `templates/assistant_instructions.template.md` | The block written into your personal instructions: where to read the rules, your name, the version and the hard rules. |
-| `setup/install_standards.py` | The setup notebook (thin: widgets and calls). |
-| `setup/standards_setup.py` | The setup notebook's logic, kept in a module so it can be tested. |
+| `install/install_standards.py` | **The one you run.** The installer notebook (thin: widgets and calls). |
+| `install/standards_lib.py` | Not run directly: the installer's logic, imported by the notebook and kept in a module so it can be tested. |
 
 ### Testing: checks this repo (7 files)
 
 | File | What it does |
 |---|---|
-| `tests/test_standards_setup.py` | Tests the setup logic. |
+| `tests/test_standards_lib.py` | Tests the setup logic. |
 | `tests/test_rules_consistency.py` | Checks every skill, template, file and hard rule the rules name exists, and that this list matches the repo. |
 | `tests/test_single_source.py` | Checks no template or skill copies a team rule. |
 | `tests/test_embed_files.py` | Checks the slide deck's copies of README, HANDOFF and CHANGELOG are current. |
@@ -745,7 +745,7 @@ MIT (see `LICENSE`). Anyone may use, change and share this, including inside the
 
 1. Transfer the repo to the work GitLab as a project named `genie-code-standards`. Keep the folder structure and the hidden files (`.gitignore`, `docs/.nojekyll`).
 2. Work through `docs/gitlab-setup.md`: protect `main`, merge settings, approvals, and ask the workspace admin to enable the Git CLI for Git folders.
-3. In Databricks, clone it as a Git folder, run `setup/install_standards` in **check** mode, then **install** mode.
+3. In Databricks, clone it as a Git folder, run `install/install_standards` in **check** mode, then **install** mode.
 4. Demo on a throwaway project: `new project test`, add one small shared function with a test, run `tests/run_tests`, `wrap up`, then `clear` and `exit`, then `continue test`. Check the branch, commit, merge request, handoff, changelog, credits and branch cleanup.
 5. Add the pipeline to the test project and confirm every job runs (the `tests` job needs Java and PySpark in the runner).
 6. Open the deck in Databricks with `displayHTML` and check it displays and navigates properly.
@@ -763,8 +763,8 @@ MIT (see `LICENSE`). Anyone may use, change and share this, including inside the
 
 - **Tests (no Spark needed):** from this folder, `pytest tests`.
 - **Refresh the deck's copied files:** `python docs/embed_files.py`.
-- **Install for yourself (Databricks):** open `setup/install_standards`, set `mode`, and click Run all.
-- **Check the version:** `setup/install_standards` in check mode, or say `rules version` to Genie Code.
+- **Install for yourself (Databricks):** open `install/install_standards`, set `mode`, and click Run all.
+- **Check the version:** `install/install_standards` in check mode, or say `rules version` to Genie Code.
 </template>
 <template data-file="CHANGELOG.md"># Changelog
 

@@ -10,7 +10,7 @@ Read `<repo>/genie/GENIE_RULES.md` and follow it for the rest of this conversati
 
 ## 2. Run the setup notebook
 
-`<repo>/setup/install_standards` writes the instructions block that loads these rules in every conversation. Always run the notebook; never write the block yourself. If you can't run it, say so and ask the developer to open it and click **Run all**.
+`<repo>/install/install_standards` writes the instructions block that loads these rules in every conversation. Always run the notebook; never write the block yourself. If you can't run it, say so and ask the developer to open it and click **Run all**.
 
 1. If `/Workspace/Users/<developer's email>/.assistant_instructions.md` (email: `SELECT current_user()`) already has a "Developer" section, put its names in the `first_name` and `full_name` widgets, so a corrected name is kept.
 2. Set `dry_run` to `true` and run all.

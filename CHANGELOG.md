@@ -2,6 +2,14 @@
 
 Newest entry at the top, oldest at the bottom. One entry per date and person, listing the versions published that day (see `VERSION`). Older entries: `changelog-archive/`.
 
+## 2026-12-10 · Michael Schertz · 3.1.0
+
+- **Branches:** refactor/install-folder
+- **Done:** Renamed `setup/` to `install/` and `standards_setup.py` to `standards_lib.py`; the test file is now `tests/test_standards_lib.py`. `install/install_standards` is the one file to run; `standards_lib.py` is only imported by it, and both say so at the top.
+- **Why:** "setup" in the folder and in the helper's name made both files look like something to run.
+- **Decisions:** MINOR version: the notebook's path changed but the start command did not. Old changelog entries keep the old names, as history.
+- **Files:** `install/`, `tests/`, `README.md`, `AGENTS.md`, `HANDOFF.md`, `genie/START_HERE.md`, `skills/new-project/SKILL.md`, `docs/index.html`
+
 ## 2026-12-10 · Michael Schertz · 3.0.0
 
 - **Branches:** refactor/genie-folder

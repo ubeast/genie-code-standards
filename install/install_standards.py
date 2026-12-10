@@ -2,6 +2,8 @@
 # MAGIC %md
 # MAGIC # Install the Genie Code standards
 # MAGIC
+# MAGIC **This is the notebook to run.** `standards_lib.py` next to it is only imported by it.
+# MAGIC
 # MAGIC **Purpose:** installs the team's Genie Code standards for the person running it, or checks whether you have
 # MAGIC the latest version.
 # MAGIC
@@ -29,7 +31,7 @@
 # MAGIC refreshing; then say the start command or run **install** again. Set `dry_run` to `true` to see what install would
 # MAGIC change without writing anything.
 # MAGIC
-# MAGIC The logic lives in `standards_setup.py` next to this notebook (tested in `tests/test_standards_setup.py`).
+# MAGIC The logic lives in `standards_lib.py` next to this notebook (tested in `tests/test_standards_lib.py`).
 
 # COMMAND ----------
 
@@ -54,46 +56,46 @@ WORKSPACE_USERS_DIR: str = "/Workspace/Users"
 import sys
 from pathlib import Path
 
-# The notebook runs with its own folder (setup/) as the working directory; make standards_setup importable from it.
+# The notebook runs with its own folder (install/) as the working directory; make standards_lib importable from it.
 if str(Path.cwd()) not in sys.path:
     sys.path.insert(0, str(Path.cwd()))
 
 import importlib
 
-import standards_setup as setup
+import standards_lib as lib
 
 # Python keeps an imported module in memory for the life of the notebook session. Reload it so that after pulling a
 # new version, re-running this notebook uses the new logic rather than the copy loaded last time.
-setup = importlib.reload(setup)
+lib = importlib.reload(lib)
 
 # COMMAND ----------
 
-repo_root: Path = setup.find_repo_root(Path.cwd())
+repo_root: Path = lib.find_repo_root(Path.cwd())
 email: str = spark.sql("SELECT current_user()").first()[0]
 home: Path = Path(WORKSPACE_USERS_DIR) / email
-branch: str = setup.default_branch(repo_root)
-here: str = setup.local_version(repo_root)
+branch: str = lib.default_branch(repo_root)
+here: str = lib.local_version(repo_root)
 
 print(f"Repo: {repo_root}\nUser: {home}\nMode: {MODE}\n")
 
 if MODE == "check":
-    print(setup.version_status(setup.installed_version(home), here, setup.latest_version(repo_root, branch)))
+    print(lib.version_status(lib.installed_version(home), here, lib.latest_version(repo_root, branch)))
 else:
-    first_name, full_name = setup.resolve_names(
-        email, FIRST_NAME_OVERRIDE, FULL_NAME_OVERRIDE, setup.account_display_name()
+    first_name, full_name = lib.resolve_names(
+        email, FIRST_NAME_OVERRIDE, FULL_NAME_OVERRIDE, lib.account_display_name()
     )
     print(f'Name: "{full_name}" (first name "{first_name}"). If wrong, fix it in the name widgets and run again.')
     print(f"Installing version {here}. Dry run: {DRY_RUN}\n")
 
-    latest: str | None = setup.latest_version(repo_root, branch)
-    if latest is not None and setup.is_newer(latest, here):
+    latest: str | None = lib.latest_version(repo_root, branch)
+    if latest is not None and lib.is_newer(latest, here):
         print(f"Note: GitLab has a newer version ({latest}). Pull this Git folder first, then run again.\n")
 
-    block: str = setup.render_instructions_block(repo_root, here, branch, first_name, full_name)
-    print(setup.install_instructions(home, block, DRY_RUN))
+    block: str = lib.render_instructions_block(repo_root, here, branch, first_name, full_name)
+    print(lib.install_instructions(home, block, DRY_RUN))
     if REMOVE_OLD_SKILLS:
-        print("\n".join(setup.remove_copied_skills(repo_root, home, DRY_RUN)))
+        print("\n".join(lib.remove_copied_skills(repo_root, home, DRY_RUN)))
 
     print("\nDone. Start a new Genie Code conversation to pick up the changes (Agent mode).")
     print("\nYour start command (save it). Say it whenever the rules stop loading:")
-    print(f"    {setup.start_command(repo_root)}")
+    print(f"    {lib.start_command(repo_root)}")
