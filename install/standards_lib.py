@@ -93,6 +93,17 @@ def names_from_display_name(display_name: str) -> tuple[str, str] | None:
     return (words[0], " ".join(words)) if words else None
 
 
+def proper_case(name: str) -> str:
+    """Return `name` with any ALL-CAPS word in normal capitals ("MICHAEL SCHERTZ" → "Michael Schertz").
+
+    Some accounts store names in capitals. Words already in mixed case ("McDonald") are left as they are.
+    """
+    return " ".join(
+        re.sub(r"[A-Za-z]+", lambda match: match.group(0).capitalize(), word) if word.isupper() else word
+        for word in name.split()
+    )
+
+
 def resolve_names(email: str, first_override: str, full_override: str, display_name: str = "") -> tuple[str, str]:
     """(first name, full name): what the developer typed, else the account name, else a guess from the email.
 
@@ -102,7 +113,7 @@ def resolve_names(email: str, first_override: str, full_override: str, display_n
     first_name: str = first_override.strip() or guessed_first
     surname: str = " ".join(guessed_full.split()[1:])
     full_name: str = full_override.strip() or f"{first_name} {surname}".strip()
-    return first_name, full_name
+    return proper_case(first_name), proper_case(full_name)
 
 
 def run_git(repo_root: Path, *args: str) -> str | None:

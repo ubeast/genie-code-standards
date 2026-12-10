@@ -17,7 +17,7 @@ Record the session in the project's files, commit it, then tell the developer it
 
 ## 1. Work out what happened
 
-Make sure you know which project folder this session's work belongs to (hard rule 12). If no folder was confirmed during the conversation, ask now, and never write these files to a home folder, the Workspace root or the genie-code-standards repo.
+Make sure you know which project folder this session's work belongs to (hard rule 12). If no folder was named or confirmed during the conversation, ask now, and never write these files to a home folder or the Workspace root.
 
 From the whole conversation, including anything reviewed or decided before a folder was chosen: what was built or changed (notebooks, modules, tables, jobs), what was **decided** (and why), what's unfinished, and what decisions are still **needed**.
 
