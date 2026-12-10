@@ -8,14 +8,12 @@ email and home folder, and prints the messages these functions return.
 """
 
 import re
-import shutil
 import subprocess
 from pathlib import Path
 
 # File and folder names Genie Code looks for (from the Databricks Genie Code docs). Kept together here so they're
 # easy to update if Databricks changes them.
 INSTRUCTIONS_FILE_NAME: str = ".assistant_instructions.md"
-SKILLS_DIR_PARTS: tuple[str, ...] = (".assistant", "skills")
 
 # Paths inside this repo, relative to its root.
 REPO_INSTRUCTIONS: str = "genie/GENIE_RULES.md"
@@ -213,7 +211,7 @@ def merge_team_block(existing: str, team_text: str) -> str:
     return existing.rstrip() + separator + block + "\n"
 
 
-def install_instructions(home: Path, block: str, dry_run: bool) -> str:
+def install_instructions(home: Path, block: str) -> str:
     """Write the instructions block into the developer's instructions file, keeping their own text. Returns a message."""
     target: Path = home / INSTRUCTIONS_FILE_NAME
     existing: str = target.read_text(encoding="utf-8") if target.exists() else ""
@@ -221,28 +219,9 @@ def install_instructions(home: Path, block: str, dry_run: bool) -> str:
     if merged == existing:
         return f"Instructions: already up to date ({target})"
     action: str = "update" if target.exists() else "create"
-    if dry_run:
-        return f"Instructions: would {action} {target}"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(merged, encoding="utf-8")
     return f"Instructions: {action}d {target}"
-
-
-def remove_copied_skills(repo_root: Path, home: Path, dry_run: bool) -> list[str]:
-    """Delete skill copies left by older installs (same name as a repo skill); other skills are untouched.
-
-    Skills are now read from the Git folder, so an old copy would be out of date and could be followed instead.
-    """
-    target_dir: Path = home.joinpath(*SKILLS_DIR_PARTS)
-    names: list[str] = sorted(p.name for p in (repo_root / REPO_SKILLS_DIR).iterdir() if (p / "SKILL.md").is_file())
-    copies: list[Path] = [target_dir / name for name in names if (target_dir / name / "SKILL.md").is_file()]
-    if not copies:
-        return ["Skills: no old copies to remove"]
-    verb: str = "would remove" if dry_run else "removed"
-    for copy in copies:
-        if not dry_run:
-            shutil.rmtree(copy)
-    return [f"Skills: {verb} old copy {copy}" for copy in copies]
 
 
 def version_status(installed: str | None, here: str, latest: str | None) -> str:

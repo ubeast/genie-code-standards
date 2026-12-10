@@ -92,7 +92,7 @@ def test_is_newer_compares_numbers_not_text() -> None:
 def test_installed_version_reads_back_what_install_writes(tmp_path: Path) -> None:
     repo: Path = make_repo(tmp_path / "repo", {})
     block: str = lib.render_instructions_block(repo, "1.2.3", "main", "Jane", "Jane Doe")
-    lib.install_instructions(tmp_path / "home", block, dry_run=False)
+    lib.install_instructions(tmp_path / "home", block)
     assert lib.installed_version(tmp_path / "home") == "1.2.3"
 
 
@@ -191,16 +191,10 @@ def test_install_instructions_create_update_and_up_to_date(tmp_path: Path) -> No
     home: Path = tmp_path / "home"
     target: Path = home / lib.INSTRUCTIONS_FILE_NAME
 
-    assert lib.install_instructions(home, "BLOCK", dry_run=False).startswith("Instructions: created")
+    assert lib.install_instructions(home, "BLOCK").startswith("Instructions: created")
     assert "BLOCK" in target.read_text(encoding="utf-8")
-    assert lib.install_instructions(home, "BLOCK", dry_run=False).startswith("Instructions: already up to date")
-    assert lib.install_instructions(home, "NEW BLOCK", dry_run=False).startswith("Instructions: updated")
-
-
-def test_install_instructions_dry_run_writes_nothing(tmp_path: Path) -> None:
-    home: Path = tmp_path / "home"
-    assert lib.install_instructions(home, "BLOCK", dry_run=True).startswith("Instructions: would create")
-    assert not (home / lib.INSTRUCTIONS_FILE_NAME).exists()
+    assert lib.install_instructions(home, "BLOCK").startswith("Instructions: already up to date")
+    assert lib.install_instructions(home, "NEW BLOCK").startswith("Instructions: updated")
 
 
 def test_install_replaces_a_block_from_an_older_version(tmp_path: Path) -> None:
@@ -208,40 +202,9 @@ def test_install_replaces_a_block_from_an_older_version(tmp_path: Path) -> None:
     home.mkdir()
     old: str = lib.merge_team_block("my own note", "OLD FULL RULES")
     (home / lib.INSTRUCTIONS_FILE_NAME).write_text(old, encoding="utf-8")
-    lib.install_instructions(home, "NEW BLOCK", dry_run=False)
+    lib.install_instructions(home, "NEW BLOCK")
     text: str = (home / lib.INSTRUCTIONS_FILE_NAME).read_text(encoding="utf-8")
     assert "OLD FULL RULES" not in text and "NEW BLOCK" in text and text.startswith("my own note")
-
-
-def make_skill(folder: Path, text: str) -> None:
-    folder.mkdir(parents=True)
-    (folder / "SKILL.md").write_text(text, encoding="utf-8")
-
-
-def test_remove_copied_skills_removes_only_team_copies(tmp_path: Path) -> None:
-    repo: Path = make_repo(tmp_path / "repo", {"wrap-up": {"SKILL.md": "x"}, "continue": {"SKILL.md": "x"}})
-    skills_dir: Path = (tmp_path / "home").joinpath(*lib.SKILLS_DIR_PARTS)
-    make_skill(skills_dir / "wrap-up", "old copy")
-    make_skill(skills_dir / "my-own-skill", "mine")
-
-    assert lib.remove_copied_skills(repo, tmp_path / "home", dry_run=False) == [
-        f"Skills: removed old copy {skills_dir / 'wrap-up'}"
-    ]
-    assert not (skills_dir / "wrap-up").exists()
-    assert (skills_dir / "my-own-skill" / "SKILL.md").exists()
-
-
-def test_remove_copied_skills_dry_run_deletes_nothing(tmp_path: Path) -> None:
-    repo: Path = make_repo(tmp_path / "repo", {"continue": {"SKILL.md": "x"}})
-    skills_dir: Path = (tmp_path / "home").joinpath(*lib.SKILLS_DIR_PARTS)
-    make_skill(skills_dir / "continue", "old copy")
-    assert lib.remove_copied_skills(repo, tmp_path / "home", dry_run=True)[0].startswith("Skills: would remove")
-    assert (skills_dir / "continue" / "SKILL.md").exists()
-
-
-def test_remove_copied_skills_when_there_are_none(tmp_path: Path) -> None:
-    repo: Path = make_repo(tmp_path / "repo", {"continue": {"SKILL.md": "x"}})
-    assert lib.remove_copied_skills(repo, tmp_path / "home", dry_run=False) == ["Skills: no old copies to remove"]
 
 
 # --- finding the repo ---------------------------------------------------------------------------------------------

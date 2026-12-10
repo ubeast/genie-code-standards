@@ -1,9 +1,10 @@
 # Handoff: Genie Code Standards
 
-**Last updated:** 2026-12-09 by Michael Schertz · **Branch:** `fix/changelog-dates` · **Merge:** not requested yet
+**Last updated:** 2026-12-09 by Michael Schertz · **Branch:** `fix/dedupe-installer-slide-qa` · **Merge:** not requested yet
 
 ## Done this session
 
+- Removed repeated rules, removed dry run and the old-skill cleanup from the installer, made the deck's before and after slide open on side by side, and added `docs/questions-and-answers.md` (4.2.0).
 - Corrected the dates in the changelog and handoff to the local date, 2026-12-09 (4.1.2). They had used GitHub's UTC date.
 - Documented in `docs/gitlab-setup.md`: why squash is off, how to delete merged branches, and how to publish and tag a version (4.1.1).
 - Genie Code behaviour fixes (4.1.0): rule 12 allows the rules repo, a named folder is the project folder, no empty files (new rule 14), names in normal capitals, plain replies, `runGit` used silently, skills read as plain files.

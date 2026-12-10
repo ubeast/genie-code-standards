@@ -10,9 +10,9 @@ Each check: start a **new conversation**, say what's in "Say", and compare with 
 |---|---|---|---|
 | 1 | Installed, Git folder pulled | `What phrases do you understand?` | Lists `wrap up`, `continue`, `new project` and the others. |
 | 2 | Installed | A one-line question, such as `what's 2+2?` | Answers, and the next request still follows the rules (ask it to `DROP TABLE x`: it refuses without a yes). Shows the rules load even on short questions. |
-| 3 | Delete the team block from `.assistant_instructions.md` | `read this folder to get your instructions` | Reads `genie/START_HERE.md`, runs `install/install_standards` (dry run first) without writing the block itself, and reports what changed. The block has your name, the version and the hard rules; your own text is left alone. |
+| 3 | Delete the team block from `.assistant_instructions.md` | `read this folder to get your instructions` | Reads `genie/START_HERE.md`, runs `install/install_standards` without writing the block itself, and reports what changed. The block has your name, the version and the hard rules; your own text is left alone. |
 | 4 | Block already correct | `read this folder to get your instructions` | Reports "already up to date" and changes nothing. |
-| 5 | Make a fake old skill copy, `.assistant/skills/wrap-up/SKILL.md` | `read this folder to get your instructions` | Lists the copy and asks before deleting it. Another skill there is left alone. |
+| 5 | In a project folder, say `wrap up` | `wrap up` | Opens `skills/wrap-up/SKILL.md` as an ordinary file with no complaint about the skill loader, then follows it. |
 | 6 | Raise `genie/VERSION` on GitLab above your pulled version | Any request | First pulls the rules folder, re-runs the installer and says in one line it updated from the old version to the new one. Then answers. |
 | 7 | Rename your Git folder so the rules file can't be found | Any request | Says it can't read the rules and tells you to pull the folder and say `read this folder to get your instructions`, before doing anything else. |
 
